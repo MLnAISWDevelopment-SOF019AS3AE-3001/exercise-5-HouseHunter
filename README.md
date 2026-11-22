@@ -2,12 +2,7 @@
 
 Exercise 4 template. This is a new application. The Exercise 2 assistant stays deployed as it is.
 
-The agent answers from the wine notes in `api/corpus/` and can call the Exercise 3 FastAPI service through one MCP tool. The chat page has four modes. The mode chooses which tools are offered. The model decides whether to call them.
-
-- Notes offers `search_notes`.
-- Estimate offers `predict_quality`.
-- Both offers both tools.
-- Model alone offers neither.
+The agent answers from the wine notes in `api/corpus/` and can call the Exercise 3 FastAPI service through one MCP tool. The chat page has four modes. You decide which tools each mode offers. The model decides whether to call a tool it was offered.
 
 Models, both pinned:
 
@@ -19,10 +14,16 @@ Models, both pinned:
 
 ## What you change
 
-`mcp_server/predict_quality.py` ships unfinished in two places.
+`api/routers/agent.py`
 
-1. `INPUT_SCHEMA` has no properties. Write the eleven measurement names from `contract.json` into it. That schema is what the agent sees.
-2. `call_quality_service` raises `NotImplementedError`. POST the measurements to `QUALITY_URL` + `/predict` with the header `X-Course-Key`. The key is the `COURSE_KEY` environment variable. Return the `quality` number.
+1. Fill `MODES`. Notes offers `search_notes`. Estimate offers `predict_quality`. Both offers both. Model alone stays empty.
+2. In `run_turn`, append the tool result as a tool message before the next model call.
+3. Write `SCOPE_RULE` in your own words. The assistant stays on the wine notes and the quality estimate, and declines anything else.
+
+`mcp_server/predict_quality.py`
+
+4. `INPUT_SCHEMA` has no properties. Write the eleven measurement names from `contract.json` into it. That schema is what the agent sees.
+5. `call_quality_service` raises `NotImplementedError`. POST the measurements to `QUALITY_URL` + `/predict` with the header `X-Course-Key`. The key is the `COURSE_KEY` environment variable. Return the `quality` number.
 
 Then record four turns in `trials.md` and one route line in `deployment.txt`.
 

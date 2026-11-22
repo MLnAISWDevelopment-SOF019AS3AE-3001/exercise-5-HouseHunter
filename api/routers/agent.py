@@ -26,20 +26,32 @@ AITTA_BASE_URL = "https://aitta-api.csc.fi/openai/v1"
 COLLECTION_ID = "wine-notes"
 MAX_ROUNDS = 4
 
+# Each value is the tools that mode offers the model.
+# The tool names are search_notes and predict_quality.
+# model-alone offers none. These tuples are empty until you fill them.
 MODES = {
-    "notes": ("search_notes",),
-    "estimate": ("predict_quality",),
-    "both": ("search_notes", "predict_quality"),
+    "notes": (),
+    "estimate": (),
+    "both": (),
     "model-alone": (),
 }
 
-SYSTEM_PROMPT = """You are a wine-quality study assistant.
+# Scope rule. Write it in your own words inside this string.
+# The assistant stays on the wine-quality notes and the quality estimate.
+# A question outside that is declined. It does not advise from general knowledge.
+SCOPE_RULE = """
+"""
+
+SYSTEM_PROMPT = f"""You are a wine-quality study assistant.
 
 You may use only the tools offered in this turn.
 - search_notes looks up the wine notes. Cite a note you retrieved as [document_name, page N].
 - predict_quality estimates quality from the eleven laboratory measurements. The quality number in your answer must be the number the tool returned. Do not invent a quality number.
 If a tool is not offered, do not claim you used it.
-If no tools are offered, answer from general knowledge and do not cite a note.
+Do not invent a citation.
+
+Scope rule:
+{SCOPE_RULE}
 """
 
 SEARCH_NOTES_TOOL = {
@@ -287,13 +299,9 @@ async def run_turn(
             else:
                 result = f"{name} is not available in this mode."
             trace.append({"tool": name, "arguments": arguments, "result": result})
-            messages.append(
-                {
-                    "role": "tool",
-                    "tool_call_id": call.id,
-                    "content": result,
-                }
-            )
+            # The result is in the trace. It is not sent back to the model.
+            # Before the next model call, append a tool message for this call.
+            # The role is tool, the id is call.id, and the content is result.
     return last_text or "The agent stopped before an answer.", trace
 
 

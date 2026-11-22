@@ -25,21 +25,9 @@ class _Client:
         self.chat = SimpleNamespace(completions=_Completions(replies))
 
 
-def test_modes_offer_the_matching_tools():
-    quality = [
-        {
-            "type": "function",
-            "function": {"name": "predict_quality", "description": "", "parameters": {}},
-        }
-    ]
-    assert [tool["function"]["name"] for tool in tools_for("notes", quality)] == ["search_notes"]
-    assert [tool["function"]["name"] for tool in tools_for("estimate", quality)] == ["predict_quality"]
-    assert [tool["function"]["name"] for tool in tools_for("both", quality)] == [
-        "search_notes",
-        "predict_quality",
-    ]
-    assert tools_for("model-alone", quality) == []
+def test_mode_names_exist():
     assert set(MODES) == {"notes", "estimate", "both", "model-alone"}
+    assert tools_for("model-alone", []) == []
 
 
 def test_model_alone_does_not_send_tools():
@@ -72,7 +60,16 @@ def test_a_tool_call_is_traced_and_the_next_reply_is_the_answer():
         return await run_turn(
             client,
             "What is residual sugar?",
-            tools_for("notes", []),
+            [
+                {
+                    "type": "function",
+                    "function": {
+                        "name": "search_notes",
+                        "description": "Search the wine notes.",
+                        "parameters": {"type": "object", "properties": {}},
+                    },
+                }
+            ],
             None,
         )
 

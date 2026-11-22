@@ -10,6 +10,7 @@ import sys
 from pathlib import Path
 
 ROOT = Path(__file__).resolve().parents[1]
+AGENT_FILE = ROOT / "api" / "routers" / "agent.py"
 MCP_FILE = ROOT / "mcp_server" / "predict_quality.py"
 TRIALS = ROOT / "trials.md"
 DEPLOYMENT = ROOT / "deployment.txt"
@@ -32,6 +33,32 @@ def check_branch() -> None:
         return
     if not re.fullmatch(r"refs/heads/exercise-4-.+", ref):
         fail("Push the exercise-4-<id> branch. Do not push main.")
+
+
+def check_agent() -> None:
+    if not AGENT_FILE.is_file():
+        fail("Missing api/routers/agent.py")
+    text = read_text(AGENT_FILE)
+    if not re.search(r'"notes":\s*\(\s*"search_notes"\s*,?\s*\)', text):
+        fail('MODES["notes"] should offer search_notes.')
+    if not re.search(r'"estimate":\s*\(\s*"predict_quality"\s*,?\s*\)', text):
+        fail('MODES["estimate"] should offer predict_quality.')
+    both = re.search(r'"both":\s*\(([^)]*)\)', text)
+    if both is None or "search_notes" not in both.group(1) or "predict_quality" not in both.group(1):
+        fail('MODES["both"] should offer search_notes and predict_quality.')
+    if not re.search(r'"model-alone":\s*\(\s*\)', text):
+        fail('MODES["model-alone"] should offer no tools.')
+    if not re.search(r'messages\.append\(\s*\{[\s\S]{0,240}?"role":\s*"tool"', text):
+        fail(
+            "run_turn records the tool result and does not send it back. "
+            "Append a tool message before the next model call."
+        )
+    scope = re.search(r'SCOPE_RULE\s*=\s*"""(.*?)"""', text, flags=re.DOTALL)
+    if scope is None or len(scope.group(1).strip()) < 40:
+        fail(
+            "Write the scope rule in SCOPE_RULE. "
+            "The assistant stays on the wine notes and the quality estimate, and declines anything else."
+        )
 
 
 def check_tool() -> None:
@@ -104,6 +131,7 @@ def check_deployment() -> None:
 
 def main() -> None:
     check_branch()
+    check_agent()
     check_tool()
     check_trials()
     check_deployment()
