@@ -1,0 +1,105 @@
+# Builds run inside the student's own Rahti project.
+# Replace exercise-4-ID with your branch name exercise-4-<id>.
+# Do not build from main. main is the shared template.
+# Until a remote build is connected, upload this directory with:
+#   oc start-build exercise-4-agent --from-dir=. --follow
+#   oc start-build exercise-4-mcp --from-dir=. --follow
+#   oc start-build exercise-4-web --from-dir=. --follow
+apiVersion: image.openshift.io/v1
+kind: ImageStream
+metadata:
+  name: exercise-4-agent
+---
+apiVersion: image.openshift.io/v1
+kind: ImageStream
+metadata:
+  name: exercise-4-mcp
+---
+apiVersion: image.openshift.io/v1
+kind: ImageStream
+metadata:
+  name: exercise-4-web
+---
+apiVersion: build.openshift.io/v1
+kind: BuildConfig
+metadata:
+  name: exercise-4-agent
+  labels:
+    app: exercise-4-agent
+spec:
+  runPolicy: SerialLatestOnly
+  source:
+    type: Git
+    git:
+      uri: https://github.com/MLnAISWDevelopment-SOF019AS3AE-3001/exercise-4-template.git
+      ref: exercise-4-ID
+  strategy:
+    type: Docker
+    dockerStrategy:
+      dockerfilePath: api/Dockerfile
+  output:
+    to:
+      kind: ImageStreamTag
+      name: exercise-4-agent:latest
+  resources:
+    requests:
+      cpu: 500m
+      memory: 2Gi
+    limits:
+      memory: 4Gi
+---
+apiVersion: build.openshift.io/v1
+kind: BuildConfig
+metadata:
+  name: exercise-4-mcp
+  labels:
+    app: exercise-4-mcp
+spec:
+  runPolicy: SerialLatestOnly
+  source:
+    type: Git
+    git:
+      uri: https://github.com/MLnAISWDevelopment-SOF019AS3AE-3001/exercise-4-template.git
+      ref: exercise-4-ID
+  strategy:
+    type: Docker
+    dockerStrategy:
+      dockerfilePath: mcp_server/Dockerfile
+  output:
+    to:
+      kind: ImageStreamTag
+      name: exercise-4-mcp:latest
+  resources:
+    requests:
+      cpu: 200m
+      memory: 512Mi
+    limits:
+      memory: 1Gi
+---
+apiVersion: build.openshift.io/v1
+kind: BuildConfig
+metadata:
+  name: exercise-4-web
+  labels:
+    app: exercise-4-web
+spec:
+  runPolicy: SerialLatestOnly
+  source:
+    type: Git
+    git:
+      uri: https://github.com/MLnAISWDevelopment-SOF019AS3AE-3001/exercise-4-template.git
+      ref: exercise-4-ID
+  strategy:
+    type: Docker
+    dockerStrategy:
+      dockerfilePath: Dockerfile
+  output:
+    to:
+      kind: ImageStreamTag
+      name: exercise-4-web:latest
+  resources:
+    requests:
+      cpu: 500m
+      memory: 1Gi
+    limits:
+      memory: 3Gi

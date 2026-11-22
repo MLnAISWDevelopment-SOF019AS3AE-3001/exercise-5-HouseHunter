@@ -1,0 +1,62 @@
+# See https://help.github.com/articles/ignoring-files/ for more about ignoring files.
+
+# dependencies
+/node_modules
+/.pnp
+.pnp.*
+.yarn/*
+!.yarn/patches
+!.yarn/plugins
+!.yarn/releases
+!.yarn/versions
+
+# testing
+/coverage
+
+# next.js
+/.next/
+/out/
+
+# production
+/build
+
+# misc
+.DS_Store
+*.pem
+
+# debug
+npm-debug.log*
+yarn-debug.log*
+yarn-error.log*
+.pnpm-debug.log*
+
+# env files (can opt-in for committing if needed)
+.env*
+!.env.example
+!.env.production
+# vercel
+.vercel
+
+# typescript
+*.tsbuildinfo
+next-env.d.ts
+
+# python
+__pycache__/
+*.py[cod]
+
+# Demo media copied with the Exercise 2 frontend. This agent does not serve it.
+/public/video/
+/public/diary-demo/
+/public/example-index.json
+
+.claude
+!.env.example
+rahti.md
+
+.mcp.json
+
+# Auto-generated extractor schemas
+api/schemas/extractor_*
+# Solution Wizard per-session workspaces
+.wizard_workspaces/
