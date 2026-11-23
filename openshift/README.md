@@ -22,7 +22,9 @@ oc start-build exercise-4-mcp --from-dir=. --follow
 oc start-build exercise-4-web --from-dir=. --follow
 ```
 
-Run the three `oc start-build` commands from the repository root.
+Run the three `oc start-build` commands from the repository root, one at a time. On this Rahti project each build pod is charged 500m CPU, and the project limit is 4 CPU. Wait until the previous `*-build` pod is gone before you start the next. Pods created by `oc apply` hold their CPU limit while they are in `ImagePullBackOff`.
+
+`oc start-build --follow` can exit with `Unable to connect to the server: unexpected EOF` while the build is still `New`. Run `oc describe build <name>`. When it says `CannotCreateBuildPod` or `exceeded quota`, wait for the previous build pod to disappear, or scale BentoML to zero as below. Start that build again after the quota line is gone.
 
 After you edit `mcp_server/predict_quality.py`, build the MCP image again. The agent image does not contain that file.
 
@@ -32,7 +34,7 @@ After you edit `mcp_server/predict_quality.py`, build the MCP image again. The a
 web https://<host>
 ```
 
-If a new pod stays `Pending`, scale the Exercise 3 BentoML deployment to zero. Leave FastAPI running.
+If a new pod stays `Pending`, or a build stays `New` with `exceeded quota`, scale the Exercise 3 BentoML deployment to zero. Leave FastAPI running. That frees 500m. The quota failure is on the build, and `oc get pods` does not show a build that was never created.
 
 ```bash
 oc scale deployment/exercise-3-bentoml --replicas=0
