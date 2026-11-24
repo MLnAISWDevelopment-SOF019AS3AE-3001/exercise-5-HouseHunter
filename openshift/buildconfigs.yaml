@@ -32,7 +32,7 @@ spec:
     type: Git
     git:
       uri: https://github.com/MLnAISWDevelopment-SOF019AS3AE-3001/exercise-4-template.git
-      ref: exercise-4-ID
+      ref: exercise-4-114
   strategy:
     type: Docker
     dockerStrategy:
@@ -60,7 +60,7 @@ spec:
     type: Git
     git:
       uri: https://github.com/MLnAISWDevelopment-SOF019AS3AE-3001/exercise-4-template.git
-      ref: exercise-4-ID
+      ref: exercise-4-114
   strategy:
     type: Docker
     dockerStrategy:
@@ -88,7 +88,7 @@ spec:
     type: Git
     git:
       uri: https://github.com/MLnAISWDevelopment-SOF019AS3AE-3001/exercise-4-template.git
-      ref: exercise-4-ID
+      ref: exercise-4-114
   strategy:
     type: Docker
     dockerStrategy:

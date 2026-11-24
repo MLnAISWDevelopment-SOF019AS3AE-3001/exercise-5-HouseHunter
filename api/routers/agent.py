@@ -30,9 +30,9 @@ MAX_ROUNDS = 4
 # The tool names are search_notes and predict_quality.
 # model-alone offers none. These tuples are empty until you fill them.
 MODES = {
-    "notes": (),
-    "estimate": (),
-    "both": (),
+    "notes": ("search_notes",),
+    "estimate": ("predict_quality",),
+    "both": ("search_notes", "predict_quality"),
     "model-alone": (),
 }
 
@@ -40,13 +40,15 @@ MODES = {
 # The assistant stays on the wine-quality notes and the quality estimate.
 # A question outside that is declined. It does not advise from general knowledge.
 SCOPE_RULE = """
+- Only answers questions about wine quality and the laboratory measurements that determine it.
+- Decline questions about wine in general, wine tasting, or any other topic.
+- Do not invent a quality number. Use the number returned by the predict_quality tool.
+- Do not invent a citation. Cite only the wine notes you retrieved with search_notes.
 """
 
 SYSTEM_PROMPT = f"""You are a wine-quality study assistant.
 
 You may use only the tools offered in this turn.
-- search_notes looks up the wine notes. Cite a note you retrieved as [document_name, page N].
-- predict_quality estimates quality from the eleven laboratory measurements. The quality number in your answer must be the number the tool returned. Do not invent a quality number.
 If a tool is not offered, do not claim you used it.
 Do not invent a citation.
 
@@ -287,22 +289,31 @@ async def run_turn(
             last_text = message.content.strip()
         for call in calls:
             name = call.function.name
+            raw_arguments = call.function.arguments or "{}"
+            logger.info(
+                "Agent tool call id=%s name=%s arguments=%s",
+                call.id,
+                name,
+                raw_arguments,
+            )
             try:
-                arguments = json.loads(call.function.arguments or "{}")
+                arguments = json.loads(raw_arguments)
             except json.JSONDecodeError:
                 arguments = {}
             if not isinstance(arguments, dict):
                 arguments = {}
-            if name == "search_notes" and name in offered:
-                result = search_notes(arguments)
-            elif name == "predict_quality" and session is not None:
-                result = await _quality_result(session, arguments)
-            else:
-                result = f"{name} is not available in this mode."
+            result = f"{name} is not available in this mode."
+            if name in offered:
+                if name == "search_notes":
+                    result = search_notes(arguments)
+                elif name == "predict_quality" and session is not None:
+                    result = await _quality_result(session, arguments)
             trace.append({"tool": name, "arguments": arguments, "result": result})
             # The result is in the trace. It is not sent back to the model.
             # Before the next model call, append a tool message for this call.
             # The role is tool, the id is call.id, and the content is result.
+            messages.append({"role": "tool", "tool_call_id": call.id, "content": result})
+            
     return last_text or "The agent stopped before an answer.", trace
 
 

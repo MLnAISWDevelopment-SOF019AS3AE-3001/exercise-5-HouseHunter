@@ -29,10 +29,21 @@ TOOL_DESCRIPTION = (
     "Do not calculate a quality number yourself."
 )
 
-# The agent sees this schema. It does not see the Python function.
 INPUT_SCHEMA: dict[str, Any] = {
     "type": "object",
-    "properties": {},
+    "properties": {
+        '"fixed acidity"': {"type": "number"},
+        '"volatile acidity"': {"type": "number"},
+        '"citric acid"': {"type": "number"},
+        '"residual sugar"': {"type": "number"},
+        '"chlorides"': {"type": "number"},
+        '"free sulfur dioxide"': {"type": "number"},
+        '"total sulfur dioxide"': {"type": "number"},
+        '"density"': {"type": "number"},
+        '"pH"': {"type": "number"},
+        '"sulphates"': {"type": "number"},
+        '"alcohol"': {"type": "number"},
+    },
     "required": [],
     "additionalProperties": False,
 }
@@ -45,8 +56,11 @@ def call_quality_service(measurements: dict[str, Any]) -> float:
     Read COURSE_KEY from the environment. Return the quality field as a float.
     """
     timeout = HTTP_TIMEOUT
-    raise NotImplementedError(
-        "Send POST /predict with httpx "
-        f"(timeout {timeout}) for {len(measurements)} measurements "
-        "and return the quality number."
+    response = httpx.post(
+        f"{QUALITY_URL}{PREDICT_PATH}",
+        json=measurements,
+        headers={KEY_HEADER: os.environ["COURSE_KEY"]},
+        timeout=timeout,
     )
+    response.raise_for_status()
+    return float(response.json()["quality"])

@@ -1,2 +1,1 @@
-# Replace this file with one line after the route exists, with no path:
-# web https://exercise-4-web-your-project.2.rahtiapp.fi
+web https://exercise-4-web-ai-mlops-course-project.2.rahtiapp.fi
