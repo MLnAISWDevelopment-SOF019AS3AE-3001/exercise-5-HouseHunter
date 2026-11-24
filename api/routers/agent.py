@@ -271,6 +271,7 @@ async def run_turn(
     ]
     trace: list[dict[str, Any]] = []
     last_text = ""
+    offered = {tool["function"]["name"] for tool in tools}
     for _round in range(MAX_ROUNDS):
         kwargs: dict[str, Any] = {"model": CHAT_MODEL, "messages": messages}
         if tools:
@@ -292,7 +293,7 @@ async def run_turn(
                 arguments = {}
             if not isinstance(arguments, dict):
                 arguments = {}
-            if name == "search_notes":
+            if name == "search_notes" and name in offered:
                 result = search_notes(arguments)
             elif name == "predict_quality" and session is not None:
                 result = await _quality_result(session, arguments)
