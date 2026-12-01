@@ -1,0 +1,1 @@
+web https://exercise-4-web-ai-mlops-course-project.2.rahtiapp.fi
