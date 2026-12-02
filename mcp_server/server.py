@@ -1,8 +1,8 @@
-"""MCP server for the wine-quality tool.
+"""MCP server for HouseHunter.
 
-MCPServer is the MCP Python SDK's tool server. The tool the agent sees is
-predict_quality: its name, its description, the input schema in
-predict_quality.py, and the function that runs when the tool is called.
+MCPServer is the MCP Python SDK's tool server. The agent sees predict_price:
+its name, its description, the input schema in predict_price.py, and the
+function that runs when the tool is called. area_info is added later.
 """
 
 from __future__ import annotations
@@ -16,22 +16,22 @@ from starlette.requests import Request
 from starlette.responses import JSONResponse
 
 try:
-    from predict_quality import INPUT_SCHEMA, TOOL_DESCRIPTION, call_quality_service
+    from predict_price import INPUT_SCHEMA, TOOL_DESCRIPTION, call_price_service
 except ImportError:
-    from mcp_server.predict_quality import INPUT_SCHEMA, TOOL_DESCRIPTION, call_quality_service
+    from mcp_server.predict_price import INPUT_SCHEMA, TOOL_DESCRIPTION, call_price_service
 
 
-def predict_quality(measurements: dict[str, Any]) -> str:
-    """Run the quality handler and return its number as JSON."""
-    quality = call_quality_service(measurements)
-    return json.dumps({"quality": quality})
+def predict_price(inputs: dict[str, Any]) -> str:
+    """Run the price handler and return its number as JSON."""
+    price = call_price_service(inputs)
+    return json.dumps({"price_per_m2": price})
 
 
 def build_tool() -> Tool:
-    """Register predict_quality with the schema students edit."""
+    """Register predict_price with its input schema."""
     tool = Tool.from_function(
-        predict_quality,
-        name="predict_quality",
+        predict_price,
+        name="predict_price",
         description=TOOL_DESCRIPTION,
         structured_output=False,
     )
@@ -39,7 +39,7 @@ def build_tool() -> Tool:
     tool.parameters = INPUT_SCHEMA
 
     def validate_arguments(arguments: dict[str, Any] | None) -> dict[str, Any]:
-        return {"measurements": dict(arguments or {})}
+        return {"inputs": dict(arguments or {})}
 
     # FuncMetadata is a Pydantic model, so the method is replaced this way.
     object.__setattr__(tool.fn_metadata, "validate_arguments", validate_arguments)
@@ -47,8 +47,8 @@ def build_tool() -> Tool:
 
 
 mcp = MCPServer(
-    name="exercise-4-quality",
-    instructions="One tool, predict_quality, estimates wine quality from laboratory measurements.",
+    name="househunter-tools",
+    instructions="predict_price estimates the price per m2 for a Helsinki postcode area, house type and year.",
     tools=[build_tool()],
 )
 

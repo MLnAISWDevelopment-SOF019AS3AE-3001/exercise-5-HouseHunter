@@ -17,14 +17,14 @@ type Turn = {
 };
 
 const MODES = [
-  { id: "notes", label: "Notes" },
-  { id: "estimate", label: "Estimate" },
+  { id: "price", label: "Price" },
+  { id: "area", label: "Area" },
   { id: "both", label: "Both" },
   { id: "model-alone", label: "Model alone" },
 ] as const;
 
 export default function ChatPage() {
-  const [mode, setMode] = useState<(typeof MODES)[number]["id"]>("notes");
+  const [mode, setMode] = useState<(typeof MODES)[number]["id"]>("price");
   const [question, setQuestion] = useState("");
   const [pending, setPending] = useState(false);
   const [turns, setTurns] = useState<Turn[]>([]);
@@ -77,9 +77,9 @@ export default function ChatPage() {
       <div className="space-y-2">
         <h1 className="font-serif text-3xl font-semibold tracking-tight">Chat</h1>
         <p className="text-muted-foreground">
-          Choose a mode, then ask in your own words. The trace under the answer
-          is what you paste into trials.md. The first answer can wait while the
-          language model starts.
+          Ask about apartment prices per m² in Helsinki postcode areas. The
+          trace under the answer shows which tools HouseHunter used. The first
+          answer can wait while the language model starts.
         </p>
       </div>
       <form onSubmit={onSubmit} className="space-y-4">
