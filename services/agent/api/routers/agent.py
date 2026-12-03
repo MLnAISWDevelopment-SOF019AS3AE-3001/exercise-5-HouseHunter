@@ -10,13 +10,20 @@ from __future__ import annotations
 import json
 import logging
 import os
+from collections.abc import AsyncGenerator
 from contextlib import AsyncExitStack
 from typing import Any
 
 import hmac
 from fastapi import APIRouter, Depends, Header, HTTPException
-from openai import OpenAI
+from fastapi.responses import StreamingResponse
+from openai import AsyncOpenAI
 from pydantic import BaseModel, Field
+
+try:
+    from utils.sse import sse_event
+except ImportError:
+    from api.utils.sse import sse_event
 
 logger = logging.getLogger(__name__)
 
@@ -98,18 +105,7 @@ router = APIRouter(dependencies=[Depends(require_course_password)])
 class AskRequest(BaseModel):
     question: str = Field(min_length=1, max_length=4000)
     mode: str
-
-
-class TraceStep(BaseModel):
-    tool: str
-    arguments: dict[str, Any]
-    result: str
-
-
-class AskResponse(BaseModel):
-    answer: str
-    mode: str
-    trace: list[TraceStep]
+    thinking_mode: bool = False
 
 
 def tools_for(mode: str, quality_tools: list[dict[str, Any]]) -> list[dict[str, Any]]:
@@ -211,36 +207,17 @@ def search_notes(arguments: dict[str, Any]) -> str:
     return "\n\n".join(blocks)
 
 
-def chat_client() -> OpenAI:
+def chat_client() -> AsyncOpenAI:
     try:
         from utils.config import get_api_config
     except ImportError:
         from api.utils.config import get_api_config
 
     config = get_api_config()
-    return OpenAI(
+    return AsyncOpenAI(
         api_key=config.get("api_key"),
         base_url=config.get("base_url") or AITTA_BASE_URL,
     )
-
-
-def _message_dict(message: Any) -> dict[str, Any]:
-    tool_calls = []
-    for call in message.tool_calls or []:
-        tool_calls.append(
-            {
-                "id": call.id,
-                "type": "function",
-                "function": {
-                    "name": call.function.name,
-                    "arguments": call.function.arguments or "{}",
-                },
-            }
-        )
-    payload: dict[str, Any] = {"role": "assistant", "content": message.content or ""}
-    if tool_calls:
-        payload["tool_calls"] = tool_calls
-    return payload
 
 
 async def _quality_result(session: Any, arguments: dict[str, Any]) -> str:
@@ -260,13 +237,14 @@ def _result_text(result: Any) -> str:
     return "\n".join(parts)
 
 
-async def run_turn(
-    client: OpenAI,
+async def run_turn_stream(
+    client: AsyncOpenAI,
     question: str,
     tools: list[dict[str, Any]],
     session: Any | None,
-) -> tuple[str, list[dict[str, Any]]]:
-    """Call the chat model, run any tool it requests, and stop after MAX_ROUNDS."""
+    thinking_mode: bool = False,
+) -> AsyncGenerator[tuple[str, dict[str, Any]], None]:
+    """Stream answer and reasoning deltas while preserving the tool loop."""
     messages: list[dict[str, Any]] = [
         {"role": "system", "content": SYSTEM_PROMPT},
         {"role": "user", "content": question},
@@ -275,24 +253,72 @@ async def run_turn(
     last_text = ""
     offered = {tool["function"]["name"] for tool in tools}
     for _round in range(MAX_ROUNDS):
-        kwargs: dict[str, Any] = {"model": CHAT_MODEL, "messages": messages}
+        kwargs: dict[str, Any] = {
+            "model": CHAT_MODEL,
+            "messages": messages,
+            "stream": True,
+        }
         if tools:
             kwargs["tools"] = tools
             kwargs["tool_choice"] = "auto"
-        response = client.chat.completions.create(**kwargs)
-        message = response.choices[0].message
-        calls = list(message.tool_calls or [])
+        if thinking_mode:
+            kwargs["reasoning_effort"] = "high"
+
+        response = await client.chat.completions.create(**kwargs)
+        content_parts: list[str] = []
+        tool_calls: dict[int, dict[str, Any]] = {}
+        async for chunk in response:
+            choices = getattr(chunk, "choices", None) or []
+            if not choices:
+                continue
+            delta = getattr(choices[0], "delta", None)
+            if delta is None:
+                continue
+            content = getattr(delta, "content", None)
+            if content:
+                content_parts.append(content)
+                yield "delta", {"text": content}
+            reasoning = getattr(delta, "reasoning_content", None)
+            if reasoning is None:
+                reasoning = getattr(delta, "reasoning", None)
+            if thinking_mode and reasoning:
+                yield "reasoning", {"text": reasoning}
+            for call_delta in getattr(delta, "tool_calls", None) or []:
+                index = call_delta.index
+                call = tool_calls.setdefault(
+                    index,
+                    {
+                        "id": "",
+                        "type": "function",
+                        "function": {"name": "", "arguments": ""},
+                    },
+                )
+                if call_delta.id:
+                    call["id"] = call_delta.id
+                function = call_delta.function
+                if function and function.name:
+                    call["function"]["name"] += function.name
+                if function and function.arguments:
+                    call["function"]["arguments"] += function.arguments
+
+        last_text = "".join(content_parts)
+        calls = [tool_calls[index] for index in sorted(tool_calls)]
         if not calls:
-            return (message.content or "").strip(), trace
-        messages.append(_message_dict(message))
-        if message.content:
-            last_text = message.content.strip()
+            yield "done", {"answer": last_text, "trace": trace}
+            return
+        messages.append(
+            {
+                "role": "assistant",
+                "content": last_text or None,
+                "tool_calls": calls,
+            }
+        )
         for call in calls:
-            name = call.function.name
-            raw_arguments = call.function.arguments or "{}"
+            name = call["function"]["name"]
+            raw_arguments = call["function"]["arguments"] or "{}"
             logger.info(
                 "Agent tool call id=%s name=%s arguments=%s",
-                call.id,
+                call["id"],
                 name,
                 raw_arguments,
             )
@@ -309,12 +335,14 @@ async def run_turn(
                 elif name == "predict_quality" and session is not None:
                     result = await _quality_result(session, arguments)
             trace.append({"tool": name, "arguments": arguments, "result": result})
-            # The result is in the trace. It is not sent back to the model.
-            # Before the next model call, append a tool message for this call.
-            # The role is tool, the id is call.id, and the content is result.
-            messages.append({"role": "tool", "tool_call_id": call.id, "content": result})
-            
-    return last_text or "The agent stopped before an answer.", trace
+            messages.append(
+                {"role": "tool", "tool_call_id": call["id"], "content": result}
+            )
+
+    answer = last_text or "The agent stopped before an answer."
+    if not last_text:
+        yield "delta", {"text": answer}
+    yield "done", {"answer": answer, "trace": trace}
 
 
 def _quality_specs(listed: Any) -> list[dict[str, Any]]:
@@ -346,50 +374,47 @@ async def _open_quality_session(stack: AsyncExitStack) -> Any:
     return session
 
 
-@router.post("/query", response_model=AskResponse)
-async def query(body: AskRequest) -> AskResponse:
+async def _stream_response(body: AskRequest, client: AsyncOpenAI) -> AsyncGenerator[str, None]:
+    async with AsyncExitStack() as stack:
+        try:
+            session = None
+            quality_tools: list[dict[str, Any]] = []
+            if "predict_quality" in MODES[body.mode]:
+                session = await _open_quality_session(stack)
+                listed = await session.list_tools()
+                quality_tools = _quality_specs(listed)
+                if not quality_tools:
+                    raise RuntimeError("The MCP server has no predict_quality tool.")
+            async for event_type, data in run_turn_stream(
+                client,
+                body.question.strip(),
+                tools_for(body.mode, quality_tools),
+                session,
+                thinking_mode=body.thinking_mode,
+            ):
+                if event_type == "done":
+                    data["mode"] = body.mode
+                yield sse_event(event_type, data)
+        except Exception as exc:
+            logger.exception("Agent turn failed")
+            yield sse_event("error", {"message": str(exc)})
+
+
+@router.post("/query")
+async def query(body: AskRequest) -> StreamingResponse:
     if body.mode not in MODES:
         raise HTTPException(
             status_code=400,
             detail="mode is one of notes, estimate, both, model-alone",
         )
-    async with AsyncExitStack() as stack:
-        session = None
-        quality_tools: list[dict[str, Any]] = []
-        if "predict_quality" in MODES[body.mode]:
-            try:
-                session = await _open_quality_session(stack)
-                listed = await session.list_tools()
-                quality_tools = _quality_specs(listed)
-            except Exception as exc:
-                logger.exception("MCP server did not list tools")
-                raise HTTPException(
-                    status_code=502,
-                    detail=f"The MCP server did not list predict_quality. {exc}",
-                ) from exc
-            if not quality_tools:
-                raise HTTPException(
-                    status_code=502,
-                    detail="The MCP server has no predict_quality tool.",
-                )
-        try:
-            client = chat_client()
-        except HTTPException:
-            raise
-        except Exception as exc:
-            raise HTTPException(status_code=503, detail=str(exc)) from exc
-        try:
-            answer, trace = await run_turn(
-                client,
-                body.question.strip(),
-                tools_for(body.mode, quality_tools),
-                session,
-            )
-        except Exception as exc:
-            logger.exception("Agent turn failed")
-            raise HTTPException(status_code=502, detail=str(exc)) from exc
-    return AskResponse(
-        answer=answer,
-        mode=body.mode,
-        trace=[TraceStep(**step) for step in trace],
+    try:
+        client = chat_client()
+    except HTTPException:
+        raise
+    except Exception as exc:
+        raise HTTPException(status_code=503, detail=str(exc)) from exc
+    return StreamingResponse(
+        _stream_response(body, client),
+        media_type="text/event-stream",
+        headers={"Cache-Control": "no-cache", "X-Accel-Buffering": "no"},
     )

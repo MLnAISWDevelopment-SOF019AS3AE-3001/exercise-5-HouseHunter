@@ -28,6 +28,12 @@ oc apply -f services/web/deployment.yaml
 
 Each service lives under `services/<service>/`, including its deployment manifest. GitHub Actions has one workflow per service and a configuration-only workflow for shared OpenShift YAML. Configure `OPENSHIFT_SERVER`, `OPENSHIFT_TOKEN`, and `OPENSHIFT_PROJECT` as repository secrets. A push to `main` under a service directory runs only that service's workflow. Changes to shared BuildConfig, Service, or Route YAML only apply configuration; they do not build images. Use **Actions → Run workflow** to deploy one service manually. OpenShift clones the exact pushed commit, builds its image, and rolls out the matching Deployment.
 
+To build from a local checkout, run the command from the repository root. The BuildConfig's `dockerfilePath` is relative to the uploaded source root:
+
+```bash
+oc start-build exercise-5-agent --from-dir=. --follow
+```
+
 `oc get route exercise-5-web` prints the host. Save it to `services/web/deployment.txt` as one line:
 
 ```text
