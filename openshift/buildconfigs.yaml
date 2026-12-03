@@ -1,38 +1,43 @@
 # Builds run inside the student's own Rahti project.
-# Replace exercise-4-ID with your branch name exercise-4-<id>.
-# Do not build from main. main is the shared template.
+# All image builds pull the main branch from the Exercise 5 repository.
 # Until a remote build is connected, upload this directory with:
-#   oc start-build exercise-4-agent --from-dir=. --follow
-#   oc start-build exercise-4-mcp --from-dir=. --follow
-#   oc start-build exercise-4-web --from-dir=. --follow
+#   oc start-build exercise-5-agent --from-dir=. --follow
+#   oc start-build exercise-5-mcp --from-dir=. --follow
+#   oc start-build exercise-5-web --from-dir=. --follow
+#   oc start-build exercise-5-fastapi --from-dir=. --follow
 apiVersion: image.openshift.io/v1
 kind: ImageStream
 metadata:
-  name: exercise-4-agent
+  name: exercise-5-agent
 ---
 apiVersion: image.openshift.io/v1
 kind: ImageStream
 metadata:
-  name: exercise-4-mcp
+  name: exercise-5-fastapi
 ---
 apiVersion: image.openshift.io/v1
 kind: ImageStream
 metadata:
-  name: exercise-4-web
+  name: exercise-5-mcp
+---
+apiVersion: image.openshift.io/v1
+kind: ImageStream
+metadata:
+  name: exercise-5-web
 ---
 apiVersion: build.openshift.io/v1
 kind: BuildConfig
 metadata:
-  name: exercise-4-agent
+  name: exercise-5-agent
   labels:
-    app: exercise-4-agent
+    app: exercise-5-agent
 spec:
   runPolicy: SerialLatestOnly
   source:
     type: Git
     git:
-      uri: https://github.com/MLnAISWDevelopment-SOF019AS3AE-3001/exercise-4-template.git
-      ref: exercise-4-114
+      uri: https://github.com/MLnAISWDevelopment-SOF019AS3AE-3001/exercise-5-HouseHunter.git
+      ref: main
   strategy:
     type: Docker
     dockerStrategy:
@@ -40,7 +45,7 @@ spec:
   output:
     to:
       kind: ImageStreamTag
-      name: exercise-4-agent:latest
+      name: exercise-5-agent:latest
   resources:
     requests:
       cpu: 500m
@@ -51,16 +56,16 @@ spec:
 apiVersion: build.openshift.io/v1
 kind: BuildConfig
 metadata:
-  name: exercise-4-mcp
+  name: exercise-5-mcp
   labels:
-    app: exercise-4-mcp
+    app: exercise-5-mcp
 spec:
   runPolicy: SerialLatestOnly
   source:
     type: Git
     git:
-      uri: https://github.com/MLnAISWDevelopment-SOF019AS3AE-3001/exercise-4-template.git
-      ref: exercise-4-114
+      uri: https://github.com/MLnAISWDevelopment-SOF019AS3AE-3001/exercise-5-HouseHunter.git
+      ref: main
   strategy:
     type: Docker
     dockerStrategy:
@@ -68,7 +73,7 @@ spec:
   output:
     to:
       kind: ImageStreamTag
-      name: exercise-4-mcp:latest
+      name: exercise-5-mcp:latest
   resources:
     requests:
       cpu: 200m
@@ -79,16 +84,16 @@ spec:
 apiVersion: build.openshift.io/v1
 kind: BuildConfig
 metadata:
-  name: exercise-4-web
+  name: exercise-5-web
   labels:
-    app: exercise-4-web
+    app: exercise-5-web
 spec:
   runPolicy: SerialLatestOnly
   source:
     type: Git
     git:
-      uri: https://github.com/MLnAISWDevelopment-SOF019AS3AE-3001/exercise-4-template.git
-      ref: exercise-4-114
+      uri: https://github.com/MLnAISWDevelopment-SOF019AS3AE-3001/exercise-5-HouseHunter.git
+      ref: main
   strategy:
     type: Docker
     dockerStrategy:
@@ -96,7 +101,35 @@ spec:
   output:
     to:
       kind: ImageStreamTag
-      name: exercise-4-web:latest
+      name: exercise-5-web:latest
+  resources:
+    requests:
+      cpu: 500m
+      memory: 1Gi
+    limits:
+      memory: 3Gi
+---
+apiVersion: build.openshift.io/v1
+kind: BuildConfig
+metadata:
+  name: exercise-5-fastapi
+  labels:
+    app: exercise-5-fastapi
+spec:
+  runPolicy: SerialLatestOnly
+  source:
+    type: Git
+    git:
+      uri: https://github.com/MLnAISWDevelopment-SOF019AS3AE-3001/exercise-5-HouseHunter.git
+      ref: main
+  strategy:
+    type: Docker
+    dockerStrategy:
+      dockerfilePath: fastapi_server/Dockerfile
+  output:
+    to:
+      kind: ImageStreamTag
+      name: exercise-5-fastapi:latest
   resources:
     requests:
       cpu: 500m

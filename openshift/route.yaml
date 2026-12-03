@@ -1,9 +1,9 @@
 apiVersion: route.openshift.io/v1
 kind: Route
 metadata:
-  name: exercise-4-web
+  name: exercise-5-web
   labels:
-    app: exercise-4-web
+    app: exercise-5-web
   annotations:
     # The first question can wait while the cloud vendor AI API service loads a cold model.
     haproxy.router.openshift.io/timeout: 15m
@@ -12,10 +12,27 @@ metadata:
 spec:
   to:
     kind: Service
-    name: exercise-4-web
+    name: exercise-5-web
     weight: 100
   port:
     targetPort: 3000
+  tls:
+    termination: edge
+    insecureEdgeTerminationPolicy: Redirect
+---
+apiVersion: route.openshift.io/v1
+kind: Route
+metadata:
+  name: exercise-5-fastapi
+  labels:
+    app: exercise-5-fastapi
+spec:
+  to:
+    kind: Service
+    name: exercise-5-fastapi
+    weight: 100
+  port:
+    targetPort: 8000
   tls:
     termination: edge
     insecureEdgeTerminationPolicy: Redirect

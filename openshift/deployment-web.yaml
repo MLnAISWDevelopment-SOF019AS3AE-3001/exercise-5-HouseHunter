@@ -1,33 +1,33 @@
 apiVersion: apps/v1
 kind: Deployment
 metadata:
-  name: exercise-4-web
+  name: exercise-5-web
   labels:
-    app: exercise-4-web
+    app: exercise-5-web
   annotations:
-    image.openshift.io/triggers: '[{"from":{"kind":"ImageStreamTag","name":"exercise-4-web:latest"},"fieldPath":"spec.template.spec.containers[?(@.name==\"web\")].image"}]'
+    image.openshift.io/triggers: '[{"from":{"kind":"ImageStreamTag","name":"exercise-5-web:latest"},"fieldPath":"spec.template.spec.containers[?(@.name==\"web\")].image"}]'
 spec:
   replicas: 1
   selector:
     matchLabels:
-      app: exercise-4-web
+      app: exercise-5-web
   template:
     metadata:
       labels:
-        app: exercise-4-web
+        app: exercise-5-web
     spec:
       containers:
         - name: web
-          image: exercise-4-web:latest
+          image: exercise-5-web:latest
           ports:
             - containerPort: 3000
           env:
             - name: BACKEND_URL
-              value: http://exercise-4-agent:8000
+              value: http://exercise-5-agent:8000
             - name: COURSE_PASSWORD
               valueFrom:
                 secretKeyRef:
-                  name: exercise-4-access
+                  name: exercise-5-access
                   key: COURSE_PASSWORD
           readinessProbe:
             httpGet:

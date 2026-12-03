@@ -1,0 +1,41 @@
+apiVersion: apps/v1
+kind: Deployment
+metadata:
+  name: exercise-5-fastapi
+  labels:
+    app: exercise-5-fastapi
+  annotations:
+    image.openshift.io/triggers: '[{"from":{"kind":"ImageStreamTag","name":"exercise-5-fastapi:latest"},"fieldPath":"spec.template.spec.containers[?(@.name==\"fastapi\")].image"}]'
+spec:
+  replicas: 1
+  selector:
+    matchLabels:
+      app: exercise-5-fastapi
+  template:
+    metadata:
+      labels:
+        app: exercise-5-fastapi
+    spec:
+      containers:
+        - name: fastapi
+          image: exercise-5-fastapi:latest
+          ports:
+            - containerPort: 8000
+          env:
+            - name: COURSE_KEY
+              valueFrom:
+                secretKeyRef:
+                  name: exercise-5-access
+                  key: COURSE_KEY
+          readinessProbe:
+            httpGet:
+              path: /health
+              port: 8000
+            initialDelaySeconds: 5
+            periodSeconds: 10
+          resources:
+            requests:
+              cpu: 100m
+              memory: 256Mi
+            limits:
+              memory: 512Mi

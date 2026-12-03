@@ -1,33 +1,33 @@
 apiVersion: apps/v1
 kind: Deployment
 metadata:
-  name: exercise-4-mcp
+  name: exercise-5-mcp
   labels:
-    app: exercise-4-mcp
+    app: exercise-5-mcp
   annotations:
-    image.openshift.io/triggers: '[{"from":{"kind":"ImageStreamTag","name":"exercise-4-mcp:latest"},"fieldPath":"spec.template.spec.containers[?(@.name==\"mcp\")].image"}]'
+    image.openshift.io/triggers: '[{"from":{"kind":"ImageStreamTag","name":"exercise-5-mcp:latest"},"fieldPath":"spec.template.spec.containers[?(@.name==\"mcp\")].image"}]'
 spec:
   replicas: 1
   selector:
     matchLabels:
-      app: exercise-4-mcp
+      app: exercise-5-mcp
   template:
     metadata:
       labels:
-        app: exercise-4-mcp
+        app: exercise-5-mcp
     spec:
       containers:
         - name: mcp
-          image: exercise-4-mcp:latest
+          image: exercise-5-mcp:latest
           ports:
             - containerPort: 8000
           env:
             - name: QUALITY_URL
-              value: http://exercise-3-fastapi:8000
+              value: http://exercise-5-fastapi:8000
             - name: COURSE_KEY
               valueFrom:
                 secretKeyRef:
-                  name: exercise-3-access
+                  name: exercise-5-access
                   key: COURSE_KEY
           readinessProbe:
             httpGet:

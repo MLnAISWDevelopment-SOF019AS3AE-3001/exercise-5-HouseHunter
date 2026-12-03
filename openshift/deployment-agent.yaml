@@ -1,24 +1,24 @@
 apiVersion: apps/v1
 kind: Deployment
 metadata:
-  name: exercise-4-agent
+  name: exercise-5-agent
   labels:
-    app: exercise-4-agent
+    app: exercise-5-agent
   annotations:
-    image.openshift.io/triggers: '[{"from":{"kind":"ImageStreamTag","name":"exercise-4-agent:latest"},"fieldPath":"spec.template.spec.containers[?(@.name==\"agent\")].image"}]'
+    image.openshift.io/triggers: '[{"from":{"kind":"ImageStreamTag","name":"exercise-5-agent:latest"},"fieldPath":"spec.template.spec.containers[?(@.name==\"agent\")].image"}]'
 spec:
   replicas: 1
   selector:
     matchLabels:
-      app: exercise-4-agent
+      app: exercise-5-agent
   template:
     metadata:
       labels:
-        app: exercise-4-agent
+        app: exercise-5-agent
     spec:
       containers:
         - name: agent
-          image: exercise-4-agent:latest
+          image: exercise-5-agent:latest
           ports:
             - containerPort: 8000
           env:
@@ -31,7 +31,7 @@ spec:
             - name: AITTA_BASE_URL
               value: https://aitta-api.csc.fi/openai/v1
             - name: MCP_URL
-              value: http://exercise-4-mcp:8000
+              value: http://exercise-5-mcp:8000
             - name: AITTA_API_KEY
               valueFrom:
                 secretKeyRef:
@@ -40,7 +40,7 @@ spec:
             - name: COURSE_PASSWORD
               valueFrom:
                 secretKeyRef:
-                  name: exercise-4-access
+                  name: exercise-5-access
                   key: COURSE_PASSWORD
           readinessProbe:
             httpGet:
