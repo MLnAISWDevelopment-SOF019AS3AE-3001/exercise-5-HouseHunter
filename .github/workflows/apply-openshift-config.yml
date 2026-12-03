@@ -1,0 +1,27 @@
+name: Apply shared OpenShift config
+
+on:
+  push:
+    branches:
+      - main
+    paths:
+      - "openshift/buildconfigs.yaml"
+      - "openshift/services.yaml"
+      - "openshift/route.yaml"
+      - ".github/actions/apply-openshift/**"
+      - ".github/workflows/apply-openshift-config.yml"
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+jobs:
+  apply:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: ./.github/actions/apply-openshift
+        with:
+          openshift_server: ${{ secrets.OPENSHIFT_SERVER }}
+          openshift_token: ${{ secrets.OPENSHIFT_TOKEN }}
+          openshift_project: ${{ secrets.OPENSHIFT_PROJECT }}

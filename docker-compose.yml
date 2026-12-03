@@ -1,6 +1,8 @@
 services:
   frontend:
-    build: .
+    build:
+      context: .
+      dockerfile: services/web/Dockerfile
     ports:
       - "3000:3000"
     environment:
@@ -10,12 +12,9 @@ services:
 
   api:
     build:
-      context: ../..
-      dockerfile: implementation_layer/api/Dockerfile
+      context: .
+      dockerfile: services/agent/Dockerfile
     ports:
       - "8000:8000"
     environment:
       - OPENAI_API_KEY=${OPENAI_API_KEY}
-    volumes:
-      - ../..:/app
-    command: uvicorn implementation_layer.api.main:app --host 0.0.0.0 --port 8000 --reload

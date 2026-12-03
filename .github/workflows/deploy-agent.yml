@@ -1,0 +1,26 @@
+name: Deploy agent
+
+on:
+  push:
+    branches:
+      - main
+    paths:
+      - "services/agent/**"
+      - ".dockerignore"
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+jobs:
+  deploy:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: ./.github/actions/deploy-openshift
+        with:
+          buildconfig: exercise-5-agent
+          deployment: exercise-5-agent
+          openshift_server: ${{ secrets.OPENSHIFT_SERVER }}
+          openshift_token: ${{ secrets.OPENSHIFT_TOKEN }}
+          openshift_project: ${{ secrets.OPENSHIFT_PROJECT }}

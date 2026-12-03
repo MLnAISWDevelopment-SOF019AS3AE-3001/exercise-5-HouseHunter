@@ -10,10 +10,10 @@ import sys
 from pathlib import Path
 
 ROOT = Path(__file__).resolve().parents[1]
-AGENT_FILE = ROOT / "api" / "routers" / "agent.py"
-MCP_FILE = ROOT / "mcp_server" / "predict_quality.py"
+AGENT_FILE = ROOT / "services" / "agent" / "api" / "routers" / "agent.py"
+MCP_FILE = ROOT / "services" / "mcp" / "predict_quality.py"
 TRIALS = ROOT / "trials.md"
-DEPLOYMENT = ROOT / "deployment.txt"
+DEPLOYMENT = ROOT / "services" / "web" / "deployment.txt"
 HEADINGS = ("Notes", "Estimate", "Both", "Model alone")
 FIELDS = ("Prompt", "Trace", "Answer", "What this mode changed")
 
@@ -37,7 +37,7 @@ def check_branch() -> None:
 
 def check_agent() -> None:
     if not AGENT_FILE.is_file():
-        fail("Missing api/routers/agent.py")
+        fail("Missing services/agent/api/routers/agent.py")
     text = read_text(AGENT_FILE)
     if not re.search(r'"notes":\s*\(\s*"search_notes"\s*,?\s*\)', text):
         fail('MODES["notes"] should offer search_notes.')
@@ -63,7 +63,7 @@ def check_agent() -> None:
 
 def check_tool() -> None:
     if not MCP_FILE.is_file():
-        fail("Missing mcp_server/predict_quality.py")
+        fail("Missing services/mcp/predict_quality.py")
     text = read_text(MCP_FILE)
     if "NotImplementedError" in text:
         fail(
@@ -72,7 +72,7 @@ def check_tool() -> None:
         )
     if re.search(r'"properties"\s*:\s*\{\s*\}', text):
         fail("INPUT_SCHEMA has no properties. Add the eleven measurements from contract.json.")
-    contract = json.loads(read_text(ROOT / "contract.json"))
+    contract = json.loads(read_text(ROOT / "services" / "fastapi" / "contract.json"))
     missing = [name for name in contract["columns"] if name not in text]
     if missing:
         fail("INPUT_SCHEMA is missing: " + ", ".join(missing))
@@ -112,7 +112,7 @@ def check_trials() -> None:
 
 def check_deployment() -> None:
     if not DEPLOYMENT.is_file():
-        fail("Missing deployment.txt")
+        fail("Missing services/web/deployment.txt")
     lines = []
     for raw in read_text(DEPLOYMENT).splitlines():
         line = raw.strip()

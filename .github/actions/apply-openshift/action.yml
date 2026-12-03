@@ -1,0 +1,44 @@
+name: Apply OpenShift manifests
+description: Log in and apply all Exercise 5 OpenShift resources.
+
+inputs:
+  openshift_server:
+    description: OpenShift API URL
+    required: true
+  openshift_token:
+    description: OpenShift service account token
+    required: true
+  openshift_project:
+    description: OpenShift project name
+    required: true
+
+runs:
+  using: composite
+  steps:
+    - name: Install OpenShift CLI
+      uses: redhat-actions/openshift-tools-installer@v3
+      with:
+        oc: "stable-4.22"
+
+    - name: Log in to OpenShift
+      shell: bash
+      env:
+        OPENSHIFT_SERVER: ${{ inputs.openshift_server }}
+        OPENSHIFT_TOKEN: ${{ inputs.openshift_token }}
+        OPENSHIFT_PROJECT: ${{ inputs.openshift_project }}
+      run: |
+        set -euo pipefail
+        oc login "$OPENSHIFT_SERVER" --token="$OPENSHIFT_TOKEN" --insecure-skip-tls-verify
+        oc project "$OPENSHIFT_PROJECT"
+
+    - name: Apply OpenShift manifests
+      shell: bash
+      run: |
+        set -euo pipefail
+        oc apply -f openshift/buildconfigs.yaml
+        oc apply -f openshift/services.yaml
+        oc apply -f services/agent/deployment.yaml
+        oc apply -f services/mcp/deployment.yaml
+        oc apply -f services/web/deployment.yaml
+        oc apply -f services/fastapi/deployment.yaml
+        oc apply -f openshift/route.yaml

@@ -1,0 +1,39 @@
+name: Build and deploy OpenShift service
+description: Apply OpenShift resources, build one image, and wait for rollout.
+
+inputs:
+  buildconfig:
+    description: OpenShift BuildConfig name
+    required: true
+  deployment:
+    description: OpenShift Deployment name
+    required: true
+  openshift_server:
+    description: OpenShift API URL
+    required: true
+  openshift_token:
+    description: OpenShift service account token
+    required: true
+  openshift_project:
+    description: OpenShift project name
+    required: true
+
+runs:
+  using: composite
+  steps:
+    - uses: ./.github/actions/apply-openshift
+      with:
+        openshift_server: ${{ inputs.openshift_server }}
+        openshift_token: ${{ inputs.openshift_token }}
+        openshift_project: ${{ inputs.openshift_project }}
+
+    - name: Build and deploy
+      shell: bash
+      env:
+        BUILDCONFIG: ${{ inputs.buildconfig }}
+        DEPLOYMENT: ${{ inputs.deployment }}
+        GITHUB_SHA: ${{ github.sha }}
+      run: |
+        set -euo pipefail
+        oc start-build "$BUILDCONFIG" --commit="$GITHUB_SHA" --follow
+        oc rollout status "deployment/$DEPLOYMENT" --timeout=10m

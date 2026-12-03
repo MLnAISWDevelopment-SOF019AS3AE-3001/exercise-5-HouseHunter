@@ -15,3 +15,14 @@ TBD
 
 ## Application
 TBD
+
+## Service layout
+
+- [`services/web/`](./services/web/) contains the Next.js app, its assets, dependencies, Dockerfile, and deployment manifest.
+- [`services/agent/`](./services/agent/) contains the agent API, Python project config, Dockerfile, and deployment manifest.
+- [`services/mcp/`](./services/mcp/) contains the MCP server, dependencies, Dockerfile, and deployment manifest.
+- [`services/fastapi/`](./services/fastapi/) contains the prediction API, runtime/model artifacts, Dockerfile, and deployment manifest.
+
+Each service has an independent GitHub Actions workflow. Changes under one service directory trigger that service; common OpenShift resources remain under [`openshift/`](./openshift/) and apply without rebuilding images.
+
+Run web commands from `services/web/` (for example, `bun dev` or `bun run dev:all`). The web package's `dev:api` script starts the agent API from `services/agent/`.

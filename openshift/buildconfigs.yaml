@@ -1,10 +1,6 @@
 # Builds run inside the student's own Rahti project.
 # All image builds pull the main branch from the Exercise 5 repository.
-# Until a remote build is connected, upload this directory with:
-#   oc start-build exercise-5-agent --from-dir=. --follow
-#   oc start-build exercise-5-mcp --from-dir=. --follow
-#   oc start-build exercise-5-web --from-dir=. --follow
-#   oc start-build exercise-5-fastapi --from-dir=. --follow
+# GitHub Actions starts each build from the exact pushed commit.
 apiVersion: image.openshift.io/v1
 kind: ImageStream
 metadata:
@@ -41,7 +37,7 @@ spec:
   strategy:
     type: Docker
     dockerStrategy:
-      dockerfilePath: api/Dockerfile
+      dockerfilePath: services/agent/Dockerfile
   output:
     to:
       kind: ImageStreamTag
@@ -69,7 +65,7 @@ spec:
   strategy:
     type: Docker
     dockerStrategy:
-      dockerfilePath: mcp_server/Dockerfile
+      dockerfilePath: services/mcp/Dockerfile
   output:
     to:
       kind: ImageStreamTag
@@ -97,7 +93,7 @@ spec:
   strategy:
     type: Docker
     dockerStrategy:
-      dockerfilePath: Dockerfile
+      dockerfilePath: services/web/Dockerfile
   output:
     to:
       kind: ImageStreamTag
@@ -125,7 +121,7 @@ spec:
   strategy:
     type: Docker
     dockerStrategy:
-      dockerfilePath: fastapi_server/Dockerfile
+      dockerfilePath: services/fastapi/Dockerfile
   output:
     to:
       kind: ImageStreamTag

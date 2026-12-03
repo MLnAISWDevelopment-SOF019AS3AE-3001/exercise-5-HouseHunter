@@ -1,7 +1,10 @@
 # Dependencies
 node_modules/
 .pnpm-store/
-.venv/
+**/.venv/
+**/venv/
+**/__pycache__/
+.pytest_cache/
 
 # Build output
 .next/
@@ -11,9 +14,9 @@ dist/
 tsconfig.tsbuildinfo
 
 # Python
-api/.venv/
-api/__pycache__/
-api/**/__pycache__/
+services/agent/api/.venv/
+services/agent/api/__pycache__/
+services/agent/api/**/__pycache__/
 *.pyc
 *.pyo
 .pytest_cache/
@@ -21,7 +24,8 @@ api/**/__pycache__/
 # Environment files (secrets)
 .env
 .env.local
-!.env.production
+!services/web/.env.production
+**/.env.example
 
 # IDE
 .idea/
@@ -41,7 +45,7 @@ docker-compose*
 
 # Documentation. The wine notes are markdown and have to be in the API image.
 *.md
-!api/corpus/*.md
+!services/agent/api/corpus/*.md
 LICENSE
 docs/
 
@@ -50,7 +54,11 @@ coverage/
 .nyc_output/
 
 # Large media files
-public/video/
+services/web/public/video/
+services/web/scripts/
+
+# Service deployment manifests are applied from the repository root.
+services/*/deployment.yaml
 
 # OpenShift configs (not needed in image)
 openshift/
