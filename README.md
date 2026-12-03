@@ -18,6 +18,15 @@ TBD
 ## Application
 TBD
 
+## Tools
+TBD
+
+## Guardrails
+TBD
+
+## Experiments
+TBD
+
 ## Service layout
 
 - [`services/web/`](./services/web/) contains the Next.js app, its assets, dependencies, Dockerfile, and deployment manifest.
