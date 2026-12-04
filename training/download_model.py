@@ -39,10 +39,14 @@ def main() -> None:
     selected_run = runs[0]
     run_id = selected_run.info.run_id
     hashes = {}
-    for artifact_name in ("model.joblib", "postal_codes.json"):
+    artifacts = (
+        ("saved_model", "model.joblib"),
+        ("postal_codes", "postal_codes.json"),
+    )
+    for source_name, artifact_name in artifacts:
         downloaded_path = client.download_artifacts(
             run_id=run_id,
-            path=f"serving/{artifact_name}",
+            path=f"serving/{source_name}",
             dst_path=str(output_dir),
         )
         destination = output_dir / artifact_name
