@@ -70,7 +70,7 @@ Experiments were tracked in **MLflow** under experiment `hel_housing_hunter_13mu
 ## Automated training
 
 The [training/](./training/) directory contains the Kubeflow pipeline and the
-expected data location. Add the semicolon-delimited Statistics Finland CSV as
+expected data location. Add the comma-delimited Statistics Finland CSV as
 `training/data/13mu_20261201-121615.csv`; its format and required columns are
 described in [training/data/README.md](./training/data/README.md). The workflow
 uses the CSV at the exact commit being trained.

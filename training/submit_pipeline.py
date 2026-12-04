@@ -58,8 +58,12 @@ def main() -> None:
     completed = client.wait_for_run_completion(result.run_id, timeout=7200)
     status = completed.state
     if status is None or status.lower() != "succeeded":
+        run_error = getattr(completed, "error", None)
+        error_message = getattr(run_error, "message", None)
+        error_detail = f" Backend error: {error_message}" if error_message else ""
         raise RuntimeError(
             f"Kubeflow run {result.run_id} ended with status {status!r}."
+            f"{error_detail}"
         )
     print(f"Kubeflow run {result.run_id} completed successfully.")
 

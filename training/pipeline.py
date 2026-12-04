@@ -49,7 +49,7 @@ def train_housing_model(
         "Talotyyppi",
         "Neliöhinta (EUR/m2)",
     }
-    df = pd.read_csv(data_url, sep=";", encoding="utf-8-sig")
+    df = pd.read_csv(data_url, encoding="utf-8-sig")
     missing_columns = required_columns.difference(df.columns)
     if missing_columns:
         raise ValueError(f"Training CSV is missing columns: {sorted(missing_columns)}")

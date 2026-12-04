@@ -20,7 +20,6 @@ OUTPUT_DIR.mkdir(parents=True, exist_ok=True)
 # 1. Load & clean Helsinki data
 df = pd.read_csv(
     ROOT / "training/data/13mu_20261201-121615.csv",
-    sep=";",
     encoding="utf-8-sig",
 )
 df = df[df["Postinumero"].str.contains("(Helsinki)", regex=False)].copy()
