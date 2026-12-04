@@ -43,9 +43,8 @@ Dockerfile*
 docker-compose*
 .dockerignore
 
-# Documentation. The wine notes are markdown and have to be in the API image.
+# Documentation
 *.md
-!services/agent/api/corpus/*.md
 LICENSE
 docs/
 

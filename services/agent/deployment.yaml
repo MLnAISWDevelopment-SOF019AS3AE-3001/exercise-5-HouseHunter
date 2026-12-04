@@ -26,8 +26,6 @@ spec:
               value: aitta
             - name: DEMO_LLM_MODEL
               value: google/gemma-4-31b-it
-            - name: AITTA_EMBEDDING_MODEL
-              value: lightonai/modernbert-embed-large
             - name: AITTA_BASE_URL
               value: https://aitta-api.csc.fi/openai/v1
             - name: MCP_URL

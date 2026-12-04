@@ -1,4 +1,4 @@
-"""Wine-quality agent API for Exercise 4."""
+"""Housing-price agent API."""
 
 import logging
 from contextlib import asynccontextmanager
@@ -29,15 +29,14 @@ except ImportError:
 
 @asynccontextmanager
 async def lifespan(app: FastAPI):
-    logger.info("Wine-quality agent starting...")
-    agent.index_corpus()
+    logger.info("Housing-price agent starting...")
     yield
-    logger.info("Wine-quality agent shutting down...")
+    logger.info("Housing-price agent shutting down...")
 
 
 app = FastAPI(
-    title="Wine quality agent",
-    description="Agent over the course wine-quality notes and the Exercise 3 quality tool",
+    title="Housing price agent",
+    description="Agent that answers Helsinki housing-price questions using the deployed prediction model",
     version=gaik_version,
     lifespan=lifespan,
     redirect_slashes=False,
@@ -66,17 +65,16 @@ app.include_router(agent.router, prefix="/chat", tags=["agent"])
 
 @app.get("/health")
 async def health_check():
-    return {"status": "ok", "service": "exercise-4-agent"}
+    return {"status": "ok", "service": "exercise-5-agent"}
 
 
 @app.get("/")
 async def root():
     return {
-        "name": "Wine quality agent",
+        "name": "Housing price agent",
         "version": gaik_version,
         "docs": "/docs",
         "chat_model": agent.CHAT_MODEL,
-        "embedding_model": agent.EMBEDDING_MODEL,
         "modes": list(agent.MODES),
         "endpoints": {
             "health": "/health",

@@ -1,7 +1,7 @@
-# Quality-tool MCP server. Build context is the repository root.
+# Housing-price MCP server. Build context is the repository root.
 FROM python:3.12-slim
 
-LABEL description="Exercise 5 quality tool MCP server"
+LABEL description="Exercise 5 housing-price MCP server"
 
 WORKDIR /app
 

@@ -12,10 +12,10 @@ export default function PrivacyPage() {
       <h1 className="font-serif text-3xl font-semibold tracking-tight">Privacy</h1>
       <p>
         The chat asks for the password given in class. There is no personal
-        account. The wine notes shipped with the application are course material
-        about a public dataset. Do not type personal data into the chat. Questions
-        are sent to the cloud vendor AI API service to produce an answer.
-        This term that service is CSC Aitta.
+        account. Housing estimates use public Helsinki housing statistics and
+        the deployed prediction model. Do not type personal data into the chat.
+        Questions are sent to the cloud vendor AI API service to produce an
+        answer. This term that service is CSC Aitta.
       </p>
       <Link href="/" className="underline-offset-4 hover:underline">
         Back to home

@@ -7,7 +7,7 @@ export function CourseShell({ children }: { children: ReactNode }) {
       <header className="border-b">
         <div className="mx-auto flex w-full max-w-3xl items-center justify-between px-6 py-4">
           <Link href="/" className="font-serif text-lg font-semibold tracking-tight">
-            Wine quality agent
+            Helsinki Housing Hunter
           </Link>
           <div className="flex items-center gap-4">
             <Link href="/chat" className="text-sm underline-offset-4 hover:underline">

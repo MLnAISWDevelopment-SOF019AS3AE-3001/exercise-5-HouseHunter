@@ -2,7 +2,8 @@ fastapi>=0.128.0
 uvicorn[standard]>=0.40.0
 python-multipart>=0.0.21
 python-dotenv>=1.2.1
-# RAG Builder only. Published to PyPI from this repo's git tags.
-gaik[rag-workflow]==0.8.2
+httpx>=0.27
+PyMuPDF>=1.24
+gaik==0.8.2
 # MCP client. The server is a separate image.
 mcp>=2.3,<3
