@@ -1,6 +1,7 @@
 """The agent loop and housing tool modes. These do not call Aitta or FastAPI."""
 
 import asyncio
+import json
 from types import SimpleNamespace
 
 from api.routers.agent import (
@@ -90,8 +91,11 @@ async def _collect(events):
 
 def test_mode_names_exist():
     assert set(MODES) == {"estimate", "model-alone"}
-    housing_tool = {"function": {"name": "predict_housing_price"}}
-    assert tools_for("estimate", [housing_tool]) == [housing_tool]
+    housing_tools = [
+        {"function": {"name": "predict_housing_price"}},
+        {"function": {"name": "calculate_mortgage"}},
+    ]
+    assert tools_for("estimate", housing_tools) == housing_tools
     assert tools_for("model-alone", []) == []
 
 
@@ -154,7 +158,7 @@ def test_tool_calls_are_reassembled_and_traced_before_streaming_the_answer():
             )
         ]
     )
-    tools = _housing_tool_specs(listed)
+    tools = _housing_tool_specs(listed, ("predict_housing_price",))
     session = _HousingSession()
 
     events = asyncio.run(
@@ -177,6 +181,73 @@ def test_tool_calls_are_reassembled_and_traced_before_streaming_the_answer():
         "Talotyyppi": "Kerrostalo yksiöt",
     }
     assert client.chat.completions.seen[0]["stream"] is True
+
+
+def test_agent_dispatches_mortgage_tool_and_traces_its_result():
+    arguments = {
+        "purchase_price_eur": 240000,
+        "down_payment_eur": 40000,
+        "annual_interest_rate_percent": 4,
+        "term_years": 25,
+    }
+
+    class MortgageSession:
+        def __init__(self):
+            self.called = None
+
+        async def call_tool(self, name, actual_arguments):
+            self.called = (name, actual_arguments)
+            return SimpleNamespace(
+                content=[SimpleNamespace(text='{"monthly_payment_eur": 1055.67}')],
+                isError=False,
+            )
+
+    client = _Client(
+        [
+            [
+                _chunk(
+                    tool_calls=[
+                        _tool_call(
+                            0,
+                            call_id="call-mortgage",
+                            name="calculate_mortgage",
+                            arguments=json.dumps(arguments),
+                        )
+                    ]
+                )
+            ],
+            [_chunk(content="The illustrative monthly payment is €1,055.67.")],
+        ]
+    )
+    tool_schema = {
+        "type": "object",
+        "properties": {"purchase_price_eur": {"type": "number"}},
+    }
+    tools = [
+        {
+            "type": "function",
+            "function": {
+                "name": "calculate_mortgage",
+                "parameters": tool_schema,
+            },
+        }
+    ]
+    session = MortgageSession()
+
+    events = asyncio.run(
+        _collect(
+            run_turn_stream(
+                client,
+                "Estimate a mortgage payment.",
+                tools_for("estimate", tools),
+                session,
+            )
+        )
+    )
+
+    assert session.called == ("calculate_mortgage", arguments)
+    assert events[-1][1]["trace"][0]["tool"] == "calculate_mortgage"
+    assert events[-1][1]["trace"][0]["result"] == '{"monthly_payment_eur": 1055.67}'
 
 
 def test_thinking_mode_requests_reasoning_effort_and_emits_returned_reasoning():
@@ -209,8 +280,8 @@ def test_stream_response_encodes_deltas_and_completion_as_sse():
     )
 
 
-def test_estimate_mode_offers_housing_tool_from_mcp(monkeypatch):
-    schema = {
+def test_estimate_mode_offers_supported_tools_from_mcp(monkeypatch):
+    prediction_schema = {
         "type": "object",
         "properties": {
             "Vuosi": {"type": "integer"},
@@ -218,6 +289,21 @@ def test_estimate_mode_offers_housing_tool_from_mcp(monkeypatch):
             "Talotyyppi": {"type": "string"},
         },
         "required": ["Vuosi", "Postinumero", "Talotyyppi"],
+    }
+    mortgage_schema = {
+        "type": "object",
+        "properties": {
+            "purchase_price_eur": {"type": "number"},
+            "down_payment_eur": {"type": "number"},
+            "annual_interest_rate_percent": {"type": "number"},
+            "term_years": {"type": "integer"},
+        },
+        "required": [
+            "purchase_price_eur",
+            "down_payment_eur",
+            "annual_interest_rate_percent",
+            "term_years",
+        ],
     }
 
     class ListedSession:
@@ -227,8 +313,13 @@ def test_estimate_mode_offers_housing_tool_from_mcp(monkeypatch):
                     SimpleNamespace(
                         name="predict_housing_price",
                         description="Predict price per square metre.",
-                        input_schema=schema,
-                    )
+                        input_schema=prediction_schema,
+                    ),
+                    SimpleNamespace(
+                        name="calculate_mortgage",
+                        description="Calculate an illustrative mortgage payment.",
+                        input_schema=mortgage_schema,
+                    ),
                 ]
             )
 
@@ -245,8 +336,12 @@ def test_estimate_mode_offers_housing_tool_from_mcp(monkeypatch):
     events = asyncio.run(_collect(_stream_response(body, client)))
 
     offered = client.chat.completions.seen[0]["tools"]
-    assert offered[0]["function"]["name"] == "predict_housing_price"
-    assert offered[0]["function"]["parameters"] == schema
+    assert [tool["function"]["name"] for tool in offered] == [
+        "predict_housing_price",
+        "calculate_mortgage",
+    ]
+    assert offered[0]["function"]["parameters"] == prediction_schema
+    assert offered[1]["function"]["parameters"] == mortgage_schema
     assert events[-1] == (
         "event: done\ndata: "
         '{"answer": "Provide the year and housing type.", "trace": [], "mode": "estimate"}\n\n'

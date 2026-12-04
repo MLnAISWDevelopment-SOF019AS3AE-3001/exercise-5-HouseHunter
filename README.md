@@ -31,15 +31,25 @@ passes user requests to this API through the MCP service.
 
 ## Tools provided to the agent
 
-The agent is offered one tool: `predict_housing_price`, provided by
-`exercise-5-mcp`. It forwards `Vuosi`, `Postinumero`, and `Talotyyppi` to the
-FastAPI `/predict` endpoint with the course key and returns the model response.
+The agent is offered two tools by `exercise-5-mcp`:
+
+- `predict_housing_price` forwards `Vuosi`, `Postinumero`, and `Talotyyppi` to
+  the FastAPI `/predict` endpoint with the course key and returns the model
+  response.
+- `calculate_mortgage` calculates an indicative fixed-rate annuity payment from
+  the purchase price, down payment, annual interest rate, and term. It excludes
+  fees, insurance, taxes, and other housing costs.
 
 ## Guardrails
 
 - Predictions are estimates per square metre, not total property prices.
 - The model only supports the listed year, Helsinki postal code, and housing
   type fields; unsupported housing types are rejected.
+- Mortgage results are illustrative principal-and-interest calculations, not
+  personalized financial advice.
+- Historical-price comparisons, live listings, neighborhood facts, and other
+  real-estate topics need appropriate source-backed tools before the agent can
+  answer them reliably.
 - The API-to-MCP request uses `X-Course-Key`; chat access is separately gated
   by the course password.
 
