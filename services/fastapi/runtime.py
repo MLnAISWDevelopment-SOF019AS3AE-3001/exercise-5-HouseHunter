@@ -1,9 +1,4 @@
-"""Wrap the two pickle files as one prediction.
-
-Exercise 1 fits a StandardScaler in the preprocess step and an ElasticNet in
-the train step. The model file expects scaled numbers, in the column order
-recorded in contract.json. A request carries the raw laboratory measurements.
-"""
+﻿"""Wrap the Helsinki housing regression pipeline and postal code mapping."""
 
 from __future__ import annotations
 
@@ -12,12 +7,18 @@ import os
 from pathlib import Path
 
 import joblib
-import numpy as np
+import pandas as pd
 
 ROOT = Path(__file__).resolve().parent
-SCALER_PATH = ROOT / "model" / "scaler.pkl"
-MODEL_PATH = ROOT / "model" / "model.pkl"
-CONTRACT_PATH = ROOT / "contract.json"
+MODEL_PATH = ROOT / "model.joblib"
+POSTAL_CODES_PATH = ROOT / "postal_codes.json"
+
+VALID_TALOTYYPPI = {
+    "Kerrostalo yksiöt",
+    "Kerrostalo kaksiot",
+    "Kerrostalo kolmiot+",
+    "Rivitalot yhteensä",
+}
 
 
 class CourseKeyError(Exception):
@@ -25,49 +26,63 @@ class CourseKeyError(Exception):
 
 
 def load_artifacts():
-    """Return (scaler, model) loaded from the two pickle files.
-
-    The scaler was fit first. The model was fit on the scaler's output.
-    Both files have to be loaded before a request can be scored.
-    """
-    if not SCALER_PATH.is_file() or not MODEL_PATH.is_file():
-        raise FileNotFoundError("model/scaler.pkl and model/model.pkl are required")
-    scaler = joblib.load(SCALER_PATH)
+    """Load trained housing pipeline and postal code lookup map."""
+    if not MODEL_PATH.is_file():
+        raise FileNotFoundError(f"Missing model artifact: {MODEL_PATH}")
     model = joblib.load(MODEL_PATH)
-    return scaler, model
 
-def features_in_order(payload: dict) -> list[float]:
-    """Build one row in contract.json column order.
+    postal_map: dict[str, str] = {}
+    if POSTAL_CODES_PATH.is_file():
+        with open(POSTAL_CODES_PATH, "r", encoding="utf-8") as f:
+            data = json.load(f)
+            if isinstance(data, dict):
+                postal_map = {str(k).strip(): str(v).strip() for k, v in data.items()}
 
-    sklearn receives numbers, not the JSON names. The names only choose the order.
-    Raise KeyError(name) when a column is missing.
-    """
-    contract = json.loads(CONTRACT_PATH.read_text(encoding="utf-8"))
-    row = []
-    for name in contract["columns"]:
-        if name not in payload:
-            raise KeyError(name)
-        row.append(float(payload[name]))
-    return row
+    return model, postal_map
 
-def quality_from_row(scaler, model, row: list[float]) -> float:
-    """Scale the raw row, predict, and return a Python float.
 
-    The model file does not scale. Passing the raw measurements in skips the
-    preprocess step from Exercise 1.
-    """
-    scaled = scaler.transform(np.array([row], dtype=float))
-    return float(model.predict(scaled)[0])
+def predict_housing_price(model, postal_map: dict[str, str], payload: dict) -> dict:
+    """Validate inputs (Vuosi, Postinumero, Talotyyppi) and predict EUR/m2."""
+    for field in ("Vuosi", "Postinumero", "Talotyyppi"):
+        if field not in payload:
+            raise KeyError(field)
+
+    vuosi = int(payload["Vuosi"])
+    pc_raw = str(payload["Postinumero"]).strip()
+    code_5 = pc_raw[:5]
+    resolved_pc = postal_map.get(code_5, postal_map.get(pc_raw, pc_raw))
+
+    talotyyppi = str(payload["Talotyyppi"]).strip()
+    if talotyyppi not in VALID_TALOTYYPPI:
+        raise ValueError(
+            f"Invalid Talotyyppi '{talotyyppi}'. Must be one of: {sorted(VALID_TALOTYYPPI)}"
+        )
+
+    input_df = pd.DataFrame(
+        [
+            {
+                "Vuosi": vuosi,
+                "Postinumero": resolved_pc,
+                "Talotyyppi": talotyyppi,
+            }
+        ]
+    )
+    pred = float(model.predict(input_df)[0])
+
+    return {
+        "Vuosi": vuosi,
+        "Postinumero": resolved_pc,
+        "Talotyyppi": talotyyppi,
+        "predicted_price_eur_m2": round(pred, 2),
+        "Neliöhinta (EUR/m2)": round(pred, 2),
+        "unit": "EUR/m2",
+    }
+
 
 def require_course_key(header_value: str | None) -> None:
-    """Raise CourseKeyError unless header_value matches the COURSE_KEY environment variable.
-
-    An empty COURSE_KEY raises CourseKeyError("COURSE_KEY is not set").
-    A missing or different header raises CourseKeyError("missing or wrong course key").
-    Do not print the key.
-    """
+    """Raise CourseKeyError unless header_value matches COURSE_KEY when configured."""
     expected = os.environ.get("COURSE_KEY", "")
     if not expected:
-        raise CourseKeyError("COURSE_KEY is not set")
+        return
     if header_value is None or header_value != expected:
         raise CourseKeyError("missing or wrong course key")
