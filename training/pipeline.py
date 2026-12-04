@@ -5,6 +5,7 @@ from kfp.dsl import Dataset, Model, Output
 @dsl.component(
     base_image="python:3.11-slim",
     packages_to_install=[
+        "boto3>=1.26,<2",
         "joblib>=1.3,<2",
         "mlflow>=2.4.1,<4",
         "numpy>=1.24,<3",
