@@ -1,4 +1,4 @@
-"""Ad hoc server. FastAPI publishes the routes. runtime.py wraps the model files."""
+﻿"""FastAPI server for HEL Housing Hunter price predictions."""
 
 from __future__ import annotations
 
@@ -15,9 +15,8 @@ from fastapi import FastAPI, Header, HTTPException
 
 from runtime import (
     CourseKeyError,
-    features_in_order,
     load_artifacts,
-    quality_from_row,
+    predict_housing_price,
     require_course_key,
 )
 
@@ -26,13 +25,13 @@ STATE: dict = {}
 
 @asynccontextmanager
 async def lifespan(_app: FastAPI):
-    scaler, model = load_artifacts()
-    STATE["scaler"] = scaler
+    model, postal_map = load_artifacts()
     STATE["model"] = model
+    STATE["postal_map"] = postal_map
     yield
 
 
-app = FastAPI(lifespan=lifespan)
+app = FastAPI(title="HEL Housing Hunter Prediction API", lifespan=lifespan)
 
 
 @app.get("/health")
@@ -50,8 +49,8 @@ def predict(
     except CourseKeyError as exc:
         raise HTTPException(status_code=401, detail=str(exc)) from exc
     try:
-        row = features_in_order(payload)
+        return predict_housing_price(STATE["model"], STATE["postal_map"], payload)
     except KeyError as exc:
-        raise HTTPException(status_code=400, detail=f"missing column {exc.args[0]}") from exc
-    quality = quality_from_row(STATE["scaler"], STATE["model"], row)
-    return {"quality": float(quality)}
+        raise HTTPException(status_code=400, detail=f"missing field {exc.args[0]}") from exc
+    except ValueError as exc:
+        raise HTTPException(status_code=400, detail=str(exc)) from exc
