@@ -30,7 +30,6 @@ def train_housing_model(
 
     import joblib
     import mlflow
-    import mlflow.sklearn
     import numpy as np
     import pandas as pd
     import sklearn
@@ -134,11 +133,6 @@ def train_housing_model(
             mlflow.log_metric("rmse", rmse)
             mlflow.log_metric("mae", mae)
             mlflow.log_metric("r2", r2)
-            mlflow.sklearn.log_model(
-                pipe,
-                artifact_path="model",
-                skops_trusted_types=["sklearn.tree._tree.Tree"],
-            )
             print(f"{run_name} -> RMSE: {rmse:.2f} | MAE: {mae:.2f} | R2: {r2:.4f}")
 
             if rmse < best_rmse:
@@ -170,7 +164,7 @@ def train_housing_model(
 
     print(
         f"Selected run {best_run_id} with RMSE {best_rmse:.2f}; "
-        "logged serving artifacts to MLflow."
+        "wrote KFP outputs and logged serving files as MLflow run artifacts."
     )
     return best_run_id
 
