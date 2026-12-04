@@ -60,3 +60,6 @@ rahti.md
 services/agent/api/schemas/extractor_*
 # Solution Wizard per-session workspaces
 .wizard_workspaces/
+
+# Model training output
+/training-output/

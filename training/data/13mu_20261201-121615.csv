@@ -1,0 +1,2558 @@
+﻿Vuosi,Postinumero,Talotyyppi,Neliöhinta (EUR/m2),Postinumero_code
+2015,00100  Helsinki keskusta - Etu-Töölö (Helsinki),Kerrostalo yksiöt,6495,00100
+2015,00100  Helsinki keskusta - Etu-Töölö (Helsinki),Kerrostalo kaksiot,6313,00100
+2015,00100  Helsinki keskusta - Etu-Töölö (Helsinki),Kerrostalo kolmiot+,5631,00100
+2015,00120  Punavuori - Bulevardi (Helsinki),Kerrostalo yksiöt,6755,00120
+2015,00120  Punavuori - Bulevardi (Helsinki),Kerrostalo kaksiot,6372,00120
+2015,00120  Punavuori - Bulevardi (Helsinki),Kerrostalo kolmiot+,6400,00120
+2015,00130  Kaartinkaupunki (Helsinki),Kerrostalo yksiöt,6423,00130
+2015,00130  Kaartinkaupunki (Helsinki),Kerrostalo kolmiot+,6217,00130
+2015,00140  Kaivopuisto - Ullanlinna (Helsinki),Kerrostalo yksiöt,6966,00140
+2015,00140  Kaivopuisto - Ullanlinna (Helsinki),Kerrostalo kaksiot,6700,00140
+2015,00140  Kaivopuisto - Ullanlinna (Helsinki),Kerrostalo kolmiot+,7005,00140
+2015,00150  Punavuori - Eira - Hernesaari (Helsinki),Kerrostalo yksiöt,6915,00150
+2015,00150  Punavuori - Eira - Hernesaari (Helsinki),Kerrostalo kaksiot,6285,00150
+2015,00150  Punavuori - Eira - Hernesaari (Helsinki),Kerrostalo kolmiot+,6751,00150
+2015,00160  Katajanokka (Helsinki),Kerrostalo yksiöt,6420,00160
+2015,00160  Katajanokka (Helsinki),Kerrostalo kaksiot,5951,00160
+2015,00160  Katajanokka (Helsinki),Kerrostalo kolmiot+,5945,00160
+2015,00170  Kruununhaka (Helsinki),Kerrostalo yksiöt,6824,00170
+2015,00170  Kruununhaka (Helsinki),Kerrostalo kaksiot,6229,00170
+2015,00170  Kruununhaka (Helsinki),Kerrostalo kolmiot+,6185,00170
+2015,00180  Kamppi - Ruoholahti (Helsinki),Kerrostalo yksiöt,6644,00180
+2015,00180  Kamppi - Ruoholahti (Helsinki),Kerrostalo kaksiot,6122,00180
+2015,00180  Kamppi - Ruoholahti (Helsinki),Kerrostalo kolmiot+,5976,00180
+2015,00200  Pohjois-Lauttasaari (Helsinki),Kerrostalo yksiöt,5572,00200
+2015,00200  Pohjois-Lauttasaari (Helsinki),Kerrostalo kaksiot,4945,00200
+2015,00200  Pohjois-Lauttasaari (Helsinki),Kerrostalo kolmiot+,4762,00200
+2015,00200  Pohjois-Lauttasaari (Helsinki),Rivitalot yhteensä,5957,00200
+2015,00210  Vattuniemi (Helsinki),Kerrostalo yksiöt,5574,00210
+2015,00210  Vattuniemi (Helsinki),Kerrostalo kaksiot,5324,00210
+2015,00210  Vattuniemi (Helsinki),Kerrostalo kolmiot+,5197,00210
+2015,00240  Länsi-Pasila (Helsinki),Kerrostalo kaksiot,4301,00240
+2015,00240  Länsi-Pasila (Helsinki),Kerrostalo kolmiot+,4269,00240
+2015,00250  Taka-Töölö (Helsinki),Kerrostalo yksiöt,6105,00250
+2015,00250  Taka-Töölö (Helsinki),Kerrostalo kaksiot,5499,00250
+2015,00250  Taka-Töölö (Helsinki),Kerrostalo kolmiot+,5104,00250
+2015,00260  Keski-Töölö (Helsinki),Kerrostalo yksiöt,6350,00260
+2015,00260  Keski-Töölö (Helsinki),Kerrostalo kaksiot,5601,00260
+2015,00260  Keski-Töölö (Helsinki),Kerrostalo kolmiot+,5888,00260
+2015,00270  Pohjois-Meilahti (Helsinki),Kerrostalo yksiöt,6105,00270
+2015,00270  Pohjois-Meilahti (Helsinki),Kerrostalo kaksiot,5145,00270
+2015,00270  Pohjois-Meilahti (Helsinki),Kerrostalo kolmiot+,4821,00270
+2015,00280  Ruskeasuo (Helsinki),Kerrostalo yksiöt,5644,00280
+2015,00280  Ruskeasuo (Helsinki),Kerrostalo kaksiot,4954,00280
+2015,00280  Ruskeasuo (Helsinki),Kerrostalo kolmiot+,4860,00280
+2015,00300  Pikku Huopalahti (Helsinki),Kerrostalo kaksiot,5765,00300
+2015,00300  Pikku Huopalahti (Helsinki),Kerrostalo kolmiot+,5339,00300
+2015,00310  Kivihaka (Helsinki),Kerrostalo yksiöt,4150,00310
+2015,00310  Kivihaka (Helsinki),Kerrostalo kaksiot,3490,00310
+2015,00310  Kivihaka (Helsinki),Kerrostalo kolmiot+,3183,00310
+2015,00320  Etelä-Haaga (Helsinki),Kerrostalo yksiöt,5238,00320
+2015,00320  Etelä-Haaga (Helsinki),Kerrostalo kaksiot,4351,00320
+2015,00320  Etelä-Haaga (Helsinki),Kerrostalo kolmiot+,4053,00320
+2015,00330  Munkkiniemi (Helsinki),Kerrostalo yksiöt,5896,00330
+2015,00330  Munkkiniemi (Helsinki),Kerrostalo kaksiot,5105,00330
+2015,00330  Munkkiniemi (Helsinki),Kerrostalo kolmiot+,5092,00330
+2015,00340  Kuusisaari - Lehtisaari (Helsinki),Kerrostalo kaksiot,3598,00340
+2015,00340  Kuusisaari - Lehtisaari (Helsinki),Kerrostalo kolmiot+,3729,00340
+2015,00340  Kuusisaari - Lehtisaari (Helsinki),Rivitalot yhteensä,5533,00340
+2015,00350  Munkkivuori - Niemenmäki (Helsinki),Kerrostalo yksiöt,4864,00350
+2015,00350  Munkkivuori - Niemenmäki (Helsinki),Kerrostalo kaksiot,4231,00350
+2015,00350  Munkkivuori - Niemenmäki (Helsinki),Kerrostalo kolmiot+,3875,00350
+2015,00350  Munkkivuori - Niemenmäki (Helsinki),Rivitalot yhteensä,4439,00350
+2015,00360  Pajamäki (Helsinki),Kerrostalo yksiöt,4434,00360
+2015,00360  Pajamäki (Helsinki),Kerrostalo kaksiot,3459,00360
+2015,00360  Pajamäki (Helsinki),Kerrostalo kolmiot+,3019,00360
+2015,00370  Reimarla (Helsinki),Kerrostalo yksiöt,4135,00370
+2015,00370  Reimarla (Helsinki),Kerrostalo kaksiot,3168,00370
+2015,00370  Reimarla (Helsinki),Kerrostalo kolmiot+,2872,00370
+2015,00370  Reimarla (Helsinki),Rivitalot yhteensä,3196,00370
+2015,00380  Pitäjänmäen yritysalue (Helsinki),Kerrostalo yksiöt,4775,00380
+2015,00380  Pitäjänmäen yritysalue (Helsinki),Kerrostalo kaksiot,4469,00380
+2015,00380  Pitäjänmäen yritysalue (Helsinki),Kerrostalo kolmiot+,4170,00380
+2015,00390  Konala (Helsinki),Kerrostalo yksiöt,3939,00390
+2015,00390  Konala (Helsinki),Kerrostalo kaksiot,3037,00390
+2015,00390  Konala (Helsinki),Kerrostalo kolmiot+,2824,00390
+2015,00390  Konala (Helsinki),Rivitalot yhteensä,3069,00390
+2015,00400  Pohjois-Haaga (Helsinki),Kerrostalo yksiöt,4880,00400
+2015,00400  Pohjois-Haaga (Helsinki),Kerrostalo kaksiot,3792,00400
+2015,00400  Pohjois-Haaga (Helsinki),Kerrostalo kolmiot+,3356,00400
+2015,00410  Malminkartano (Helsinki),Kerrostalo kaksiot,2731,00410
+2015,00410  Malminkartano (Helsinki),Kerrostalo kolmiot+,2400,00410
+2015,00410  Malminkartano (Helsinki),Rivitalot yhteensä,2423,00410
+2015,00420  Kannelmäki (Helsinki),Kerrostalo yksiöt,4158,00420
+2015,00420  Kannelmäki (Helsinki),Kerrostalo kaksiot,3070,00420
+2015,00420  Kannelmäki (Helsinki),Kerrostalo kolmiot+,2654,00420
+2015,00420  Kannelmäki (Helsinki),Rivitalot yhteensä,2793,00420
+2015,00430  Maununneva - Kuninkaantammi (Helsinki),Rivitalot yhteensä,3423,00430
+2015,00440  Lassila (Helsinki),Kerrostalo yksiöt,4113,00440
+2015,00440  Lassila (Helsinki),Kerrostalo kaksiot,3450,00440
+2015,00440  Lassila (Helsinki),Kerrostalo kolmiot+,3155,00440
+2015,00500  Sörnäinen - Harju (Helsinki),Kerrostalo yksiöt,5507,00500
+2015,00500  Sörnäinen - Harju (Helsinki),Kerrostalo kaksiot,4862,00500
+2015,00500  Sörnäinen - Harju (Helsinki),Kerrostalo kolmiot+,4534,00500
+2015,00510  Alppila - Vallila (Helsinki),Kerrostalo yksiöt,5402,00510
+2015,00510  Alppila - Vallila (Helsinki),Kerrostalo kaksiot,4668,00510
+2015,00510  Alppila - Vallila (Helsinki),Kerrostalo kolmiot+,4742,00510
+2015,00520  Itä- ja Keski-Pasila (Helsinki),Kerrostalo yksiöt,5439,00520
+2015,00520  Itä- ja Keski-Pasila (Helsinki),Kerrostalo kaksiot,4487,00520
+2015,00520  Itä- ja Keski-Pasila (Helsinki),Kerrostalo kolmiot+,4473,00520
+2015,00530  Kallio (Helsinki),Kerrostalo yksiöt,5501,00530
+2015,00530  Kallio (Helsinki),Kerrostalo kaksiot,5052,00530
+2015,00530  Kallio (Helsinki),Kerrostalo kolmiot+,4894,00530
+2015,00540  Kalasatama - Sompasaari (Helsinki),Kerrostalo kolmiot+,5775,00540
+2015,00550  Vallila - Hermanni (Helsinki),Kerrostalo yksiöt,5219,00550
+2015,00550  Vallila - Hermanni (Helsinki),Kerrostalo kaksiot,4536,00550
+2015,00550  Vallila - Hermanni (Helsinki),Kerrostalo kolmiot+,4130,00550
+2015,00560  Toukola - Kumpula - Vanhakaupunki (Helsinki),Kerrostalo yksiöt,5365,00560
+2015,00560  Toukola - Kumpula - Vanhakaupunki (Helsinki),Kerrostalo kaksiot,4910,00560
+2015,00560  Toukola - Kumpula - Vanhakaupunki (Helsinki),Kerrostalo kolmiot+,4857,00560
+2015,00570  Kulosaari (Helsinki),Kerrostalo yksiöt,5174,00570
+2015,00570  Kulosaari (Helsinki),Kerrostalo kaksiot,4520,00570
+2015,00570  Kulosaari (Helsinki),Kerrostalo kolmiot+,4328,00570
+2015,00580  Kalasatama - Kyläsaari (Helsinki),Kerrostalo kolmiot+,4841,00580
+2015,00600  Koskela (Helsinki),Kerrostalo kaksiot,2626,00600
+2015,00600  Koskela (Helsinki),Kerrostalo kolmiot+,3064,00600
+2015,00610  Käpylä (Helsinki),Kerrostalo yksiöt,4898,00610
+2015,00610  Käpylä (Helsinki),Kerrostalo kaksiot,4568,00610
+2015,00610  Käpylä (Helsinki),Kerrostalo kolmiot+,4234,00610
+2015,00620  Metsälä - Etelä-Oulunkylä (Helsinki),Kerrostalo yksiöt,3977,00620
+2015,00620  Metsälä - Etelä-Oulunkylä (Helsinki),Kerrostalo kaksiot,3639,00620
+2015,00620  Metsälä - Etelä-Oulunkylä (Helsinki),Kerrostalo kolmiot+,3482,00620
+2015,00620  Metsälä - Etelä-Oulunkylä (Helsinki),Rivitalot yhteensä,3489,00620
+2015,00630  Maunula (Helsinki),Kerrostalo yksiöt,4385,00630
+2015,00630  Maunula (Helsinki),Kerrostalo kaksiot,3346,00630
+2015,00630  Maunula (Helsinki),Kerrostalo kolmiot+,2968,00630
+2015,00630  Maunula (Helsinki),Rivitalot yhteensä,3602,00630
+2015,00640  Oulunkylä - Patola (Helsinki),Kerrostalo yksiöt,4403,00640
+2015,00640  Oulunkylä - Patola (Helsinki),Kerrostalo kaksiot,3157,00640
+2015,00640  Oulunkylä - Patola (Helsinki),Kerrostalo kolmiot+,3095,00640
+2015,00640  Oulunkylä - Patola (Helsinki),Rivitalot yhteensä,3207,00640
+2015,00650  Veräjämäki (Helsinki),Kerrostalo kaksiot,3172,00650
+2015,00650  Veräjämäki (Helsinki),Kerrostalo kolmiot+,3123,00650
+2015,00650  Veräjämäki (Helsinki),Rivitalot yhteensä,3731,00650
+2015,00660  Länsi-Pakila (Helsinki),Rivitalot yhteensä,3435,00660
+2015,00670  Paloheinä (Helsinki),Rivitalot yhteensä,3566,00670
+2015,00680  Itä-Pakila (Helsinki),Rivitalot yhteensä,3135,00680
+2015,00700  Malmi (Helsinki),Kerrostalo yksiöt,3898,00700
+2015,00700  Malmi (Helsinki),Kerrostalo kaksiot,3204,00700
+2015,00700  Malmi (Helsinki),Kerrostalo kolmiot+,2613,00700
+2015,00700  Malmi (Helsinki),Rivitalot yhteensä,3009,00700
+2015,00710  Pihlajamäki - Viikinmäki (Helsinki),Kerrostalo yksiöt,3452,00710
+2015,00710  Pihlajamäki - Viikinmäki (Helsinki),Kerrostalo kaksiot,2594,00710
+2015,00710  Pihlajamäki - Viikinmäki (Helsinki),Kerrostalo kolmiot+,2385,00710
+2015,00710  Pihlajamäki - Viikinmäki (Helsinki),Rivitalot yhteensä,2904,00710
+2015,00720  Pukinmäki (Helsinki),Kerrostalo yksiöt,3896,00720
+2015,00720  Pukinmäki (Helsinki),Kerrostalo kaksiot,3137,00720
+2015,00720  Pukinmäki (Helsinki),Kerrostalo kolmiot+,2675,00720
+2015,00720  Pukinmäki (Helsinki),Rivitalot yhteensä,2994,00720
+2015,00730  Tapanila (Helsinki),Kerrostalo yksiöt,3852,00730
+2015,00730  Tapanila (Helsinki),Kerrostalo kaksiot,3286,00730
+2015,00730  Tapanila (Helsinki),Kerrostalo kolmiot+,3049,00730
+2015,00730  Tapanila (Helsinki),Rivitalot yhteensä,3247,00730
+2015,00740  Siltamäki (Helsinki),Kerrostalo yksiöt,3545,00740
+2015,00740  Siltamäki (Helsinki),Kerrostalo kaksiot,2298,00740
+2015,00740  Siltamäki (Helsinki),Kerrostalo kolmiot+,2092,00740
+2015,00740  Siltamäki (Helsinki),Rivitalot yhteensä,2972,00740
+2015,00750  Tapulikaupunki (Helsinki),Kerrostalo yksiöt,3512,00750
+2015,00750  Tapulikaupunki (Helsinki),Kerrostalo kaksiot,2589,00750
+2015,00750  Tapulikaupunki (Helsinki),Kerrostalo kolmiot+,2093,00750
+2015,00750  Tapulikaupunki (Helsinki),Rivitalot yhteensä,3001,00750
+2015,00760  Puistola - Heikinlaakso (Helsinki),Kerrostalo kolmiot+,2580,00760
+2015,00760  Puistola - Heikinlaakso (Helsinki),Rivitalot yhteensä,2923,00760
+2015,00770  Jakomäki - Alppikylä (Helsinki),Kerrostalo kaksiot,2206,00770
+2015,00770  Jakomäki - Alppikylä (Helsinki),Kerrostalo kolmiot+,1932,00770
+2015,00780  Tapaninvainio (Helsinki),Kerrostalo yksiöt,4143,00780
+2015,00780  Tapaninvainio (Helsinki),Kerrostalo kaksiot,3086,00780
+2015,00780  Tapaninvainio (Helsinki),Kerrostalo kolmiot+,2650,00780
+2015,00780  Tapaninvainio (Helsinki),Rivitalot yhteensä,3268,00780
+2015,00790  Viikki (Helsinki),Kerrostalo yksiöt,5088,00790
+2015,00790  Viikki (Helsinki),Kerrostalo kaksiot,3997,00790
+2015,00790  Viikki (Helsinki),Kerrostalo kolmiot+,3809,00790
+2015,00790  Viikki (Helsinki),Rivitalot yhteensä,3768,00790
+2015,00800  Länsi-Herttoniemi (Helsinki),Kerrostalo yksiöt,4594,00800
+2015,00800  Länsi-Herttoniemi (Helsinki),Kerrostalo kaksiot,4111,00800
+2015,00800  Länsi-Herttoniemi (Helsinki),Kerrostalo kolmiot+,3720,00800
+2015,00800  Länsi-Herttoniemi (Helsinki),Rivitalot yhteensä,3924,00800
+2015,00810  Herttoniemenranta (Helsinki),Kerrostalo yksiöt,4595,00810
+2015,00810  Herttoniemenranta (Helsinki),Kerrostalo kaksiot,4609,00810
+2015,00810  Herttoniemenranta (Helsinki),Kerrostalo kolmiot+,4081,00810
+2015,00820  Roihuvuori (Helsinki),Kerrostalo yksiöt,3844,00820
+2015,00820  Roihuvuori (Helsinki),Kerrostalo kaksiot,2942,00820
+2015,00820  Roihuvuori (Helsinki),Kerrostalo kolmiot+,2622,00820
+2015,00830  Tammisalo (Helsinki),Kerrostalo kaksiot,2869,00830
+2015,00830  Tammisalo (Helsinki),Rivitalot yhteensä,3511,00830
+2015,00840  Yliskylä (Helsinki),Kerrostalo yksiöt,4231,00840
+2015,00840  Yliskylä (Helsinki),Kerrostalo kaksiot,3130,00840
+2015,00840  Yliskylä (Helsinki),Kerrostalo kolmiot+,2770,00840
+2015,00840  Yliskylä (Helsinki),Rivitalot yhteensä,3607,00840
+2015,00870  Gunillanmäki - Hevossalmi (Helsinki),Kerrostalo kaksiot,2858,00870
+2015,00870  Gunillanmäki - Hevossalmi (Helsinki),Kerrostalo kolmiot+,2470,00870
+2015,00870  Gunillanmäki - Hevossalmi (Helsinki),Rivitalot yhteensä,3901,00870
+2015,00900  Puotinharju (Helsinki),Kerrostalo yksiöt,4198,00900
+2015,00900  Puotinharju (Helsinki),Kerrostalo kaksiot,2929,00900
+2015,00900  Puotinharju (Helsinki),Kerrostalo kolmiot+,2403,00900
+2015,00910  Puotila (Helsinki),Kerrostalo yksiöt,4135,00910
+2015,00910  Puotila (Helsinki),Kerrostalo kaksiot,3053,00910
+2015,00910  Puotila (Helsinki),Kerrostalo kolmiot+,2773,00910
+2015,00920  Myllypuro (Helsinki),Kerrostalo yksiöt,3773,00920
+2015,00920  Myllypuro (Helsinki),Kerrostalo kaksiot,2644,00920
+2015,00920  Myllypuro (Helsinki),Kerrostalo kolmiot+,2296,00920
+2015,00920  Myllypuro (Helsinki),Rivitalot yhteensä,3023,00920
+2015,00930  Itäkeskus - Marjaniemi (Helsinki),Kerrostalo yksiöt,4514,00930
+2015,00930  Itäkeskus - Marjaniemi (Helsinki),Kerrostalo kaksiot,3705,00930
+2015,00930  Itäkeskus - Marjaniemi (Helsinki),Kerrostalo kolmiot+,3297,00930
+2015,00930  Itäkeskus - Marjaniemi (Helsinki),Rivitalot yhteensä,3067,00930
+2015,00940  Kontula - Vesala - Kivikko (Helsinki),Kerrostalo yksiöt,3415,00940
+2015,00940  Kontula - Vesala - Kivikko (Helsinki),Kerrostalo kaksiot,2389,00940
+2015,00940  Kontula - Vesala - Kivikko (Helsinki),Kerrostalo kolmiot+,1974,00940
+2015,00940  Kontula - Vesala - Kivikko (Helsinki),Rivitalot yhteensä,2675,00940
+2015,00950  Vartioharju (Helsinki),Kerrostalo kaksiot,3485,00950
+2015,00950  Vartioharju (Helsinki),Kerrostalo kolmiot+,2995,00950
+2015,00950  Vartioharju (Helsinki),Rivitalot yhteensä,3069,00950
+2015,00960  Pohjois-Vuosaari (Helsinki),Kerrostalo yksiöt,4265,00960
+2015,00960  Pohjois-Vuosaari (Helsinki),Kerrostalo kaksiot,2797,00960
+2015,00960  Pohjois-Vuosaari (Helsinki),Kerrostalo kolmiot+,2487,00960
+2015,00960  Pohjois-Vuosaari (Helsinki),Rivitalot yhteensä,3010,00960
+2015,00970  Mellunmäki (Helsinki),Kerrostalo yksiöt,3365,00970
+2015,00970  Mellunmäki (Helsinki),Kerrostalo kaksiot,2474,00970
+2015,00970  Mellunmäki (Helsinki),Kerrostalo kolmiot+,2332,00970
+2015,00970  Mellunmäki (Helsinki),Rivitalot yhteensä,3237,00970
+2015,00980  Etelä-Vuosaari (Helsinki),Kerrostalo yksiöt,3245,00980
+2015,00980  Etelä-Vuosaari (Helsinki),Kerrostalo kaksiot,3342,00980
+2015,00980  Etelä-Vuosaari (Helsinki),Kerrostalo kolmiot+,2705,00980
+2015,00980  Etelä-Vuosaari (Helsinki),Rivitalot yhteensä,3109,00980
+2015,00990  Aurinkolahti (Helsinki),Kerrostalo yksiöt,4942,00990
+2015,00990  Aurinkolahti (Helsinki),Kerrostalo kaksiot,4523,00990
+2015,00990  Aurinkolahti (Helsinki),Kerrostalo kolmiot+,4230,00990
+2015,00990  Aurinkolahti (Helsinki),Rivitalot yhteensä,3771,00990
+2016,00100  Helsinki keskusta - Etu-Töölö (Helsinki),Kerrostalo yksiöt,5780,00100
+2016,00100  Helsinki keskusta - Etu-Töölö (Helsinki),Kerrostalo kaksiot,6138,00100
+2016,00100  Helsinki keskusta - Etu-Töölö (Helsinki),Kerrostalo kolmiot+,5957,00100
+2016,00120  Punavuori - Bulevardi (Helsinki),Kerrostalo yksiöt,6768,00120
+2016,00120  Punavuori - Bulevardi (Helsinki),Kerrostalo kaksiot,6428,00120
+2016,00120  Punavuori - Bulevardi (Helsinki),Kerrostalo kolmiot+,6588,00120
+2016,00130  Kaartinkaupunki (Helsinki),Kerrostalo yksiöt,7642,00130
+2016,00130  Kaartinkaupunki (Helsinki),Kerrostalo kaksiot,7474,00130
+2016,00130  Kaartinkaupunki (Helsinki),Kerrostalo kolmiot+,7616,00130
+2016,00140  Kaivopuisto - Ullanlinna (Helsinki),Kerrostalo yksiöt,7344,00140
+2016,00140  Kaivopuisto - Ullanlinna (Helsinki),Kerrostalo kaksiot,6930,00140
+2016,00140  Kaivopuisto - Ullanlinna (Helsinki),Kerrostalo kolmiot+,7459,00140
+2016,00150  Punavuori - Eira - Hernesaari (Helsinki),Kerrostalo yksiöt,7093,00150
+2016,00150  Punavuori - Eira - Hernesaari (Helsinki),Kerrostalo kaksiot,6464,00150
+2016,00150  Punavuori - Eira - Hernesaari (Helsinki),Kerrostalo kolmiot+,6773,00150
+2016,00160  Katajanokka (Helsinki),Kerrostalo yksiöt,6746,00160
+2016,00160  Katajanokka (Helsinki),Kerrostalo kaksiot,5954,00160
+2016,00160  Katajanokka (Helsinki),Kerrostalo kolmiot+,6105,00160
+2016,00170  Kruununhaka (Helsinki),Kerrostalo yksiöt,7406,00170
+2016,00170  Kruununhaka (Helsinki),Kerrostalo kaksiot,6276,00170
+2016,00170  Kruununhaka (Helsinki),Kerrostalo kolmiot+,6025,00170
+2016,00180  Kamppi - Ruoholahti (Helsinki),Kerrostalo yksiöt,7360,00180
+2016,00180  Kamppi - Ruoholahti (Helsinki),Kerrostalo kaksiot,6299,00180
+2016,00180  Kamppi - Ruoholahti (Helsinki),Kerrostalo kolmiot+,6296,00180
+2016,00200  Pohjois-Lauttasaari (Helsinki),Kerrostalo yksiöt,5897,00200
+2016,00200  Pohjois-Lauttasaari (Helsinki),Kerrostalo kaksiot,5079,00200
+2016,00200  Pohjois-Lauttasaari (Helsinki),Kerrostalo kolmiot+,4963,00200
+2016,00210  Vattuniemi (Helsinki),Kerrostalo yksiöt,6454,00210
+2016,00210  Vattuniemi (Helsinki),Kerrostalo kaksiot,5378,00210
+2016,00210  Vattuniemi (Helsinki),Kerrostalo kolmiot+,5439,00210
+2016,00240  Länsi-Pasila (Helsinki),Kerrostalo kaksiot,4626,00240
+2016,00240  Länsi-Pasila (Helsinki),Kerrostalo kolmiot+,4371,00240
+2016,00250  Taka-Töölö (Helsinki),Kerrostalo yksiöt,6382,00250
+2016,00250  Taka-Töölö (Helsinki),Kerrostalo kaksiot,5721,00250
+2016,00250  Taka-Töölö (Helsinki),Kerrostalo kolmiot+,5247,00250
+2016,00260  Keski-Töölö (Helsinki),Kerrostalo yksiöt,6396,00260
+2016,00260  Keski-Töölö (Helsinki),Kerrostalo kaksiot,5929,00260
+2016,00260  Keski-Töölö (Helsinki),Kerrostalo kolmiot+,5613,00260
+2016,00270  Pohjois-Meilahti (Helsinki),Kerrostalo yksiöt,6517,00270
+2016,00270  Pohjois-Meilahti (Helsinki),Kerrostalo kaksiot,5546,00270
+2016,00270  Pohjois-Meilahti (Helsinki),Kerrostalo kolmiot+,4898,00270
+2016,00280  Ruskeasuo (Helsinki),Kerrostalo yksiöt,5635,00280
+2016,00280  Ruskeasuo (Helsinki),Kerrostalo kaksiot,5118,00280
+2016,00280  Ruskeasuo (Helsinki),Kerrostalo kolmiot+,5013,00280
+2016,00300  Pikku Huopalahti (Helsinki),Kerrostalo yksiöt,4643,00300
+2016,00300  Pikku Huopalahti (Helsinki),Kerrostalo kaksiot,5464,00300
+2016,00300  Pikku Huopalahti (Helsinki),Kerrostalo kolmiot+,5070,00300
+2016,00310  Kivihaka (Helsinki),Kerrostalo yksiöt,4732,00310
+2016,00310  Kivihaka (Helsinki),Kerrostalo kaksiot,4161,00310
+2016,00310  Kivihaka (Helsinki),Kerrostalo kolmiot+,3768,00310
+2016,00320  Etelä-Haaga (Helsinki),Kerrostalo yksiöt,5511,00320
+2016,00320  Etelä-Haaga (Helsinki),Kerrostalo kaksiot,4542,00320
+2016,00320  Etelä-Haaga (Helsinki),Kerrostalo kolmiot+,4124,00320
+2016,00330  Munkkiniemi (Helsinki),Kerrostalo yksiöt,5768,00330
+2016,00330  Munkkiniemi (Helsinki),Kerrostalo kaksiot,5221,00330
+2016,00330  Munkkiniemi (Helsinki),Kerrostalo kolmiot+,5000,00330
+2016,00340  Kuusisaari - Lehtisaari (Helsinki),Kerrostalo kaksiot,4039,00340
+2016,00340  Kuusisaari - Lehtisaari (Helsinki),Kerrostalo kolmiot+,3848,00340
+2016,00350  Munkkivuori - Niemenmäki (Helsinki),Kerrostalo yksiöt,4802,00350
+2016,00350  Munkkivuori - Niemenmäki (Helsinki),Kerrostalo kaksiot,4434,00350
+2016,00350  Munkkivuori - Niemenmäki (Helsinki),Kerrostalo kolmiot+,4128,00350
+2016,00350  Munkkivuori - Niemenmäki (Helsinki),Rivitalot yhteensä,4156,00350
+2016,00360  Pajamäki (Helsinki),Kerrostalo yksiöt,5214,00360
+2016,00360  Pajamäki (Helsinki),Kerrostalo kaksiot,3739,00360
+2016,00360  Pajamäki (Helsinki),Kerrostalo kolmiot+,3351,00360
+2016,00370  Reimarla (Helsinki),Kerrostalo yksiöt,4064,00370
+2016,00370  Reimarla (Helsinki),Kerrostalo kaksiot,3317,00370
+2016,00370  Reimarla (Helsinki),Kerrostalo kolmiot+,2946,00370
+2016,00370  Reimarla (Helsinki),Rivitalot yhteensä,3403,00370
+2016,00380  Pitäjänmäen yritysalue (Helsinki),Kerrostalo yksiöt,5098,00380
+2016,00380  Pitäjänmäen yritysalue (Helsinki),Kerrostalo kaksiot,4698,00380
+2016,00380  Pitäjänmäen yritysalue (Helsinki),Kerrostalo kolmiot+,4297,00380
+2016,00390  Konala (Helsinki),Kerrostalo yksiöt,4272,00390
+2016,00390  Konala (Helsinki),Kerrostalo kaksiot,3077,00390
+2016,00390  Konala (Helsinki),Kerrostalo kolmiot+,2916,00390
+2016,00390  Konala (Helsinki),Rivitalot yhteensä,3298,00390
+2016,00400  Pohjois-Haaga (Helsinki),Kerrostalo yksiöt,4631,00400
+2016,00400  Pohjois-Haaga (Helsinki),Kerrostalo kaksiot,3779,00400
+2016,00400  Pohjois-Haaga (Helsinki),Kerrostalo kolmiot+,3377,00400
+2016,00410  Malminkartano (Helsinki),Kerrostalo kaksiot,2635,00410
+2016,00410  Malminkartano (Helsinki),Kerrostalo kolmiot+,2435,00410
+2016,00410  Malminkartano (Helsinki),Rivitalot yhteensä,2734,00410
+2016,00420  Kannelmäki (Helsinki),Kerrostalo yksiöt,3995,00420
+2016,00420  Kannelmäki (Helsinki),Kerrostalo kaksiot,2961,00420
+2016,00420  Kannelmäki (Helsinki),Kerrostalo kolmiot+,2583,00420
+2016,00420  Kannelmäki (Helsinki),Rivitalot yhteensä,2530,00420
+2016,00430  Maununneva - Kuninkaantammi (Helsinki),Rivitalot yhteensä,3388,00430
+2016,00440  Lassila (Helsinki),Kerrostalo yksiöt,4336,00440
+2016,00440  Lassila (Helsinki),Kerrostalo kaksiot,3589,00440
+2016,00440  Lassila (Helsinki),Kerrostalo kolmiot+,3245,00440
+2016,00500  Sörnäinen - Harju (Helsinki),Kerrostalo yksiöt,5846,00500
+2016,00500  Sörnäinen - Harju (Helsinki),Kerrostalo kaksiot,5155,00500
+2016,00500  Sörnäinen - Harju (Helsinki),Kerrostalo kolmiot+,4739,00500
+2016,00510  Alppila - Vallila (Helsinki),Kerrostalo yksiöt,5495,00510
+2016,00510  Alppila - Vallila (Helsinki),Kerrostalo kaksiot,4950,00510
+2016,00510  Alppila - Vallila (Helsinki),Kerrostalo kolmiot+,4707,00510
+2016,00520  Itä- ja Keski-Pasila (Helsinki),Kerrostalo yksiöt,5532,00520
+2016,00520  Itä- ja Keski-Pasila (Helsinki),Kerrostalo kaksiot,4678,00520
+2016,00520  Itä- ja Keski-Pasila (Helsinki),Kerrostalo kolmiot+,4595,00520
+2016,00530  Kallio (Helsinki),Kerrostalo yksiöt,5666,00530
+2016,00530  Kallio (Helsinki),Kerrostalo kaksiot,5114,00530
+2016,00530  Kallio (Helsinki),Kerrostalo kolmiot+,4864,00530
+2016,00550  Vallila - Hermanni (Helsinki),Kerrostalo yksiöt,5283,00550
+2016,00550  Vallila - Hermanni (Helsinki),Kerrostalo kaksiot,4611,00550
+2016,00550  Vallila - Hermanni (Helsinki),Kerrostalo kolmiot+,4187,00550
+2016,00560  Toukola - Kumpula - Vanhakaupunki (Helsinki),Kerrostalo yksiöt,5813,00560
+2016,00560  Toukola - Kumpula - Vanhakaupunki (Helsinki),Kerrostalo kaksiot,5291,00560
+2016,00560  Toukola - Kumpula - Vanhakaupunki (Helsinki),Kerrostalo kolmiot+,5043,00560
+2016,00560  Toukola - Kumpula - Vanhakaupunki (Helsinki),Rivitalot yhteensä,4845,00560
+2016,00570  Kulosaari (Helsinki),Kerrostalo yksiöt,5546,00570
+2016,00570  Kulosaari (Helsinki),Kerrostalo kaksiot,4494,00570
+2016,00570  Kulosaari (Helsinki),Kerrostalo kolmiot+,4400,00570
+2016,00570  Kulosaari (Helsinki),Rivitalot yhteensä,4554,00570
+2016,00580  Kalasatama - Kyläsaari (Helsinki),Kerrostalo kolmiot+,5001,00580
+2016,00600  Koskela (Helsinki),Kerrostalo kaksiot,3152,00600
+2016,00600  Koskela (Helsinki),Kerrostalo kolmiot+,2745,00600
+2016,00610  Käpylä (Helsinki),Kerrostalo yksiöt,5228,00610
+2016,00610  Käpylä (Helsinki),Kerrostalo kaksiot,4679,00610
+2016,00610  Käpylä (Helsinki),Kerrostalo kolmiot+,4485,00610
+2016,00610  Käpylä (Helsinki),Rivitalot yhteensä,5819,00610
+2016,00620  Metsälä - Etelä-Oulunkylä (Helsinki),Kerrostalo kaksiot,3610,00620
+2016,00620  Metsälä - Etelä-Oulunkylä (Helsinki),Kerrostalo kolmiot+,3569,00620
+2016,00620  Metsälä - Etelä-Oulunkylä (Helsinki),Rivitalot yhteensä,3691,00620
+2016,00630  Maunula (Helsinki),Kerrostalo yksiöt,4540,00630
+2016,00630  Maunula (Helsinki),Kerrostalo kaksiot,3451,00630
+2016,00630  Maunula (Helsinki),Kerrostalo kolmiot+,2906,00630
+2016,00630  Maunula (Helsinki),Rivitalot yhteensä,3660,00630
+2016,00640  Oulunkylä - Patola (Helsinki),Kerrostalo yksiöt,3926,00640
+2016,00640  Oulunkylä - Patola (Helsinki),Kerrostalo kaksiot,3314,00640
+2016,00640  Oulunkylä - Patola (Helsinki),Kerrostalo kolmiot+,3115,00640
+2016,00640  Oulunkylä - Patola (Helsinki),Rivitalot yhteensä,3596,00640
+2016,00650  Veräjämäki (Helsinki),Kerrostalo kaksiot,3588,00650
+2016,00650  Veräjämäki (Helsinki),Kerrostalo kolmiot+,3202,00650
+2016,00650  Veräjämäki (Helsinki),Rivitalot yhteensä,3779,00650
+2016,00660  Länsi-Pakila (Helsinki),Rivitalot yhteensä,3471,00660
+2016,00670  Paloheinä (Helsinki),Rivitalot yhteensä,3510,00670
+2016,00680  Itä-Pakila (Helsinki),Rivitalot yhteensä,3398,00680
+2016,00690  Torpparinmäki (Helsinki),Rivitalot yhteensä,3169,00690
+2016,00700  Malmi (Helsinki),Kerrostalo yksiöt,4002,00700
+2016,00700  Malmi (Helsinki),Kerrostalo kaksiot,3202,00700
+2016,00700  Malmi (Helsinki),Kerrostalo kolmiot+,2705,00700
+2016,00700  Malmi (Helsinki),Rivitalot yhteensä,3271,00700
+2016,00710  Pihlajamäki - Viikinmäki (Helsinki),Kerrostalo yksiöt,3539,00710
+2016,00710  Pihlajamäki - Viikinmäki (Helsinki),Kerrostalo kaksiot,2552,00710
+2016,00710  Pihlajamäki - Viikinmäki (Helsinki),Kerrostalo kolmiot+,2335,00710
+2016,00710  Pihlajamäki - Viikinmäki (Helsinki),Rivitalot yhteensä,2847,00710
+2016,00720  Pukinmäki (Helsinki),Kerrostalo yksiöt,4253,00720
+2016,00720  Pukinmäki (Helsinki),Kerrostalo kaksiot,2987,00720
+2016,00720  Pukinmäki (Helsinki),Kerrostalo kolmiot+,2623,00720
+2016,00720  Pukinmäki (Helsinki),Rivitalot yhteensä,3048,00720
+2016,00730  Tapanila (Helsinki),Kerrostalo kaksiot,3061,00730
+2016,00730  Tapanila (Helsinki),Kerrostalo kolmiot+,2817,00730
+2016,00730  Tapanila (Helsinki),Rivitalot yhteensä,3347,00730
+2016,00740  Siltamäki (Helsinki),Kerrostalo kaksiot,2356,00740
+2016,00740  Siltamäki (Helsinki),Kerrostalo kolmiot+,2043,00740
+2016,00740  Siltamäki (Helsinki),Rivitalot yhteensä,2923,00740
+2016,00750  Tapulikaupunki (Helsinki),Kerrostalo kaksiot,2577,00750
+2016,00750  Tapulikaupunki (Helsinki),Kerrostalo kolmiot+,2285,00750
+2016,00750  Tapulikaupunki (Helsinki),Rivitalot yhteensä,3121,00750
+2016,00760  Puistola - Heikinlaakso (Helsinki),Kerrostalo kaksiot,2679,00760
+2016,00760  Puistola - Heikinlaakso (Helsinki),Rivitalot yhteensä,3044,00760
+2016,00770  Jakomäki - Alppikylä (Helsinki),Kerrostalo yksiöt,2714,00770
+2016,00770  Jakomäki - Alppikylä (Helsinki),Kerrostalo kaksiot,1919,00770
+2016,00770  Jakomäki - Alppikylä (Helsinki),Kerrostalo kolmiot+,1799,00770
+2016,00780  Tapaninvainio (Helsinki),Kerrostalo yksiöt,3667,00780
+2016,00780  Tapaninvainio (Helsinki),Kerrostalo kaksiot,3231,00780
+2016,00780  Tapaninvainio (Helsinki),Kerrostalo kolmiot+,2484,00780
+2016,00780  Tapaninvainio (Helsinki),Rivitalot yhteensä,3232,00780
+2016,00790  Viikki (Helsinki),Kerrostalo kaksiot,4358,00790
+2016,00790  Viikki (Helsinki),Kerrostalo kolmiot+,3657,00790
+2016,00790  Viikki (Helsinki),Rivitalot yhteensä,3826,00790
+2016,00800  Länsi-Herttoniemi (Helsinki),Kerrostalo yksiöt,4728,00800
+2016,00800  Länsi-Herttoniemi (Helsinki),Kerrostalo kaksiot,4287,00800
+2016,00800  Länsi-Herttoniemi (Helsinki),Kerrostalo kolmiot+,4027,00800
+2016,00800  Länsi-Herttoniemi (Helsinki),Rivitalot yhteensä,4561,00800
+2016,00810  Herttoniemenranta (Helsinki),Kerrostalo yksiöt,5099,00810
+2016,00810  Herttoniemenranta (Helsinki),Kerrostalo kaksiot,4701,00810
+2016,00810  Herttoniemenranta (Helsinki),Kerrostalo kolmiot+,4226,00810
+2016,00820  Roihuvuori (Helsinki),Kerrostalo yksiöt,4135,00820
+2016,00820  Roihuvuori (Helsinki),Kerrostalo kaksiot,3027,00820
+2016,00820  Roihuvuori (Helsinki),Kerrostalo kolmiot+,2747,00820
+2016,00830  Tammisalo (Helsinki),Kerrostalo kaksiot,3015,00830
+2016,00830  Tammisalo (Helsinki),Rivitalot yhteensä,3532,00830
+2016,00840  Yliskylä (Helsinki),Kerrostalo yksiöt,4194,00840
+2016,00840  Yliskylä (Helsinki),Kerrostalo kaksiot,3325,00840
+2016,00840  Yliskylä (Helsinki),Kerrostalo kolmiot+,2992,00840
+2016,00840  Yliskylä (Helsinki),Rivitalot yhteensä,3516,00840
+2016,00850  Jollas (Helsinki),Rivitalot yhteensä,3345,00850
+2016,00870  Gunillanmäki - Hevossalmi (Helsinki),Kerrostalo kaksiot,2814,00870
+2016,00870  Gunillanmäki - Hevossalmi (Helsinki),Kerrostalo kolmiot+,2519,00870
+2016,00870  Gunillanmäki - Hevossalmi (Helsinki),Rivitalot yhteensä,3773,00870
+2016,00900  Puotinharju (Helsinki),Kerrostalo yksiöt,3944,00900
+2016,00900  Puotinharju (Helsinki),Kerrostalo kaksiot,2964,00900
+2016,00900  Puotinharju (Helsinki),Kerrostalo kolmiot+,2577,00900
+2016,00910  Puotila (Helsinki),Kerrostalo yksiöt,4073,00910
+2016,00910  Puotila (Helsinki),Kerrostalo kaksiot,3204,00910
+2016,00910  Puotila (Helsinki),Kerrostalo kolmiot+,2888,00910
+2016,00920  Myllypuro (Helsinki),Kerrostalo kaksiot,2779,00920
+2016,00920  Myllypuro (Helsinki),Kerrostalo kolmiot+,2343,00920
+2016,00920  Myllypuro (Helsinki),Rivitalot yhteensä,3112,00920
+2016,00930  Itäkeskus - Marjaniemi (Helsinki),Kerrostalo kaksiot,3017,00930
+2016,00930  Itäkeskus - Marjaniemi (Helsinki),Kerrostalo kolmiot+,2623,00930
+2016,00930  Itäkeskus - Marjaniemi (Helsinki),Rivitalot yhteensä,3689,00930
+2016,00940  Kontula - Vesala - Kivikko (Helsinki),Kerrostalo yksiöt,3350,00940
+2016,00940  Kontula - Vesala - Kivikko (Helsinki),Kerrostalo kaksiot,2303,00940
+2016,00940  Kontula - Vesala - Kivikko (Helsinki),Kerrostalo kolmiot+,1963,00940
+2016,00940  Kontula - Vesala - Kivikko (Helsinki),Rivitalot yhteensä,2728,00940
+2016,00950  Vartioharju (Helsinki),Kerrostalo kaksiot,3103,00950
+2016,00950  Vartioharju (Helsinki),Rivitalot yhteensä,3103,00950
+2016,00960  Pohjois-Vuosaari (Helsinki),Kerrostalo yksiöt,4192,00960
+2016,00960  Pohjois-Vuosaari (Helsinki),Kerrostalo kaksiot,2797,00960
+2016,00960  Pohjois-Vuosaari (Helsinki),Kerrostalo kolmiot+,2768,00960
+2016,00960  Pohjois-Vuosaari (Helsinki),Rivitalot yhteensä,2920,00960
+2016,00970  Mellunmäki (Helsinki),Kerrostalo yksiöt,3585,00970
+2016,00970  Mellunmäki (Helsinki),Kerrostalo kaksiot,2409,00970
+2016,00970  Mellunmäki (Helsinki),Kerrostalo kolmiot+,2155,00970
+2016,00970  Mellunmäki (Helsinki),Rivitalot yhteensä,3030,00970
+2016,00980  Etelä-Vuosaari (Helsinki),Kerrostalo yksiöt,3777,00980
+2016,00980  Etelä-Vuosaari (Helsinki),Kerrostalo kaksiot,3218,00980
+2016,00980  Etelä-Vuosaari (Helsinki),Kerrostalo kolmiot+,2851,00980
+2016,00980  Etelä-Vuosaari (Helsinki),Rivitalot yhteensä,3276,00980
+2016,00990  Aurinkolahti (Helsinki),Kerrostalo yksiöt,4971,00990
+2016,00990  Aurinkolahti (Helsinki),Kerrostalo kaksiot,4577,00990
+2016,00990  Aurinkolahti (Helsinki),Kerrostalo kolmiot+,4212,00990
+2016,00990  Aurinkolahti (Helsinki),Rivitalot yhteensä,3688,00990
+2017,00100  Helsinki keskusta - Etu-Töölö (Helsinki),Kerrostalo yksiöt,7288,00100
+2017,00100  Helsinki keskusta - Etu-Töölö (Helsinki),Kerrostalo kaksiot,6772,00100
+2017,00100  Helsinki keskusta - Etu-Töölö (Helsinki),Kerrostalo kolmiot+,6403,00100
+2017,00120  Punavuori - Bulevardi (Helsinki),Kerrostalo yksiöt,7805,00120
+2017,00120  Punavuori - Bulevardi (Helsinki),Kerrostalo kaksiot,6867,00120
+2017,00120  Punavuori - Bulevardi (Helsinki),Kerrostalo kolmiot+,7025,00120
+2017,00130  Kaartinkaupunki (Helsinki),Kerrostalo yksiöt,8534,00130
+2017,00130  Kaartinkaupunki (Helsinki),Kerrostalo kaksiot,7487,00130
+2017,00130  Kaartinkaupunki (Helsinki),Kerrostalo kolmiot+,7129,00130
+2017,00140  Kaivopuisto - Ullanlinna (Helsinki),Kerrostalo yksiöt,7722,00140
+2017,00140  Kaivopuisto - Ullanlinna (Helsinki),Kerrostalo kaksiot,7415,00140
+2017,00140  Kaivopuisto - Ullanlinna (Helsinki),Kerrostalo kolmiot+,7438,00140
+2017,00150  Punavuori - Eira - Hernesaari (Helsinki),Kerrostalo yksiöt,7398,00150
+2017,00150  Punavuori - Eira - Hernesaari (Helsinki),Kerrostalo kaksiot,6909,00150
+2017,00150  Punavuori - Eira - Hernesaari (Helsinki),Kerrostalo kolmiot+,7857,00150
+2017,00160  Katajanokka (Helsinki),Kerrostalo yksiöt,6659,00160
+2017,00160  Katajanokka (Helsinki),Kerrostalo kaksiot,6207,00160
+2017,00160  Katajanokka (Helsinki),Kerrostalo kolmiot+,5980,00160
+2017,00170  Kruununhaka (Helsinki),Kerrostalo yksiöt,7664,00170
+2017,00170  Kruununhaka (Helsinki),Kerrostalo kaksiot,6838,00170
+2017,00170  Kruununhaka (Helsinki),Kerrostalo kolmiot+,6444,00170
+2017,00180  Kamppi - Ruoholahti (Helsinki),Kerrostalo yksiöt,7712,00180
+2017,00180  Kamppi - Ruoholahti (Helsinki),Kerrostalo kaksiot,6694,00180
+2017,00180  Kamppi - Ruoholahti (Helsinki),Kerrostalo kolmiot+,6427,00180
+2017,00200  Pohjois-Lauttasaari (Helsinki),Kerrostalo yksiöt,6425,00200
+2017,00200  Pohjois-Lauttasaari (Helsinki),Kerrostalo kaksiot,5423,00200
+2017,00200  Pohjois-Lauttasaari (Helsinki),Kerrostalo kolmiot+,5147,00200
+2017,00200  Pohjois-Lauttasaari (Helsinki),Rivitalot yhteensä,6195,00200
+2017,00210  Vattuniemi (Helsinki),Kerrostalo yksiöt,6104,00210
+2017,00210  Vattuniemi (Helsinki),Kerrostalo kaksiot,5369,00210
+2017,00210  Vattuniemi (Helsinki),Kerrostalo kolmiot+,5622,00210
+2017,00240  Länsi-Pasila (Helsinki),Kerrostalo kaksiot,4647,00240
+2017,00240  Länsi-Pasila (Helsinki),Kerrostalo kolmiot+,4676,00240
+2017,00250  Taka-Töölö (Helsinki),Kerrostalo yksiöt,6721,00250
+2017,00250  Taka-Töölö (Helsinki),Kerrostalo kaksiot,5990,00250
+2017,00250  Taka-Töölö (Helsinki),Kerrostalo kolmiot+,5601,00250
+2017,00260  Keski-Töölö (Helsinki),Kerrostalo yksiöt,7122,00260
+2017,00260  Keski-Töölö (Helsinki),Kerrostalo kaksiot,6232,00260
+2017,00260  Keski-Töölö (Helsinki),Kerrostalo kolmiot+,5967,00260
+2017,00270  Pohjois-Meilahti (Helsinki),Kerrostalo yksiöt,6866,00270
+2017,00270  Pohjois-Meilahti (Helsinki),Kerrostalo kaksiot,5872,00270
+2017,00270  Pohjois-Meilahti (Helsinki),Kerrostalo kolmiot+,5279,00270
+2017,00280  Ruskeasuo (Helsinki),Kerrostalo yksiöt,5750,00280
+2017,00280  Ruskeasuo (Helsinki),Kerrostalo kaksiot,5262,00280
+2017,00280  Ruskeasuo (Helsinki),Kerrostalo kolmiot+,5072,00280
+2017,00300  Pikku Huopalahti (Helsinki),Kerrostalo yksiöt,4776,00300
+2017,00300  Pikku Huopalahti (Helsinki),Kerrostalo kaksiot,5982,00300
+2017,00310  Kivihaka (Helsinki),Kerrostalo yksiöt,5331,00310
+2017,00310  Kivihaka (Helsinki),Kerrostalo kaksiot,4381,00310
+2017,00310  Kivihaka (Helsinki),Kerrostalo kolmiot+,3866,00310
+2017,00320  Etelä-Haaga (Helsinki),Kerrostalo yksiöt,5676,00320
+2017,00320  Etelä-Haaga (Helsinki),Kerrostalo kaksiot,4394,00320
+2017,00320  Etelä-Haaga (Helsinki),Kerrostalo kolmiot+,4394,00320
+2017,00320  Etelä-Haaga (Helsinki),Rivitalot yhteensä,3767,00320
+2017,00330  Munkkiniemi (Helsinki),Kerrostalo yksiöt,6167,00330
+2017,00330  Munkkiniemi (Helsinki),Kerrostalo kaksiot,5340,00330
+2017,00330  Munkkiniemi (Helsinki),Kerrostalo kolmiot+,5382,00330
+2017,00330  Munkkiniemi (Helsinki),Rivitalot yhteensä,5163,00330
+2017,00340  Kuusisaari - Lehtisaari (Helsinki),Kerrostalo kolmiot+,4038,00340
+2017,00350  Munkkivuori - Niemenmäki (Helsinki),Kerrostalo yksiöt,5117,00350
+2017,00350  Munkkivuori - Niemenmäki (Helsinki),Kerrostalo kaksiot,4565,00350
+2017,00350  Munkkivuori - Niemenmäki (Helsinki),Kerrostalo kolmiot+,4257,00350
+2017,00350  Munkkivuori - Niemenmäki (Helsinki),Rivitalot yhteensä,4430,00350
+2017,00360  Pajamäki (Helsinki),Kerrostalo yksiöt,4622,00360
+2017,00360  Pajamäki (Helsinki),Kerrostalo kaksiot,3636,00360
+2017,00360  Pajamäki (Helsinki),Kerrostalo kolmiot+,3649,00360
+2017,00370  Reimarla (Helsinki),Kerrostalo yksiöt,3971,00370
+2017,00370  Reimarla (Helsinki),Kerrostalo kaksiot,3483,00370
+2017,00370  Reimarla (Helsinki),Kerrostalo kolmiot+,2727,00370
+2017,00370  Reimarla (Helsinki),Rivitalot yhteensä,3122,00370
+2017,00380  Pitäjänmäen yritysalue (Helsinki),Kerrostalo yksiöt,5160,00380
+2017,00380  Pitäjänmäen yritysalue (Helsinki),Kerrostalo kaksiot,4848,00380
+2017,00380  Pitäjänmäen yritysalue (Helsinki),Kerrostalo kolmiot+,4466,00380
+2017,00390  Konala (Helsinki),Kerrostalo yksiöt,4363,00390
+2017,00390  Konala (Helsinki),Kerrostalo kaksiot,3168,00390
+2017,00390  Konala (Helsinki),Kerrostalo kolmiot+,3147,00390
+2017,00390  Konala (Helsinki),Rivitalot yhteensä,3310,00390
+2017,00400  Pohjois-Haaga (Helsinki),Kerrostalo yksiöt,4937,00400
+2017,00400  Pohjois-Haaga (Helsinki),Kerrostalo kaksiot,4218,00400
+2017,00400  Pohjois-Haaga (Helsinki),Kerrostalo kolmiot+,3511,00400
+2017,00410  Malminkartano (Helsinki),Kerrostalo yksiöt,3496,00410
+2017,00410  Malminkartano (Helsinki),Kerrostalo kaksiot,2772,00410
+2017,00410  Malminkartano (Helsinki),Kerrostalo kolmiot+,2507,00410
+2017,00410  Malminkartano (Helsinki),Rivitalot yhteensä,2775,00410
+2017,00420  Kannelmäki (Helsinki),Kerrostalo yksiöt,4284,00420
+2017,00420  Kannelmäki (Helsinki),Kerrostalo kaksiot,3343,00420
+2017,00420  Kannelmäki (Helsinki),Kerrostalo kolmiot+,2921,00420
+2017,00420  Kannelmäki (Helsinki),Rivitalot yhteensä,2538,00420
+2017,00430  Maununneva - Kuninkaantammi (Helsinki),Rivitalot yhteensä,2937,00430
+2017,00440  Lassila (Helsinki),Kerrostalo yksiöt,4424,00440
+2017,00440  Lassila (Helsinki),Kerrostalo kaksiot,3591,00440
+2017,00440  Lassila (Helsinki),Kerrostalo kolmiot+,3306,00440
+2017,00500  Sörnäinen - Harju (Helsinki),Kerrostalo yksiöt,6145,00500
+2017,00500  Sörnäinen - Harju (Helsinki),Kerrostalo kaksiot,5335,00500
+2017,00500  Sörnäinen - Harju (Helsinki),Kerrostalo kolmiot+,4820,00500
+2017,00510  Alppila - Vallila (Helsinki),Kerrostalo yksiöt,6166,00510
+2017,00510  Alppila - Vallila (Helsinki),Kerrostalo kaksiot,5259,00510
+2017,00510  Alppila - Vallila (Helsinki),Kerrostalo kolmiot+,5021,00510
+2017,00520  Itä- ja Keski-Pasila (Helsinki),Kerrostalo yksiöt,5840,00520
+2017,00520  Itä- ja Keski-Pasila (Helsinki),Kerrostalo kaksiot,5385,00520
+2017,00520  Itä- ja Keski-Pasila (Helsinki),Kerrostalo kolmiot+,4674,00520
+2017,00530  Kallio (Helsinki),Kerrostalo yksiöt,6067,00530
+2017,00530  Kallio (Helsinki),Kerrostalo kaksiot,5459,00530
+2017,00530  Kallio (Helsinki),Kerrostalo kolmiot+,5167,00530
+2017,00540  Kalasatama - Sompasaari (Helsinki),Kerrostalo kolmiot+,6252,00540
+2017,00550  Vallila - Hermanni (Helsinki),Kerrostalo yksiöt,5551,00550
+2017,00550  Vallila - Hermanni (Helsinki),Kerrostalo kaksiot,5005,00550
+2017,00550  Vallila - Hermanni (Helsinki),Kerrostalo kolmiot+,4687,00550
+2017,00560  Toukola - Kumpula - Vanhakaupunki (Helsinki),Kerrostalo yksiöt,5272,00560
+2017,00560  Toukola - Kumpula - Vanhakaupunki (Helsinki),Kerrostalo kaksiot,5541,00560
+2017,00560  Toukola - Kumpula - Vanhakaupunki (Helsinki),Kerrostalo kolmiot+,5318,00560
+2017,00560  Toukola - Kumpula - Vanhakaupunki (Helsinki),Rivitalot yhteensä,4586,00560
+2017,00570  Kulosaari (Helsinki),Kerrostalo yksiöt,5858,00570
+2017,00570  Kulosaari (Helsinki),Kerrostalo kaksiot,5155,00570
+2017,00570  Kulosaari (Helsinki),Kerrostalo kolmiot+,4709,00570
+2017,00570  Kulosaari (Helsinki),Rivitalot yhteensä,5065,00570
+2017,00600  Koskela (Helsinki),Kerrostalo yksiöt,4340,00600
+2017,00600  Koskela (Helsinki),Kerrostalo kaksiot,3307,00600
+2017,00600  Koskela (Helsinki),Kerrostalo kolmiot+,2573,00600
+2017,00610  Käpylä (Helsinki),Kerrostalo yksiöt,5085,00610
+2017,00610  Käpylä (Helsinki),Kerrostalo kaksiot,5038,00610
+2017,00610  Käpylä (Helsinki),Kerrostalo kolmiot+,4580,00610
+2017,00610  Käpylä (Helsinki),Rivitalot yhteensä,6378,00610
+2017,00620  Metsälä - Etelä-Oulunkylä (Helsinki),Kerrostalo kaksiot,3942,00620
+2017,00620  Metsälä - Etelä-Oulunkylä (Helsinki),Kerrostalo kolmiot+,3852,00620
+2017,00620  Metsälä - Etelä-Oulunkylä (Helsinki),Rivitalot yhteensä,3554,00620
+2017,00630  Maunula (Helsinki),Kerrostalo yksiöt,4710,00630
+2017,00630  Maunula (Helsinki),Kerrostalo kaksiot,3608,00630
+2017,00630  Maunula (Helsinki),Kerrostalo kolmiot+,3120,00630
+2017,00630  Maunula (Helsinki),Rivitalot yhteensä,4180,00630
+2017,00640  Oulunkylä - Patola (Helsinki),Kerrostalo yksiöt,4360,00640
+2017,00640  Oulunkylä - Patola (Helsinki),Kerrostalo kaksiot,3389,00640
+2017,00640  Oulunkylä - Patola (Helsinki),Kerrostalo kolmiot+,3272,00640
+2017,00640  Oulunkylä - Patola (Helsinki),Rivitalot yhteensä,3452,00640
+2017,00650  Veräjämäki (Helsinki),Kerrostalo kolmiot+,3112,00650
+2017,00650  Veräjämäki (Helsinki),Rivitalot yhteensä,3232,00650
+2017,00660  Länsi-Pakila (Helsinki),Kerrostalo kolmiot+,3050,00660
+2017,00660  Länsi-Pakila (Helsinki),Rivitalot yhteensä,3495,00660
+2017,00670  Paloheinä (Helsinki),Rivitalot yhteensä,3603,00670
+2017,00680  Itä-Pakila (Helsinki),Rivitalot yhteensä,3441,00680
+2017,00690  Torpparinmäki (Helsinki),Rivitalot yhteensä,3123,00690
+2017,00700  Malmi (Helsinki),Kerrostalo yksiöt,4125,00700
+2017,00700  Malmi (Helsinki),Kerrostalo kaksiot,3380,00700
+2017,00700  Malmi (Helsinki),Kerrostalo kolmiot+,2780,00700
+2017,00700  Malmi (Helsinki),Rivitalot yhteensä,3362,00700
+2017,00710  Pihlajamäki - Viikinmäki (Helsinki),Kerrostalo yksiöt,3585,00710
+2017,00710  Pihlajamäki - Viikinmäki (Helsinki),Kerrostalo kaksiot,2731,00710
+2017,00710  Pihlajamäki - Viikinmäki (Helsinki),Kerrostalo kolmiot+,2351,00710
+2017,00710  Pihlajamäki - Viikinmäki (Helsinki),Rivitalot yhteensä,3182,00710
+2017,00720  Pukinmäki (Helsinki),Kerrostalo yksiöt,4243,00720
+2017,00720  Pukinmäki (Helsinki),Kerrostalo kaksiot,3046,00720
+2017,00720  Pukinmäki (Helsinki),Kerrostalo kolmiot+,2686,00720
+2017,00720  Pukinmäki (Helsinki),Rivitalot yhteensä,2990,00720
+2017,00730  Tapanila (Helsinki),Kerrostalo yksiöt,4478,00730
+2017,00730  Tapanila (Helsinki),Kerrostalo kaksiot,3085,00730
+2017,00730  Tapanila (Helsinki),Kerrostalo kolmiot+,2870,00730
+2017,00730  Tapanila (Helsinki),Rivitalot yhteensä,3169,00730
+2017,00740  Siltamäki (Helsinki),Kerrostalo yksiöt,3625,00740
+2017,00740  Siltamäki (Helsinki),Kerrostalo kaksiot,2267,00740
+2017,00740  Siltamäki (Helsinki),Kerrostalo kolmiot+,2094,00740
+2017,00740  Siltamäki (Helsinki),Rivitalot yhteensä,2963,00740
+2017,00750  Tapulikaupunki (Helsinki),Kerrostalo yksiöt,3479,00750
+2017,00750  Tapulikaupunki (Helsinki),Kerrostalo kaksiot,2572,00750
+2017,00750  Tapulikaupunki (Helsinki),Kerrostalo kolmiot+,2156,00750
+2017,00750  Tapulikaupunki (Helsinki),Rivitalot yhteensä,2965,00750
+2017,00760  Puistola - Heikinlaakso (Helsinki),Kerrostalo kolmiot+,2466,00760
+2017,00760  Puistola - Heikinlaakso (Helsinki),Rivitalot yhteensä,3010,00760
+2017,00770  Jakomäki - Alppikylä (Helsinki),Kerrostalo kaksiot,2085,00770
+2017,00770  Jakomäki - Alppikylä (Helsinki),Kerrostalo kolmiot+,1849,00770
+2017,00770  Jakomäki - Alppikylä (Helsinki),Rivitalot yhteensä,3459,00770
+2017,00780  Tapaninvainio (Helsinki),Kerrostalo yksiöt,4203,00780
+2017,00780  Tapaninvainio (Helsinki),Kerrostalo kaksiot,3220,00780
+2017,00780  Tapaninvainio (Helsinki),Kerrostalo kolmiot+,2705,00780
+2017,00780  Tapaninvainio (Helsinki),Rivitalot yhteensä,3055,00780
+2017,00790  Viikki (Helsinki),Kerrostalo yksiöt,4869,00790
+2017,00790  Viikki (Helsinki),Kerrostalo kaksiot,4470,00790
+2017,00790  Viikki (Helsinki),Kerrostalo kolmiot+,3853,00790
+2017,00790  Viikki (Helsinki),Rivitalot yhteensä,3977,00790
+2017,00800  Länsi-Herttoniemi (Helsinki),Kerrostalo yksiöt,5090,00800
+2017,00800  Länsi-Herttoniemi (Helsinki),Kerrostalo kaksiot,4296,00800
+2017,00800  Länsi-Herttoniemi (Helsinki),Kerrostalo kolmiot+,4118,00800
+2017,00800  Länsi-Herttoniemi (Helsinki),Rivitalot yhteensä,4508,00800
+2017,00810  Herttoniemenranta (Helsinki),Kerrostalo yksiöt,5140,00810
+2017,00810  Herttoniemenranta (Helsinki),Kerrostalo kaksiot,4698,00810
+2017,00810  Herttoniemenranta (Helsinki),Kerrostalo kolmiot+,4605,00810
+2017,00810  Herttoniemenranta (Helsinki),Rivitalot yhteensä,5102,00810
+2017,00820  Roihuvuori (Helsinki),Kerrostalo yksiöt,4550,00820
+2017,00820  Roihuvuori (Helsinki),Kerrostalo kaksiot,3238,00820
+2017,00820  Roihuvuori (Helsinki),Kerrostalo kolmiot+,3028,00820
+2017,00830  Tammisalo (Helsinki),Rivitalot yhteensä,3655,00830
+2017,00840  Yliskylä (Helsinki),Kerrostalo yksiöt,4594,00840
+2017,00840  Yliskylä (Helsinki),Kerrostalo kaksiot,3350,00840
+2017,00840  Yliskylä (Helsinki),Kerrostalo kolmiot+,3212,00840
+2017,00840  Yliskylä (Helsinki),Rivitalot yhteensä,3575,00840
+2017,00850  Jollas (Helsinki),Rivitalot yhteensä,3474,00850
+2017,00870  Gunillanmäki - Hevossalmi (Helsinki),Kerrostalo kaksiot,2794,00870
+2017,00870  Gunillanmäki - Hevossalmi (Helsinki),Kerrostalo kolmiot+,2388,00870
+2017,00870  Gunillanmäki - Hevossalmi (Helsinki),Rivitalot yhteensä,3770,00870
+2017,00900  Puotinharju (Helsinki),Kerrostalo yksiöt,4108,00900
+2017,00900  Puotinharju (Helsinki),Kerrostalo kaksiot,3086,00900
+2017,00900  Puotinharju (Helsinki),Kerrostalo kolmiot+,2554,00900
+2017,00910  Puotila (Helsinki),Kerrostalo yksiöt,4080,00910
+2017,00910  Puotila (Helsinki),Kerrostalo kaksiot,3310,00910
+2017,00910  Puotila (Helsinki),Kerrostalo kolmiot+,2913,00910
+2017,00910  Puotila (Helsinki),Rivitalot yhteensä,3730,00910
+2017,00920  Myllypuro (Helsinki),Kerrostalo kaksiot,2938,00920
+2017,00920  Myllypuro (Helsinki),Kerrostalo kolmiot+,2339,00920
+2017,00920  Myllypuro (Helsinki),Rivitalot yhteensä,3281,00920
+2017,00930  Itäkeskus - Marjaniemi (Helsinki),Kerrostalo kaksiot,2849,00930
+2017,00930  Itäkeskus - Marjaniemi (Helsinki),Kerrostalo kolmiot+,2651,00930
+2017,00930  Itäkeskus - Marjaniemi (Helsinki),Rivitalot yhteensä,3509,00930
+2017,00940  Kontula - Vesala - Kivikko (Helsinki),Kerrostalo yksiöt,3369,00940
+2017,00940  Kontula - Vesala - Kivikko (Helsinki),Kerrostalo kaksiot,2301,00940
+2017,00940  Kontula - Vesala - Kivikko (Helsinki),Kerrostalo kolmiot+,2037,00940
+2017,00940  Kontula - Vesala - Kivikko (Helsinki),Rivitalot yhteensä,2817,00940
+2017,00950  Vartioharju (Helsinki),Kerrostalo kaksiot,3173,00950
+2017,00950  Vartioharju (Helsinki),Kerrostalo kolmiot+,3121,00950
+2017,00950  Vartioharju (Helsinki),Rivitalot yhteensä,3561,00950
+2017,00960  Pohjois-Vuosaari (Helsinki),Kerrostalo yksiöt,3734,00960
+2017,00960  Pohjois-Vuosaari (Helsinki),Kerrostalo kaksiot,2905,00960
+2017,00960  Pohjois-Vuosaari (Helsinki),Kerrostalo kolmiot+,2582,00960
+2017,00960  Pohjois-Vuosaari (Helsinki),Rivitalot yhteensä,3065,00960
+2017,00970  Mellunmäki (Helsinki),Kerrostalo yksiöt,3500,00970
+2017,00970  Mellunmäki (Helsinki),Kerrostalo kaksiot,2560,00970
+2017,00970  Mellunmäki (Helsinki),Kerrostalo kolmiot+,2180,00970
+2017,00970  Mellunmäki (Helsinki),Rivitalot yhteensä,2912,00970
+2017,00980  Etelä-Vuosaari (Helsinki),Kerrostalo yksiöt,4009,00980
+2017,00980  Etelä-Vuosaari (Helsinki),Kerrostalo kaksiot,3327,00980
+2017,00980  Etelä-Vuosaari (Helsinki),Kerrostalo kolmiot+,2837,00980
+2017,00980  Etelä-Vuosaari (Helsinki),Rivitalot yhteensä,3239,00980
+2017,00990  Aurinkolahti (Helsinki),Kerrostalo yksiöt,5336,00990
+2017,00990  Aurinkolahti (Helsinki),Kerrostalo kaksiot,4741,00990
+2017,00990  Aurinkolahti (Helsinki),Kerrostalo kolmiot+,4454,00990
+2017,00990  Aurinkolahti (Helsinki),Rivitalot yhteensä,3621,00990
+2018,00100  Helsinki keskusta - Etu-Töölö (Helsinki),Kerrostalo yksiöt,7867,00100
+2018,00100  Helsinki keskusta - Etu-Töölö (Helsinki),Kerrostalo kaksiot,7098,00100
+2018,00100  Helsinki keskusta - Etu-Töölö (Helsinki),Kerrostalo kolmiot+,6540,00100
+2018,00120  Punavuori - Bulevardi (Helsinki),Kerrostalo yksiöt,7677,00120
+2018,00120  Punavuori - Bulevardi (Helsinki),Kerrostalo kaksiot,7454,00120
+2018,00120  Punavuori - Bulevardi (Helsinki),Kerrostalo kolmiot+,7467,00120
+2018,00130  Kaartinkaupunki (Helsinki),Kerrostalo yksiöt,8249,00130
+2018,00130  Kaartinkaupunki (Helsinki),Kerrostalo kaksiot,7960,00130
+2018,00130  Kaartinkaupunki (Helsinki),Kerrostalo kolmiot+,7561,00130
+2018,00140  Kaivopuisto - Ullanlinna (Helsinki),Kerrostalo yksiöt,8505,00140
+2018,00140  Kaivopuisto - Ullanlinna (Helsinki),Kerrostalo kaksiot,7704,00140
+2018,00140  Kaivopuisto - Ullanlinna (Helsinki),Kerrostalo kolmiot+,8339,00140
+2018,00150  Punavuori - Eira - Hernesaari (Helsinki),Kerrostalo yksiöt,7896,00150
+2018,00150  Punavuori - Eira - Hernesaari (Helsinki),Kerrostalo kaksiot,7571,00150
+2018,00150  Punavuori - Eira - Hernesaari (Helsinki),Kerrostalo kolmiot+,7610,00150
+2018,00160  Katajanokka (Helsinki),Kerrostalo yksiöt,7199,00160
+2018,00160  Katajanokka (Helsinki),Kerrostalo kaksiot,6438,00160
+2018,00160  Katajanokka (Helsinki),Kerrostalo kolmiot+,6371,00160
+2018,00170  Kruununhaka (Helsinki),Kerrostalo yksiöt,7496,00170
+2018,00170  Kruununhaka (Helsinki),Kerrostalo kaksiot,7186,00170
+2018,00170  Kruununhaka (Helsinki),Kerrostalo kolmiot+,6481,00170
+2018,00180  Kamppi - Ruoholahti (Helsinki),Kerrostalo yksiöt,8017,00180
+2018,00180  Kamppi - Ruoholahti (Helsinki),Kerrostalo kaksiot,7053,00180
+2018,00180  Kamppi - Ruoholahti (Helsinki),Kerrostalo kolmiot+,6876,00180
+2018,00200  Pohjois-Lauttasaari (Helsinki),Kerrostalo yksiöt,6680,00200
+2018,00200  Pohjois-Lauttasaari (Helsinki),Kerrostalo kaksiot,5779,00200
+2018,00200  Pohjois-Lauttasaari (Helsinki),Kerrostalo kolmiot+,5640,00200
+2018,00200  Pohjois-Lauttasaari (Helsinki),Rivitalot yhteensä,6195,00200
+2018,00210  Vattuniemi (Helsinki),Kerrostalo yksiöt,6325,00210
+2018,00210  Vattuniemi (Helsinki),Kerrostalo kaksiot,5951,00210
+2018,00210  Vattuniemi (Helsinki),Kerrostalo kolmiot+,5935,00210
+2018,00240  Länsi-Pasila (Helsinki),Kerrostalo yksiöt,5679,00240
+2018,00240  Länsi-Pasila (Helsinki),Kerrostalo kaksiot,4898,00240
+2018,00240  Länsi-Pasila (Helsinki),Kerrostalo kolmiot+,4781,00240
+2018,00250  Taka-Töölö (Helsinki),Kerrostalo yksiöt,7048,00250
+2018,00250  Taka-Töölö (Helsinki),Kerrostalo kaksiot,6257,00250
+2018,00250  Taka-Töölö (Helsinki),Kerrostalo kolmiot+,5960,00250
+2018,00260  Keski-Töölö (Helsinki),Kerrostalo yksiöt,7010,00260
+2018,00260  Keski-Töölö (Helsinki),Kerrostalo kaksiot,6854,00260
+2018,00260  Keski-Töölö (Helsinki),Kerrostalo kolmiot+,6366,00260
+2018,00270  Pohjois-Meilahti (Helsinki),Kerrostalo yksiöt,6883,00270
+2018,00270  Pohjois-Meilahti (Helsinki),Kerrostalo kaksiot,6110,00270
+2018,00270  Pohjois-Meilahti (Helsinki),Kerrostalo kolmiot+,5469,00270
+2018,00280  Ruskeasuo (Helsinki),Kerrostalo yksiöt,6087,00280
+2018,00280  Ruskeasuo (Helsinki),Kerrostalo kaksiot,5703,00280
+2018,00280  Ruskeasuo (Helsinki),Kerrostalo kolmiot+,5120,00280
+2018,00300  Pikku Huopalahti (Helsinki),Kerrostalo kaksiot,6544,00300
+2018,00300  Pikku Huopalahti (Helsinki),Kerrostalo kolmiot+,4791,00300
+2018,00310  Kivihaka (Helsinki),Kerrostalo kaksiot,4366,00310
+2018,00310  Kivihaka (Helsinki),Kerrostalo kolmiot+,4094,00310
+2018,00320  Etelä-Haaga (Helsinki),Kerrostalo yksiöt,5856,00320
+2018,00320  Etelä-Haaga (Helsinki),Kerrostalo kaksiot,4963,00320
+2018,00320  Etelä-Haaga (Helsinki),Kerrostalo kolmiot+,4614,00320
+2018,00330  Munkkiniemi (Helsinki),Kerrostalo yksiöt,6361,00330
+2018,00330  Munkkiniemi (Helsinki),Kerrostalo kaksiot,5819,00330
+2018,00330  Munkkiniemi (Helsinki),Kerrostalo kolmiot+,5561,00330
+2018,00330  Munkkiniemi (Helsinki),Rivitalot yhteensä,5810,00330
+2018,00340  Kuusisaari - Lehtisaari (Helsinki),Kerrostalo kaksiot,4663,00340
+2018,00340  Kuusisaari - Lehtisaari (Helsinki),Kerrostalo kolmiot+,4300,00340
+2018,00350  Munkkivuori - Niemenmäki (Helsinki),Kerrostalo yksiöt,4990,00350
+2018,00350  Munkkivuori - Niemenmäki (Helsinki),Kerrostalo kaksiot,4506,00350
+2018,00350  Munkkivuori - Niemenmäki (Helsinki),Kerrostalo kolmiot+,4175,00350
+2018,00350  Munkkivuori - Niemenmäki (Helsinki),Rivitalot yhteensä,4290,00350
+2018,00360  Pajamäki (Helsinki),Kerrostalo yksiöt,4958,00360
+2018,00360  Pajamäki (Helsinki),Kerrostalo kaksiot,4077,00360
+2018,00360  Pajamäki (Helsinki),Kerrostalo kolmiot+,3985,00360
+2018,00370  Reimarla (Helsinki),Kerrostalo yksiöt,4141,00370
+2018,00370  Reimarla (Helsinki),Kerrostalo kaksiot,3310,00370
+2018,00370  Reimarla (Helsinki),Kerrostalo kolmiot+,2863,00370
+2018,00370  Reimarla (Helsinki),Rivitalot yhteensä,3292,00370
+2018,00380  Pitäjänmäen yritysalue (Helsinki),Kerrostalo yksiöt,5412,00380
+2018,00380  Pitäjänmäen yritysalue (Helsinki),Kerrostalo kaksiot,5257,00380
+2018,00380  Pitäjänmäen yritysalue (Helsinki),Kerrostalo kolmiot+,4704,00380
+2018,00390  Konala (Helsinki),Kerrostalo yksiöt,4506,00390
+2018,00390  Konala (Helsinki),Kerrostalo kaksiot,3275,00390
+2018,00390  Konala (Helsinki),Kerrostalo kolmiot+,2919,00390
+2018,00390  Konala (Helsinki),Rivitalot yhteensä,3132,00390
+2018,00400  Pohjois-Haaga (Helsinki),Kerrostalo yksiöt,5522,00400
+2018,00400  Pohjois-Haaga (Helsinki),Kerrostalo kaksiot,4214,00400
+2018,00400  Pohjois-Haaga (Helsinki),Kerrostalo kolmiot+,3573,00400
+2018,00410  Malminkartano (Helsinki),Kerrostalo yksiöt,3564,00410
+2018,00410  Malminkartano (Helsinki),Kerrostalo kaksiot,2904,00410
+2018,00410  Malminkartano (Helsinki),Kerrostalo kolmiot+,2749,00410
+2018,00410  Malminkartano (Helsinki),Rivitalot yhteensä,2638,00410
+2018,00420  Kannelmäki (Helsinki),Kerrostalo yksiöt,4584,00420
+2018,00420  Kannelmäki (Helsinki),Kerrostalo kaksiot,3348,00420
+2018,00420  Kannelmäki (Helsinki),Kerrostalo kolmiot+,3090,00420
+2018,00420  Kannelmäki (Helsinki),Rivitalot yhteensä,2860,00420
+2018,00430  Maununneva - Kuninkaantammi (Helsinki),Rivitalot yhteensä,3342,00430
+2018,00440  Lassila (Helsinki),Kerrostalo yksiöt,4789,00440
+2018,00440  Lassila (Helsinki),Kerrostalo kaksiot,3836,00440
+2018,00440  Lassila (Helsinki),Kerrostalo kolmiot+,3331,00440
+2018,00500  Sörnäinen - Harju (Helsinki),Kerrostalo yksiöt,6383,00500
+2018,00500  Sörnäinen - Harju (Helsinki),Kerrostalo kaksiot,5682,00500
+2018,00500  Sörnäinen - Harju (Helsinki),Kerrostalo kolmiot+,5056,00500
+2018,00510  Alppila - Vallila (Helsinki),Kerrostalo yksiöt,6436,00510
+2018,00510  Alppila - Vallila (Helsinki),Kerrostalo kaksiot,5734,00510
+2018,00510  Alppila - Vallila (Helsinki),Kerrostalo kolmiot+,5166,00510
+2018,00520  Itä- ja Keski-Pasila (Helsinki),Kerrostalo yksiöt,5785,00520
+2018,00520  Itä- ja Keski-Pasila (Helsinki),Kerrostalo kaksiot,5605,00520
+2018,00520  Itä- ja Keski-Pasila (Helsinki),Kerrostalo kolmiot+,5465,00520
+2018,00530  Kallio (Helsinki),Kerrostalo yksiöt,6245,00530
+2018,00530  Kallio (Helsinki),Kerrostalo kaksiot,5806,00530
+2018,00530  Kallio (Helsinki),Kerrostalo kolmiot+,5618,00530
+2018,00550  Vallila - Hermanni (Helsinki),Kerrostalo yksiöt,5865,00550
+2018,00550  Vallila - Hermanni (Helsinki),Kerrostalo kaksiot,5388,00550
+2018,00550  Vallila - Hermanni (Helsinki),Kerrostalo kolmiot+,5157,00550
+2018,00560  Toukola - Kumpula - Vanhakaupunki (Helsinki),Kerrostalo yksiöt,5845,00560
+2018,00560  Toukola - Kumpula - Vanhakaupunki (Helsinki),Kerrostalo kaksiot,5471,00560
+2018,00560  Toukola - Kumpula - Vanhakaupunki (Helsinki),Kerrostalo kolmiot+,5315,00560
+2018,00560  Toukola - Kumpula - Vanhakaupunki (Helsinki),Rivitalot yhteensä,4606,00560
+2018,00570  Kulosaari (Helsinki),Kerrostalo yksiöt,6375,00570
+2018,00570  Kulosaari (Helsinki),Kerrostalo kaksiot,5537,00570
+2018,00570  Kulosaari (Helsinki),Kerrostalo kolmiot+,5280,00570
+2018,00570  Kulosaari (Helsinki),Rivitalot yhteensä,5226,00570
+2018,00580  Kalasatama - Kyläsaari (Helsinki),Kerrostalo kaksiot,6315,00580
+2018,00600  Koskela (Helsinki),Kerrostalo kaksiot,3026,00600
+2018,00600  Koskela (Helsinki),Kerrostalo kolmiot+,2506,00600
+2018,00610  Käpylä (Helsinki),Kerrostalo yksiöt,5392,00610
+2018,00610  Käpylä (Helsinki),Kerrostalo kaksiot,5156,00610
+2018,00610  Käpylä (Helsinki),Kerrostalo kolmiot+,4790,00610
+2018,00610  Käpylä (Helsinki),Rivitalot yhteensä,5487,00610
+2018,00620  Metsälä - Etelä-Oulunkylä (Helsinki),Kerrostalo yksiöt,5165,00620
+2018,00620  Metsälä - Etelä-Oulunkylä (Helsinki),Kerrostalo kaksiot,4070,00620
+2018,00620  Metsälä - Etelä-Oulunkylä (Helsinki),Kerrostalo kolmiot+,3799,00620
+2018,00620  Metsälä - Etelä-Oulunkylä (Helsinki),Rivitalot yhteensä,3283,00620
+2018,00630  Maunula (Helsinki),Kerrostalo yksiöt,4901,00630
+2018,00630  Maunula (Helsinki),Kerrostalo kaksiot,3825,00630
+2018,00630  Maunula (Helsinki),Kerrostalo kolmiot+,3428,00630
+2018,00630  Maunula (Helsinki),Rivitalot yhteensä,4292,00630
+2018,00640  Oulunkylä - Patola (Helsinki),Kerrostalo yksiöt,4716,00640
+2018,00640  Oulunkylä - Patola (Helsinki),Kerrostalo kaksiot,3475,00640
+2018,00640  Oulunkylä - Patola (Helsinki),Kerrostalo kolmiot+,3616,00640
+2018,00640  Oulunkylä - Patola (Helsinki),Rivitalot yhteensä,3545,00640
+2018,00650  Veräjämäki (Helsinki),Kerrostalo kolmiot+,3526,00650
+2018,00650  Veräjämäki (Helsinki),Rivitalot yhteensä,3551,00650
+2018,00660  Länsi-Pakila (Helsinki),Rivitalot yhteensä,3673,00660
+2018,00670  Paloheinä (Helsinki),Rivitalot yhteensä,3655,00670
+2018,00680  Itä-Pakila (Helsinki),Rivitalot yhteensä,3260,00680
+2018,00690  Torpparinmäki (Helsinki),Rivitalot yhteensä,3193,00690
+2018,00700  Malmi (Helsinki),Kerrostalo yksiöt,3966,00700
+2018,00700  Malmi (Helsinki),Kerrostalo kaksiot,3137,00700
+2018,00700  Malmi (Helsinki),Kerrostalo kolmiot+,2651,00700
+2018,00700  Malmi (Helsinki),Rivitalot yhteensä,3372,00700
+2018,00710  Pihlajamäki - Viikinmäki (Helsinki),Kerrostalo yksiöt,3920,00710
+2018,00710  Pihlajamäki - Viikinmäki (Helsinki),Kerrostalo kaksiot,2783,00710
+2018,00710  Pihlajamäki - Viikinmäki (Helsinki),Kerrostalo kolmiot+,2491,00710
+2018,00710  Pihlajamäki - Viikinmäki (Helsinki),Rivitalot yhteensä,3305,00710
+2018,00720  Pukinmäki (Helsinki),Kerrostalo yksiöt,4009,00720
+2018,00720  Pukinmäki (Helsinki),Kerrostalo kaksiot,3248,00720
+2018,00720  Pukinmäki (Helsinki),Kerrostalo kolmiot+,2860,00720
+2018,00720  Pukinmäki (Helsinki),Rivitalot yhteensä,3136,00720
+2018,00730  Tapanila (Helsinki),Kerrostalo kaksiot,3309,00730
+2018,00730  Tapanila (Helsinki),Kerrostalo kolmiot+,3358,00730
+2018,00730  Tapanila (Helsinki),Rivitalot yhteensä,3353,00730
+2018,00740  Siltamäki (Helsinki),Kerrostalo kaksiot,2302,00740
+2018,00740  Siltamäki (Helsinki),Kerrostalo kolmiot+,2199,00740
+2018,00740  Siltamäki (Helsinki),Rivitalot yhteensä,3004,00740
+2018,00750  Tapulikaupunki (Helsinki),Kerrostalo kaksiot,2618,00750
+2018,00750  Tapulikaupunki (Helsinki),Kerrostalo kolmiot+,2094,00750
+2018,00750  Tapulikaupunki (Helsinki),Rivitalot yhteensä,3058,00750
+2018,00760  Puistola - Heikinlaakso (Helsinki),Kerrostalo kaksiot,2481,00760
+2018,00760  Puistola - Heikinlaakso (Helsinki),Kerrostalo kolmiot+,2399,00760
+2018,00760  Puistola - Heikinlaakso (Helsinki),Rivitalot yhteensä,3001,00760
+2018,00770  Jakomäki - Alppikylä (Helsinki),Kerrostalo kaksiot,2061,00770
+2018,00770  Jakomäki - Alppikylä (Helsinki),Kerrostalo kolmiot+,1820,00770
+2018,00770  Jakomäki - Alppikylä (Helsinki),Rivitalot yhteensä,3263,00770
+2018,00780  Tapaninvainio (Helsinki),Kerrostalo yksiöt,4117,00780
+2018,00780  Tapaninvainio (Helsinki),Kerrostalo kaksiot,3499,00780
+2018,00780  Tapaninvainio (Helsinki),Kerrostalo kolmiot+,2870,00780
+2018,00780  Tapaninvainio (Helsinki),Rivitalot yhteensä,3199,00780
+2018,00790  Viikki (Helsinki),Kerrostalo kaksiot,4738,00790
+2018,00790  Viikki (Helsinki),Kerrostalo kolmiot+,4278,00790
+2018,00790  Viikki (Helsinki),Rivitalot yhteensä,4151,00790
+2018,00800  Länsi-Herttoniemi (Helsinki),Kerrostalo yksiöt,5337,00800
+2018,00800  Länsi-Herttoniemi (Helsinki),Kerrostalo kaksiot,4794,00800
+2018,00800  Länsi-Herttoniemi (Helsinki),Kerrostalo kolmiot+,4330,00800
+2018,00800  Länsi-Herttoniemi (Helsinki),Rivitalot yhteensä,4843,00800
+2018,00810  Herttoniemenranta (Helsinki),Kerrostalo yksiöt,5546,00810
+2018,00810  Herttoniemenranta (Helsinki),Kerrostalo kaksiot,5011,00810
+2018,00810  Herttoniemenranta (Helsinki),Kerrostalo kolmiot+,4776,00810
+2018,00820  Roihuvuori (Helsinki),Kerrostalo yksiöt,4651,00820
+2018,00820  Roihuvuori (Helsinki),Kerrostalo kaksiot,3472,00820
+2018,00820  Roihuvuori (Helsinki),Kerrostalo kolmiot+,3270,00820
+2018,00830  Tammisalo (Helsinki),Kerrostalo kaksiot,3741,00830
+2018,00830  Tammisalo (Helsinki),Rivitalot yhteensä,4207,00830
+2018,00840  Yliskylä (Helsinki),Kerrostalo yksiöt,4615,00840
+2018,00840  Yliskylä (Helsinki),Kerrostalo kaksiot,3461,00840
+2018,00840  Yliskylä (Helsinki),Kerrostalo kolmiot+,3118,00840
+2018,00840  Yliskylä (Helsinki),Rivitalot yhteensä,3455,00840
+2018,00850  Jollas (Helsinki),Kerrostalo kolmiot+,4610,00850
+2018,00850  Jollas (Helsinki),Rivitalot yhteensä,3639,00850
+2018,00870  Gunillanmäki - Hevossalmi (Helsinki),Kerrostalo kolmiot+,2438,00870
+2018,00900  Puotinharju (Helsinki),Kerrostalo yksiöt,4059,00900
+2018,00900  Puotinharju (Helsinki),Kerrostalo kaksiot,3192,00900
+2018,00900  Puotinharju (Helsinki),Kerrostalo kolmiot+,2549,00900
+2018,00910  Puotila (Helsinki),Kerrostalo yksiöt,3857,00910
+2018,00910  Puotila (Helsinki),Kerrostalo kaksiot,3319,00910
+2018,00910  Puotila (Helsinki),Kerrostalo kolmiot+,2885,00910
+2018,00910  Puotila (Helsinki),Rivitalot yhteensä,3453,00910
+2018,00920  Myllypuro (Helsinki),Kerrostalo kaksiot,2915,00920
+2018,00920  Myllypuro (Helsinki),Kerrostalo kolmiot+,2533,00920
+2018,00920  Myllypuro (Helsinki),Rivitalot yhteensä,3085,00920
+2018,00930  Itäkeskus - Marjaniemi (Helsinki),Kerrostalo kaksiot,3067,00930
+2018,00930  Itäkeskus - Marjaniemi (Helsinki),Kerrostalo kolmiot+,2776,00930
+2018,00930  Itäkeskus - Marjaniemi (Helsinki),Rivitalot yhteensä,3630,00930
+2018,00940  Kontula - Vesala - Kivikko (Helsinki),Kerrostalo yksiöt,3518,00940
+2018,00940  Kontula - Vesala - Kivikko (Helsinki),Kerrostalo kaksiot,2382,00940
+2018,00940  Kontula - Vesala - Kivikko (Helsinki),Kerrostalo kolmiot+,1901,00940
+2018,00940  Kontula - Vesala - Kivikko (Helsinki),Rivitalot yhteensä,2867,00940
+2018,00950  Vartioharju (Helsinki),Rivitalot yhteensä,3498,00950
+2018,00960  Pohjois-Vuosaari (Helsinki),Kerrostalo yksiöt,4053,00960
+2018,00960  Pohjois-Vuosaari (Helsinki),Kerrostalo kaksiot,2910,00960
+2018,00960  Pohjois-Vuosaari (Helsinki),Kerrostalo kolmiot+,2610,00960
+2018,00960  Pohjois-Vuosaari (Helsinki),Rivitalot yhteensä,2964,00960
+2018,00970  Mellunmäki (Helsinki),Kerrostalo yksiöt,3200,00970
+2018,00970  Mellunmäki (Helsinki),Kerrostalo kaksiot,2397,00970
+2018,00970  Mellunmäki (Helsinki),Kerrostalo kolmiot+,2065,00970
+2018,00980  Etelä-Vuosaari (Helsinki),Kerrostalo yksiöt,4049,00980
+2018,00980  Etelä-Vuosaari (Helsinki),Kerrostalo kaksiot,3242,00980
+2018,00980  Etelä-Vuosaari (Helsinki),Kerrostalo kolmiot+,2781,00980
+2018,00980  Etelä-Vuosaari (Helsinki),Rivitalot yhteensä,3315,00980
+2018,00990  Aurinkolahti (Helsinki),Kerrostalo yksiöt,5100,00990
+2018,00990  Aurinkolahti (Helsinki),Kerrostalo kaksiot,4907,00990
+2018,00990  Aurinkolahti (Helsinki),Kerrostalo kolmiot+,4619,00990
+2019,00100  Helsinki keskusta - Etu-Töölö (Helsinki),Kerrostalo yksiöt,8136,00100
+2019,00100  Helsinki keskusta - Etu-Töölö (Helsinki),Kerrostalo kaksiot,7259,00100
+2019,00100  Helsinki keskusta - Etu-Töölö (Helsinki),Kerrostalo kolmiot+,6946,00100
+2019,00120  Punavuori - Bulevardi (Helsinki),Kerrostalo yksiöt,8216,00120
+2019,00120  Punavuori - Bulevardi (Helsinki),Kerrostalo kaksiot,7538,00120
+2019,00120  Punavuori - Bulevardi (Helsinki),Kerrostalo kolmiot+,7832,00120
+2019,00130  Kaartinkaupunki (Helsinki),Kerrostalo yksiöt,8802,00130
+2019,00130  Kaartinkaupunki (Helsinki),Kerrostalo kaksiot,8084,00130
+2019,00130  Kaartinkaupunki (Helsinki),Kerrostalo kolmiot+,8079,00130
+2019,00140  Kaivopuisto - Ullanlinna (Helsinki),Kerrostalo yksiöt,8581,00140
+2019,00140  Kaivopuisto - Ullanlinna (Helsinki),Kerrostalo kaksiot,8425,00140
+2019,00140  Kaivopuisto - Ullanlinna (Helsinki),Kerrostalo kolmiot+,8879,00140
+2019,00150  Punavuori - Eira - Hernesaari (Helsinki),Kerrostalo yksiöt,8307,00150
+2019,00150  Punavuori - Eira - Hernesaari (Helsinki),Kerrostalo kaksiot,7872,00150
+2019,00150  Punavuori - Eira - Hernesaari (Helsinki),Kerrostalo kolmiot+,8286,00150
+2019,00160  Katajanokka (Helsinki),Kerrostalo yksiöt,7396,00160
+2019,00160  Katajanokka (Helsinki),Kerrostalo kaksiot,6535,00160
+2019,00160  Katajanokka (Helsinki),Kerrostalo kolmiot+,6649,00160
+2019,00170  Kruununhaka (Helsinki),Kerrostalo yksiöt,7838,00170
+2019,00170  Kruununhaka (Helsinki),Kerrostalo kaksiot,7365,00170
+2019,00170  Kruununhaka (Helsinki),Kerrostalo kolmiot+,6964,00170
+2019,00180  Kamppi - Ruoholahti (Helsinki),Kerrostalo yksiöt,7983,00180
+2019,00180  Kamppi - Ruoholahti (Helsinki),Kerrostalo kaksiot,6987,00180
+2019,00180  Kamppi - Ruoholahti (Helsinki),Kerrostalo kolmiot+,6893,00180
+2019,00200  Pohjois-Lauttasaari (Helsinki),Kerrostalo yksiöt,7019,00200
+2019,00200  Pohjois-Lauttasaari (Helsinki),Kerrostalo kaksiot,5966,00200
+2019,00200  Pohjois-Lauttasaari (Helsinki),Kerrostalo kolmiot+,5677,00200
+2019,00200  Pohjois-Lauttasaari (Helsinki),Rivitalot yhteensä,6277,00200
+2019,00210  Vattuniemi (Helsinki),Kerrostalo yksiöt,6691,00210
+2019,00210  Vattuniemi (Helsinki),Kerrostalo kaksiot,6027,00210
+2019,00210  Vattuniemi (Helsinki),Kerrostalo kolmiot+,6312,00210
+2019,00240  Länsi-Pasila (Helsinki),Kerrostalo yksiöt,5640,00240
+2019,00240  Länsi-Pasila (Helsinki),Kerrostalo kaksiot,4937,00240
+2019,00240  Länsi-Pasila (Helsinki),Kerrostalo kolmiot+,4908,00240
+2019,00250  Taka-Töölö (Helsinki),Kerrostalo yksiöt,7345,00250
+2019,00250  Taka-Töölö (Helsinki),Kerrostalo kaksiot,6590,00250
+2019,00250  Taka-Töölö (Helsinki),Kerrostalo kolmiot+,6118,00250
+2019,00260  Keski-Töölö (Helsinki),Kerrostalo yksiöt,7625,00260
+2019,00260  Keski-Töölö (Helsinki),Kerrostalo kaksiot,6620,00260
+2019,00260  Keski-Töölö (Helsinki),Kerrostalo kolmiot+,6674,00260
+2019,00270  Pohjois-Meilahti (Helsinki),Kerrostalo yksiöt,7115,00270
+2019,00270  Pohjois-Meilahti (Helsinki),Kerrostalo kaksiot,6383,00270
+2019,00270  Pohjois-Meilahti (Helsinki),Kerrostalo kolmiot+,5962,00270
+2019,00280  Ruskeasuo (Helsinki),Kerrostalo yksiöt,6304,00280
+2019,00280  Ruskeasuo (Helsinki),Kerrostalo kaksiot,5741,00280
+2019,00280  Ruskeasuo (Helsinki),Kerrostalo kolmiot+,5303,00280
+2019,00300  Pikku Huopalahti (Helsinki),Kerrostalo kaksiot,6049,00300
+2019,00300  Pikku Huopalahti (Helsinki),Kerrostalo kolmiot+,5563,00300
+2019,00310  Kivihaka (Helsinki),Kerrostalo yksiöt,5823,00310
+2019,00310  Kivihaka (Helsinki),Kerrostalo kaksiot,4109,00310
+2019,00310  Kivihaka (Helsinki),Kerrostalo kolmiot+,3926,00310
+2019,00320  Etelä-Haaga (Helsinki),Kerrostalo yksiöt,6442,00320
+2019,00320  Etelä-Haaga (Helsinki),Kerrostalo kaksiot,4870,00320
+2019,00320  Etelä-Haaga (Helsinki),Kerrostalo kolmiot+,4719,00320
+2019,00330  Munkkiniemi (Helsinki),Kerrostalo yksiöt,6663,00330
+2019,00330  Munkkiniemi (Helsinki),Kerrostalo kaksiot,5839,00330
+2019,00330  Munkkiniemi (Helsinki),Kerrostalo kolmiot+,5754,00330
+2019,00330  Munkkiniemi (Helsinki),Rivitalot yhteensä,5799,00330
+2019,00340  Kuusisaari - Lehtisaari (Helsinki),Kerrostalo kaksiot,3948,00340
+2019,00340  Kuusisaari - Lehtisaari (Helsinki),Kerrostalo kolmiot+,4606,00340
+2019,00350  Munkkivuori - Niemenmäki (Helsinki),Kerrostalo yksiöt,5455,00350
+2019,00350  Munkkivuori - Niemenmäki (Helsinki),Kerrostalo kaksiot,4813,00350
+2019,00350  Munkkivuori - Niemenmäki (Helsinki),Kerrostalo kolmiot+,4533,00350
+2019,00360  Pajamäki (Helsinki),Kerrostalo yksiöt,5432,00360
+2019,00360  Pajamäki (Helsinki),Kerrostalo kaksiot,4430,00360
+2019,00360  Pajamäki (Helsinki),Kerrostalo kolmiot+,4221,00360
+2019,00370  Reimarla (Helsinki),Kerrostalo yksiöt,4086,00370
+2019,00370  Reimarla (Helsinki),Kerrostalo kaksiot,3227,00370
+2019,00370  Reimarla (Helsinki),Kerrostalo kolmiot+,2955,00370
+2019,00380  Pitäjänmäen yritysalue (Helsinki),Kerrostalo yksiöt,5248,00380
+2019,00380  Pitäjänmäen yritysalue (Helsinki),Kerrostalo kaksiot,5091,00380
+2019,00380  Pitäjänmäen yritysalue (Helsinki),Kerrostalo kolmiot+,4782,00380
+2019,00390  Konala (Helsinki),Kerrostalo yksiöt,4462,00390
+2019,00390  Konala (Helsinki),Kerrostalo kaksiot,3453,00390
+2019,00390  Konala (Helsinki),Kerrostalo kolmiot+,3190,00390
+2019,00390  Konala (Helsinki),Rivitalot yhteensä,2920,00390
+2019,00400  Pohjois-Haaga (Helsinki),Kerrostalo yksiöt,5225,00400
+2019,00400  Pohjois-Haaga (Helsinki),Kerrostalo kaksiot,4403,00400
+2019,00400  Pohjois-Haaga (Helsinki),Kerrostalo kolmiot+,3760,00400
+2019,00410  Malminkartano (Helsinki),Kerrostalo yksiöt,4135,00410
+2019,00410  Malminkartano (Helsinki),Kerrostalo kaksiot,2777,00410
+2019,00410  Malminkartano (Helsinki),Kerrostalo kolmiot+,2708,00410
+2019,00410  Malminkartano (Helsinki),Rivitalot yhteensä,2716,00410
+2019,00420  Kannelmäki (Helsinki),Kerrostalo yksiöt,4393,00420
+2019,00420  Kannelmäki (Helsinki),Kerrostalo kaksiot,3497,00420
+2019,00420  Kannelmäki (Helsinki),Kerrostalo kolmiot+,3029,00420
+2019,00420  Kannelmäki (Helsinki),Rivitalot yhteensä,2594,00420
+2019,00430  Maununneva - Kuninkaantammi (Helsinki),Rivitalot yhteensä,3547,00430
+2019,00440  Lassila (Helsinki),Kerrostalo yksiöt,4670,00440
+2019,00440  Lassila (Helsinki),Kerrostalo kaksiot,3886,00440
+2019,00440  Lassila (Helsinki),Kerrostalo kolmiot+,3404,00440
+2019,00500  Sörnäinen - Harju (Helsinki),Kerrostalo yksiöt,6633,00500
+2019,00500  Sörnäinen - Harju (Helsinki),Kerrostalo kaksiot,5921,00500
+2019,00500  Sörnäinen - Harju (Helsinki),Kerrostalo kolmiot+,5590,00500
+2019,00510  Alppila - Vallila (Helsinki),Kerrostalo yksiöt,6524,00510
+2019,00510  Alppila - Vallila (Helsinki),Kerrostalo kaksiot,5811,00510
+2019,00510  Alppila - Vallila (Helsinki),Kerrostalo kolmiot+,6080,00510
+2019,00520  Itä- ja Keski-Pasila (Helsinki),Kerrostalo yksiöt,6208,00520
+2019,00520  Itä- ja Keski-Pasila (Helsinki),Kerrostalo kaksiot,5316,00520
+2019,00520  Itä- ja Keski-Pasila (Helsinki),Kerrostalo kolmiot+,5450,00520
+2019,00530  Kallio (Helsinki),Kerrostalo yksiöt,6723,00530
+2019,00530  Kallio (Helsinki),Kerrostalo kaksiot,6030,00530
+2019,00530  Kallio (Helsinki),Kerrostalo kolmiot+,5685,00530
+2019,00540  Kalasatama - Sompasaari (Helsinki),Kerrostalo kolmiot+,6896,00540
+2019,00550  Vallila - Hermanni (Helsinki),Kerrostalo yksiöt,6135,00550
+2019,00550  Vallila - Hermanni (Helsinki),Kerrostalo kaksiot,5644,00550
+2019,00550  Vallila - Hermanni (Helsinki),Kerrostalo kolmiot+,4846,00550
+2019,00560  Toukola - Kumpula - Vanhakaupunki (Helsinki),Kerrostalo yksiöt,6840,00560
+2019,00560  Toukola - Kumpula - Vanhakaupunki (Helsinki),Kerrostalo kaksiot,5649,00560
+2019,00560  Toukola - Kumpula - Vanhakaupunki (Helsinki),Kerrostalo kolmiot+,5457,00560
+2019,00570  Kulosaari (Helsinki),Kerrostalo yksiöt,6345,00570
+2019,00570  Kulosaari (Helsinki),Kerrostalo kaksiot,5523,00570
+2019,00570  Kulosaari (Helsinki),Kerrostalo kolmiot+,5193,00570
+2019,00570  Kulosaari (Helsinki),Rivitalot yhteensä,5752,00570
+2019,00580  Kalasatama - Kyläsaari (Helsinki),Kerrostalo kolmiot+,6318,00580
+2019,00590  Kruunuvuorenranta (Helsinki),Kerrostalo kolmiot+,4756,00590
+2019,00600  Koskela (Helsinki),Kerrostalo yksiöt,4459,00600
+2019,00600  Koskela (Helsinki),Kerrostalo kaksiot,2985,00600
+2019,00600  Koskela (Helsinki),Kerrostalo kolmiot+,2901,00600
+2019,00610  Käpylä (Helsinki),Kerrostalo yksiöt,5509,00610
+2019,00610  Käpylä (Helsinki),Kerrostalo kaksiot,5419,00610
+2019,00610  Käpylä (Helsinki),Kerrostalo kolmiot+,5136,00610
+2019,00620  Metsälä - Etelä-Oulunkylä (Helsinki),Kerrostalo kaksiot,4191,00620
+2019,00620  Metsälä - Etelä-Oulunkylä (Helsinki),Kerrostalo kolmiot+,3830,00620
+2019,00620  Metsälä - Etelä-Oulunkylä (Helsinki),Rivitalot yhteensä,3464,00620
+2019,00630  Maunula (Helsinki),Kerrostalo yksiöt,5084,00630
+2019,00630  Maunula (Helsinki),Kerrostalo kaksiot,3823,00630
+2019,00630  Maunula (Helsinki),Kerrostalo kolmiot+,3253,00630
+2019,00640  Oulunkylä - Patola (Helsinki),Kerrostalo yksiöt,4775,00640
+2019,00640  Oulunkylä - Patola (Helsinki),Kerrostalo kaksiot,3666,00640
+2019,00640  Oulunkylä - Patola (Helsinki),Kerrostalo kolmiot+,3270,00640
+2019,00640  Oulunkylä - Patola (Helsinki),Rivitalot yhteensä,3562,00640
+2019,00650  Veräjämäki (Helsinki),Kerrostalo kaksiot,3663,00650
+2019,00650  Veräjämäki (Helsinki),Kerrostalo kolmiot+,3515,00650
+2019,00650  Veräjämäki (Helsinki),Rivitalot yhteensä,3942,00650
+2019,00660  Länsi-Pakila (Helsinki),Kerrostalo yksiöt,5389,00660
+2019,00660  Länsi-Pakila (Helsinki),Kerrostalo kaksiot,4231,00660
+2019,00660  Länsi-Pakila (Helsinki),Rivitalot yhteensä,3687,00660
+2019,00670  Paloheinä (Helsinki),Rivitalot yhteensä,3631,00670
+2019,00680  Itä-Pakila (Helsinki),Kerrostalo kolmiot+,3325,00680
+2019,00680  Itä-Pakila (Helsinki),Rivitalot yhteensä,3480,00680
+2019,00690  Torpparinmäki (Helsinki),Rivitalot yhteensä,3178,00690
+2019,00700  Malmi (Helsinki),Kerrostalo yksiöt,3996,00700
+2019,00700  Malmi (Helsinki),Kerrostalo kaksiot,3222,00700
+2019,00700  Malmi (Helsinki),Kerrostalo kolmiot+,2834,00700
+2019,00700  Malmi (Helsinki),Rivitalot yhteensä,3350,00700
+2019,00710  Pihlajamäki - Viikinmäki (Helsinki),Kerrostalo yksiöt,3746,00710
+2019,00710  Pihlajamäki - Viikinmäki (Helsinki),Kerrostalo kaksiot,2779,00710
+2019,00710  Pihlajamäki - Viikinmäki (Helsinki),Kerrostalo kolmiot+,2562,00710
+2019,00710  Pihlajamäki - Viikinmäki (Helsinki),Rivitalot yhteensä,3622,00710
+2019,00720  Pukinmäki (Helsinki),Kerrostalo yksiöt,4093,00720
+2019,00720  Pukinmäki (Helsinki),Kerrostalo kaksiot,3183,00720
+2019,00720  Pukinmäki (Helsinki),Kerrostalo kolmiot+,2929,00720
+2019,00720  Pukinmäki (Helsinki),Rivitalot yhteensä,3112,00720
+2019,00730  Tapanila (Helsinki),Kerrostalo yksiöt,3620,00730
+2019,00730  Tapanila (Helsinki),Kerrostalo kaksiot,3459,00730
+2019,00730  Tapanila (Helsinki),Kerrostalo kolmiot+,2831,00730
+2019,00730  Tapanila (Helsinki),Rivitalot yhteensä,3533,00730
+2019,00740  Siltamäki (Helsinki),Kerrostalo yksiöt,3502,00740
+2019,00740  Siltamäki (Helsinki),Kerrostalo kaksiot,2497,00740
+2019,00740  Siltamäki (Helsinki),Kerrostalo kolmiot+,2269,00740
+2019,00740  Siltamäki (Helsinki),Rivitalot yhteensä,3048,00740
+2019,00750  Tapulikaupunki (Helsinki),Kerrostalo yksiöt,3723,00750
+2019,00750  Tapulikaupunki (Helsinki),Kerrostalo kaksiot,2703,00750
+2019,00750  Tapulikaupunki (Helsinki),Kerrostalo kolmiot+,2159,00750
+2019,00750  Tapulikaupunki (Helsinki),Rivitalot yhteensä,3003,00750
+2019,00760  Puistola - Heikinlaakso (Helsinki),Kerrostalo kaksiot,2618,00760
+2019,00760  Puistola - Heikinlaakso (Helsinki),Kerrostalo kolmiot+,2370,00760
+2019,00760  Puistola - Heikinlaakso (Helsinki),Rivitalot yhteensä,3013,00760
+2019,00770  Jakomäki - Alppikylä (Helsinki),Kerrostalo kaksiot,1967,00770
+2019,00770  Jakomäki - Alppikylä (Helsinki),Kerrostalo kolmiot+,1664,00770
+2019,00770  Jakomäki - Alppikylä (Helsinki),Rivitalot yhteensä,3134,00770
+2019,00780  Tapaninvainio (Helsinki),Kerrostalo yksiöt,3808,00780
+2019,00780  Tapaninvainio (Helsinki),Kerrostalo kaksiot,3339,00780
+2019,00780  Tapaninvainio (Helsinki),Kerrostalo kolmiot+,2713,00780
+2019,00780  Tapaninvainio (Helsinki),Rivitalot yhteensä,3239,00780
+2019,00790  Viikki (Helsinki),Kerrostalo kaksiot,4769,00790
+2019,00790  Viikki (Helsinki),Kerrostalo kolmiot+,4459,00790
+2019,00790  Viikki (Helsinki),Rivitalot yhteensä,4322,00790
+2019,00800  Länsi-Herttoniemi (Helsinki),Kerrostalo yksiöt,5438,00800
+2019,00800  Länsi-Herttoniemi (Helsinki),Kerrostalo kaksiot,4986,00800
+2019,00800  Länsi-Herttoniemi (Helsinki),Kerrostalo kolmiot+,4683,00800
+2019,00810  Herttoniemenranta (Helsinki),Kerrostalo yksiöt,5665,00810
+2019,00810  Herttoniemenranta (Helsinki),Kerrostalo kaksiot,5317,00810
+2019,00810  Herttoniemenranta (Helsinki),Kerrostalo kolmiot+,4919,00810
+2019,00820  Roihuvuori (Helsinki),Kerrostalo yksiöt,5048,00820
+2019,00820  Roihuvuori (Helsinki),Kerrostalo kaksiot,3724,00820
+2019,00820  Roihuvuori (Helsinki),Kerrostalo kolmiot+,3375,00820
+2019,00830  Tammisalo (Helsinki),Kerrostalo kaksiot,3625,00830
+2019,00830  Tammisalo (Helsinki),Rivitalot yhteensä,3999,00830
+2019,00840  Yliskylä (Helsinki),Kerrostalo yksiöt,4872,00840
+2019,00840  Yliskylä (Helsinki),Kerrostalo kaksiot,3726,00840
+2019,00840  Yliskylä (Helsinki),Kerrostalo kolmiot+,3367,00840
+2019,00840  Yliskylä (Helsinki),Rivitalot yhteensä,3489,00840
+2019,00850  Jollas (Helsinki),Rivitalot yhteensä,3863,00850
+2019,00870  Gunillanmäki - Hevossalmi (Helsinki),Kerrostalo kaksiot,2848,00870
+2019,00870  Gunillanmäki - Hevossalmi (Helsinki),Kerrostalo kolmiot+,2147,00870
+2019,00870  Gunillanmäki - Hevossalmi (Helsinki),Rivitalot yhteensä,3581,00870
+2019,00900  Puotinharju (Helsinki),Kerrostalo yksiöt,4533,00900
+2019,00900  Puotinharju (Helsinki),Kerrostalo kaksiot,3170,00900
+2019,00900  Puotinharju (Helsinki),Kerrostalo kolmiot+,2728,00900
+2019,00910  Puotila (Helsinki),Kerrostalo yksiöt,4209,00910
+2019,00910  Puotila (Helsinki),Kerrostalo kaksiot,3344,00910
+2019,00910  Puotila (Helsinki),Kerrostalo kolmiot+,3156,00910
+2019,00920  Myllypuro (Helsinki),Kerrostalo yksiöt,4074,00920
+2019,00920  Myllypuro (Helsinki),Kerrostalo kaksiot,3059,00920
+2019,00920  Myllypuro (Helsinki),Kerrostalo kolmiot+,2632,00920
+2019,00920  Myllypuro (Helsinki),Rivitalot yhteensä,3222,00920
+2019,00930  Itäkeskus - Marjaniemi (Helsinki),Kerrostalo yksiöt,3659,00930
+2019,00930  Itäkeskus - Marjaniemi (Helsinki),Kerrostalo kaksiot,2949,00930
+2019,00930  Itäkeskus - Marjaniemi (Helsinki),Kerrostalo kolmiot+,2760,00930
+2019,00930  Itäkeskus - Marjaniemi (Helsinki),Rivitalot yhteensä,3719,00930
+2019,00940  Kontula - Vesala - Kivikko (Helsinki),Kerrostalo yksiöt,3264,00940
+2019,00940  Kontula - Vesala - Kivikko (Helsinki),Kerrostalo kaksiot,2511,00940
+2019,00940  Kontula - Vesala - Kivikko (Helsinki),Kerrostalo kolmiot+,2154,00940
+2019,00940  Kontula - Vesala - Kivikko (Helsinki),Rivitalot yhteensä,2833,00940
+2019,00950  Vartioharju (Helsinki),Rivitalot yhteensä,3285,00950
+2019,00960  Pohjois-Vuosaari (Helsinki),Kerrostalo yksiöt,3710,00960
+2019,00960  Pohjois-Vuosaari (Helsinki),Kerrostalo kaksiot,3027,00960
+2019,00960  Pohjois-Vuosaari (Helsinki),Kerrostalo kolmiot+,2627,00960
+2019,00960  Pohjois-Vuosaari (Helsinki),Rivitalot yhteensä,2838,00960
+2019,00970  Mellunmäki (Helsinki),Kerrostalo yksiöt,3366,00970
+2019,00970  Mellunmäki (Helsinki),Kerrostalo kaksiot,2480,00970
+2019,00970  Mellunmäki (Helsinki),Kerrostalo kolmiot+,2192,00970
+2019,00970  Mellunmäki (Helsinki),Rivitalot yhteensä,2998,00970
+2019,00980  Etelä-Vuosaari (Helsinki),Kerrostalo yksiöt,3826,00980
+2019,00980  Etelä-Vuosaari (Helsinki),Kerrostalo kaksiot,3371,00980
+2019,00980  Etelä-Vuosaari (Helsinki),Kerrostalo kolmiot+,3183,00980
+2019,00980  Etelä-Vuosaari (Helsinki),Rivitalot yhteensä,3731,00980
+2019,00990  Aurinkolahti (Helsinki),Kerrostalo yksiöt,5495,00990
+2019,00990  Aurinkolahti (Helsinki),Kerrostalo kaksiot,4958,00990
+2019,00990  Aurinkolahti (Helsinki),Kerrostalo kolmiot+,4687,00990
+2019,00990  Aurinkolahti (Helsinki),Rivitalot yhteensä,3511,00990
+2020,00100  Helsinki keskusta - Etu-Töölö (Helsinki),Kerrostalo yksiöt,8419,00100
+2020,00100  Helsinki keskusta - Etu-Töölö (Helsinki),Kerrostalo kaksiot,7773,00100
+2020,00100  Helsinki keskusta - Etu-Töölö (Helsinki),Kerrostalo kolmiot+,7153,00100
+2020,00120  Punavuori - Bulevardi (Helsinki),Kerrostalo yksiöt,8702,00120
+2020,00120  Punavuori - Bulevardi (Helsinki),Kerrostalo kaksiot,7993,00120
+2020,00120  Punavuori - Bulevardi (Helsinki),Kerrostalo kolmiot+,8065,00120
+2020,00130  Kaartinkaupunki (Helsinki),Kerrostalo kaksiot,8588,00130
+2020,00130  Kaartinkaupunki (Helsinki),Kerrostalo kolmiot+,8083,00130
+2020,00140  Kaivopuisto - Ullanlinna (Helsinki),Kerrostalo yksiöt,8948,00140
+2020,00140  Kaivopuisto - Ullanlinna (Helsinki),Kerrostalo kaksiot,8416,00140
+2020,00140  Kaivopuisto - Ullanlinna (Helsinki),Kerrostalo kolmiot+,8811,00140
+2020,00150  Punavuori - Eira - Hernesaari (Helsinki),Kerrostalo yksiöt,8739,00150
+2020,00150  Punavuori - Eira - Hernesaari (Helsinki),Kerrostalo kaksiot,8243,00150
+2020,00150  Punavuori - Eira - Hernesaari (Helsinki),Kerrostalo kolmiot+,8540,00150
+2020,00160  Katajanokka (Helsinki),Kerrostalo yksiöt,8236,00160
+2020,00160  Katajanokka (Helsinki),Kerrostalo kaksiot,7386,00160
+2020,00160  Katajanokka (Helsinki),Kerrostalo kolmiot+,7324,00160
+2020,00170  Kruununhaka (Helsinki),Kerrostalo yksiöt,8680,00170
+2020,00170  Kruununhaka (Helsinki),Kerrostalo kaksiot,7770,00170
+2020,00170  Kruununhaka (Helsinki),Kerrostalo kolmiot+,7274,00170
+2020,00180  Kamppi - Ruoholahti (Helsinki),Kerrostalo yksiöt,8719,00180
+2020,00180  Kamppi - Ruoholahti (Helsinki),Kerrostalo kaksiot,7863,00180
+2020,00180  Kamppi - Ruoholahti (Helsinki),Kerrostalo kolmiot+,7564,00180
+2020,00200  Pohjois-Lauttasaari (Helsinki),Kerrostalo yksiöt,7278,00200
+2020,00200  Pohjois-Lauttasaari (Helsinki),Kerrostalo kaksiot,6531,00200
+2020,00200  Pohjois-Lauttasaari (Helsinki),Kerrostalo kolmiot+,6426,00200
+2020,00200  Pohjois-Lauttasaari (Helsinki),Rivitalot yhteensä,7089,00200
+2020,00210  Vattuniemi (Helsinki),Kerrostalo yksiöt,6975,00210
+2020,00210  Vattuniemi (Helsinki),Kerrostalo kaksiot,6430,00210
+2020,00210  Vattuniemi (Helsinki),Kerrostalo kolmiot+,6882,00210
+2020,00220  Jätkäsaari (Helsinki),Kerrostalo kaksiot,7604,00220
+2020,00220  Jätkäsaari (Helsinki),Kerrostalo kolmiot+,7301,00220
+2020,00240  Länsi-Pasila (Helsinki),Kerrostalo yksiöt,6242,00240
+2020,00240  Länsi-Pasila (Helsinki),Kerrostalo kaksiot,5543,00240
+2020,00240  Länsi-Pasila (Helsinki),Kerrostalo kolmiot+,5361,00240
+2020,00250  Taka-Töölö (Helsinki),Kerrostalo yksiöt,7398,00250
+2020,00250  Taka-Töölö (Helsinki),Kerrostalo kaksiot,6839,00250
+2020,00250  Taka-Töölö (Helsinki),Kerrostalo kolmiot+,6357,00250
+2020,00260  Keski-Töölö (Helsinki),Kerrostalo yksiöt,8420,00260
+2020,00260  Keski-Töölö (Helsinki),Kerrostalo kaksiot,7167,00260
+2020,00260  Keski-Töölö (Helsinki),Kerrostalo kolmiot+,7048,00260
+2020,00270  Pohjois-Meilahti (Helsinki),Kerrostalo yksiöt,7598,00270
+2020,00270  Pohjois-Meilahti (Helsinki),Kerrostalo kaksiot,6585,00270
+2020,00270  Pohjois-Meilahti (Helsinki),Kerrostalo kolmiot+,6184,00270
+2020,00280  Ruskeasuo (Helsinki),Kerrostalo yksiöt,6547,00280
+2020,00280  Ruskeasuo (Helsinki),Kerrostalo kaksiot,6397,00280
+2020,00280  Ruskeasuo (Helsinki),Kerrostalo kolmiot+,5937,00280
+2020,00300  Pikku Huopalahti (Helsinki),Kerrostalo kaksiot,5791,00300
+2020,00300  Pikku Huopalahti (Helsinki),Kerrostalo kolmiot+,5902,00300
+2020,00310  Kivihaka (Helsinki),Kerrostalo yksiöt,6326,00310
+2020,00310  Kivihaka (Helsinki),Kerrostalo kolmiot+,3990,00310
+2020,00320  Etelä-Haaga (Helsinki),Kerrostalo yksiöt,6952,00320
+2020,00320  Etelä-Haaga (Helsinki),Kerrostalo kaksiot,5155,00320
+2020,00320  Etelä-Haaga (Helsinki),Kerrostalo kolmiot+,5054,00320
+2020,00330  Munkkiniemi (Helsinki),Kerrostalo yksiöt,7750,00330
+2020,00330  Munkkiniemi (Helsinki),Kerrostalo kaksiot,6265,00330
+2020,00330  Munkkiniemi (Helsinki),Kerrostalo kolmiot+,6262,00330
+2020,00330  Munkkiniemi (Helsinki),Rivitalot yhteensä,7154,00330
+2020,00340  Kuusisaari - Lehtisaari (Helsinki),Kerrostalo kaksiot,4455,00340
+2020,00340  Kuusisaari - Lehtisaari (Helsinki),Kerrostalo kolmiot+,3873,00340
+2020,00350  Munkkivuori - Niemenmäki (Helsinki),Kerrostalo yksiöt,6227,00350
+2020,00350  Munkkivuori - Niemenmäki (Helsinki),Kerrostalo kaksiot,5011,00350
+2020,00350  Munkkivuori - Niemenmäki (Helsinki),Kerrostalo kolmiot+,4735,00350
+2020,00360  Pajamäki (Helsinki),Kerrostalo yksiöt,5255,00360
+2020,00360  Pajamäki (Helsinki),Kerrostalo kaksiot,4420,00360
+2020,00360  Pajamäki (Helsinki),Kerrostalo kolmiot+,4396,00360
+2020,00370  Reimarla (Helsinki),Kerrostalo yksiöt,4180,00370
+2020,00370  Reimarla (Helsinki),Kerrostalo kaksiot,3425,00370
+2020,00370  Reimarla (Helsinki),Kerrostalo kolmiot+,2769,00370
+2020,00370  Reimarla (Helsinki),Rivitalot yhteensä,3581,00370
+2020,00380  Pitäjänmäen yritysalue (Helsinki),Kerrostalo yksiöt,5426,00380
+2020,00380  Pitäjänmäen yritysalue (Helsinki),Kerrostalo kaksiot,4964,00380
+2020,00380  Pitäjänmäen yritysalue (Helsinki),Kerrostalo kolmiot+,5063,00380
+2020,00390  Konala (Helsinki),Kerrostalo yksiöt,4518,00390
+2020,00390  Konala (Helsinki),Kerrostalo kaksiot,3653,00390
+2020,00390  Konala (Helsinki),Kerrostalo kolmiot+,3392,00390
+2020,00390  Konala (Helsinki),Rivitalot yhteensä,3337,00390
+2020,00400  Pohjois-Haaga (Helsinki),Kerrostalo yksiöt,6223,00400
+2020,00400  Pohjois-Haaga (Helsinki),Kerrostalo kaksiot,4482,00400
+2020,00400  Pohjois-Haaga (Helsinki),Kerrostalo kolmiot+,4093,00400
+2020,00410  Malminkartano (Helsinki),Kerrostalo yksiöt,3511,00410
+2020,00410  Malminkartano (Helsinki),Kerrostalo kaksiot,3462,00410
+2020,00410  Malminkartano (Helsinki),Kerrostalo kolmiot+,2596,00410
+2020,00410  Malminkartano (Helsinki),Rivitalot yhteensä,3069,00410
+2020,00420  Kannelmäki (Helsinki),Kerrostalo yksiöt,4364,00420
+2020,00420  Kannelmäki (Helsinki),Kerrostalo kaksiot,3405,00420
+2020,00420  Kannelmäki (Helsinki),Kerrostalo kolmiot+,3062,00420
+2020,00420  Kannelmäki (Helsinki),Rivitalot yhteensä,2531,00420
+2020,00430  Maununneva - Kuninkaantammi (Helsinki),Kerrostalo kolmiot+,4052,00430
+2020,00430  Maununneva - Kuninkaantammi (Helsinki),Rivitalot yhteensä,3671,00430
+2020,00440  Lassila (Helsinki),Kerrostalo yksiöt,4608,00440
+2020,00440  Lassila (Helsinki),Kerrostalo kaksiot,3883,00440
+2020,00440  Lassila (Helsinki),Kerrostalo kolmiot+,3402,00440
+2020,00500  Sörnäinen - Harju (Helsinki),Kerrostalo yksiöt,7037,00500
+2020,00500  Sörnäinen - Harju (Helsinki),Kerrostalo kaksiot,6200,00500
+2020,00500  Sörnäinen - Harju (Helsinki),Kerrostalo kolmiot+,5839,00500
+2020,00510  Alppila - Vallila (Helsinki),Kerrostalo yksiöt,7070,00510
+2020,00510  Alppila - Vallila (Helsinki),Kerrostalo kaksiot,6129,00510
+2020,00510  Alppila - Vallila (Helsinki),Kerrostalo kolmiot+,6027,00510
+2020,00520  Itä- ja Keski-Pasila (Helsinki),Kerrostalo yksiöt,6818,00520
+2020,00520  Itä- ja Keski-Pasila (Helsinki),Kerrostalo kaksiot,5757,00520
+2020,00520  Itä- ja Keski-Pasila (Helsinki),Kerrostalo kolmiot+,5525,00520
+2020,00530  Kallio (Helsinki),Kerrostalo yksiöt,7083,00530
+2020,00530  Kallio (Helsinki),Kerrostalo kaksiot,6282,00530
+2020,00530  Kallio (Helsinki),Kerrostalo kolmiot+,6117,00530
+2020,00550  Vallila - Hermanni (Helsinki),Kerrostalo yksiöt,6458,00550
+2020,00550  Vallila - Hermanni (Helsinki),Kerrostalo kaksiot,5997,00550
+2020,00550  Vallila - Hermanni (Helsinki),Kerrostalo kolmiot+,5455,00550
+2020,00560  Toukola - Kumpula - Vanhakaupunki (Helsinki),Kerrostalo yksiöt,6956,00560
+2020,00560  Toukola - Kumpula - Vanhakaupunki (Helsinki),Kerrostalo kaksiot,5953,00560
+2020,00560  Toukola - Kumpula - Vanhakaupunki (Helsinki),Kerrostalo kolmiot+,6016,00560
+2020,00560  Toukola - Kumpula - Vanhakaupunki (Helsinki),Rivitalot yhteensä,5673,00560
+2020,00570  Kulosaari (Helsinki),Kerrostalo yksiöt,6771,00570
+2020,00570  Kulosaari (Helsinki),Kerrostalo kaksiot,5706,00570
+2020,00570  Kulosaari (Helsinki),Kerrostalo kolmiot+,5400,00570
+2020,00570  Kulosaari (Helsinki),Rivitalot yhteensä,6107,00570
+2020,00580  Kalasatama - Kyläsaari (Helsinki),Kerrostalo kolmiot+,6896,00580
+2020,00590  Kruunuvuorenranta (Helsinki),Kerrostalo kolmiot+,4752,00590
+2020,00600  Koskela (Helsinki),Kerrostalo kaksiot,3470,00600
+2020,00600  Koskela (Helsinki),Kerrostalo kolmiot+,3036,00600
+2020,00610  Käpylä (Helsinki),Kerrostalo yksiöt,6157,00610
+2020,00610  Käpylä (Helsinki),Kerrostalo kaksiot,5631,00610
+2020,00610  Käpylä (Helsinki),Kerrostalo kolmiot+,5520,00610
+2020,00610  Käpylä (Helsinki),Rivitalot yhteensä,7063,00610
+2020,00620  Metsälä - Etelä-Oulunkylä (Helsinki),Kerrostalo kaksiot,4575,00620
+2020,00620  Metsälä - Etelä-Oulunkylä (Helsinki),Kerrostalo kolmiot+,4407,00620
+2020,00620  Metsälä - Etelä-Oulunkylä (Helsinki),Rivitalot yhteensä,3808,00620
+2020,00630  Maunula (Helsinki),Kerrostalo yksiöt,5606,00630
+2020,00630  Maunula (Helsinki),Kerrostalo kaksiot,4056,00630
+2020,00630  Maunula (Helsinki),Kerrostalo kolmiot+,3284,00630
+2020,00630  Maunula (Helsinki),Rivitalot yhteensä,4513,00630
+2020,00640  Oulunkylä - Patola (Helsinki),Kerrostalo yksiöt,5400,00640
+2020,00640  Oulunkylä - Patola (Helsinki),Kerrostalo kaksiot,3890,00640
+2020,00640  Oulunkylä - Patola (Helsinki),Kerrostalo kolmiot+,3637,00640
+2020,00640  Oulunkylä - Patola (Helsinki),Rivitalot yhteensä,3915,00640
+2020,00650  Veräjämäki (Helsinki),Kerrostalo kaksiot,3695,00650
+2020,00650  Veräjämäki (Helsinki),Kerrostalo kolmiot+,3728,00650
+2020,00650  Veräjämäki (Helsinki),Rivitalot yhteensä,3506,00650
+2020,00660  Länsi-Pakila (Helsinki),Kerrostalo kaksiot,4751,00660
+2020,00660  Länsi-Pakila (Helsinki),Rivitalot yhteensä,3700,00660
+2020,00670  Paloheinä (Helsinki),Rivitalot yhteensä,4077,00670
+2020,00680  Itä-Pakila (Helsinki),Rivitalot yhteensä,3427,00680
+2020,00690  Torpparinmäki (Helsinki),Rivitalot yhteensä,3753,00690
+2020,00700  Malmi (Helsinki),Kerrostalo yksiöt,4060,00700
+2020,00700  Malmi (Helsinki),Kerrostalo kaksiot,3414,00700
+2020,00700  Malmi (Helsinki),Kerrostalo kolmiot+,3025,00700
+2020,00700  Malmi (Helsinki),Rivitalot yhteensä,3300,00700
+2020,00710  Pihlajamäki - Viikinmäki (Helsinki),Kerrostalo yksiöt,4069,00710
+2020,00710  Pihlajamäki - Viikinmäki (Helsinki),Kerrostalo kaksiot,2794,00710
+2020,00710  Pihlajamäki - Viikinmäki (Helsinki),Kerrostalo kolmiot+,2593,00710
+2020,00710  Pihlajamäki - Viikinmäki (Helsinki),Rivitalot yhteensä,3345,00710
+2020,00720  Pukinmäki (Helsinki),Kerrostalo yksiöt,4702,00720
+2020,00720  Pukinmäki (Helsinki),Kerrostalo kaksiot,3230,00720
+2020,00720  Pukinmäki (Helsinki),Kerrostalo kolmiot+,3060,00720
+2020,00720  Pukinmäki (Helsinki),Rivitalot yhteensä,3254,00720
+2020,00730  Tapanila (Helsinki),Kerrostalo yksiöt,5268,00730
+2020,00730  Tapanila (Helsinki),Kerrostalo kaksiot,3522,00730
+2020,00730  Tapanila (Helsinki),Kerrostalo kolmiot+,3406,00730
+2020,00730  Tapanila (Helsinki),Rivitalot yhteensä,3371,00730
+2020,00740  Siltamäki (Helsinki),Kerrostalo yksiöt,3951,00740
+2020,00740  Siltamäki (Helsinki),Kerrostalo kaksiot,2363,00740
+2020,00740  Siltamäki (Helsinki),Kerrostalo kolmiot+,2297,00740
+2020,00740  Siltamäki (Helsinki),Rivitalot yhteensä,3144,00740
+2020,00750  Tapulikaupunki (Helsinki),Kerrostalo kaksiot,2394,00750
+2020,00750  Tapulikaupunki (Helsinki),Kerrostalo kolmiot+,2288,00750
+2020,00750  Tapulikaupunki (Helsinki),Rivitalot yhteensä,3047,00750
+2020,00760  Puistola - Heikinlaakso (Helsinki),Rivitalot yhteensä,3000,00760
+2020,00770  Jakomäki - Alppikylä (Helsinki),Kerrostalo kaksiot,2216,00770
+2020,00770  Jakomäki - Alppikylä (Helsinki),Kerrostalo kolmiot+,1596,00770
+2020,00770  Jakomäki - Alppikylä (Helsinki),Rivitalot yhteensä,3530,00770
+2020,00780  Tapaninvainio (Helsinki),Kerrostalo kaksiot,3234,00780
+2020,00780  Tapaninvainio (Helsinki),Kerrostalo kolmiot+,2889,00780
+2020,00780  Tapaninvainio (Helsinki),Rivitalot yhteensä,3427,00780
+2020,00790  Viikki (Helsinki),Kerrostalo kaksiot,4875,00790
+2020,00790  Viikki (Helsinki),Kerrostalo kolmiot+,4359,00790
+2020,00790  Viikki (Helsinki),Rivitalot yhteensä,4639,00790
+2020,00800  Länsi-Herttoniemi (Helsinki),Kerrostalo yksiöt,6017,00800
+2020,00800  Länsi-Herttoniemi (Helsinki),Kerrostalo kaksiot,5521,00800
+2020,00800  Länsi-Herttoniemi (Helsinki),Kerrostalo kolmiot+,5209,00800
+2020,00800  Länsi-Herttoniemi (Helsinki),Rivitalot yhteensä,5771,00800
+2020,00810  Herttoniemenranta (Helsinki),Kerrostalo yksiöt,6182,00810
+2020,00810  Herttoniemenranta (Helsinki),Kerrostalo kaksiot,5619,00810
+2020,00810  Herttoniemenranta (Helsinki),Kerrostalo kolmiot+,5173,00810
+2020,00820  Roihuvuori (Helsinki),Kerrostalo yksiöt,4429,00820
+2020,00820  Roihuvuori (Helsinki),Kerrostalo kaksiot,3861,00820
+2020,00820  Roihuvuori (Helsinki),Kerrostalo kolmiot+,3843,00820
+2020,00830  Tammisalo (Helsinki),Kerrostalo kaksiot,3627,00830
+2020,00830  Tammisalo (Helsinki),Rivitalot yhteensä,4154,00830
+2020,00840  Yliskylä (Helsinki),Kerrostalo yksiöt,4602,00840
+2020,00840  Yliskylä (Helsinki),Kerrostalo kaksiot,3769,00840
+2020,00840  Yliskylä (Helsinki),Kerrostalo kolmiot+,3452,00840
+2020,00840  Yliskylä (Helsinki),Rivitalot yhteensä,3959,00840
+2020,00850  Jollas (Helsinki),Kerrostalo kolmiot+,5059,00850
+2020,00850  Jollas (Helsinki),Rivitalot yhteensä,4183,00850
+2020,00870  Gunillanmäki - Hevossalmi (Helsinki),Kerrostalo kaksiot,2852,00870
+2020,00870  Gunillanmäki - Hevossalmi (Helsinki),Kerrostalo kolmiot+,2376,00870
+2020,00870  Gunillanmäki - Hevossalmi (Helsinki),Rivitalot yhteensä,3866,00870
+2020,00900  Puotinharju (Helsinki),Kerrostalo yksiöt,3951,00900
+2020,00900  Puotinharju (Helsinki),Kerrostalo kaksiot,3357,00900
+2020,00900  Puotinharju (Helsinki),Kerrostalo kolmiot+,2681,00900
+2020,00910  Puotila (Helsinki),Kerrostalo yksiöt,4349,00910
+2020,00910  Puotila (Helsinki),Kerrostalo kaksiot,3679,00910
+2020,00910  Puotila (Helsinki),Kerrostalo kolmiot+,2955,00910
+2020,00920  Myllypuro (Helsinki),Kerrostalo yksiöt,4303,00920
+2020,00920  Myllypuro (Helsinki),Kerrostalo kaksiot,3168,00920
+2020,00920  Myllypuro (Helsinki),Kerrostalo kolmiot+,2695,00920
+2020,00920  Myllypuro (Helsinki),Rivitalot yhteensä,3356,00920
+2020,00930  Itäkeskus - Marjaniemi (Helsinki),Kerrostalo kaksiot,2909,00930
+2020,00930  Itäkeskus - Marjaniemi (Helsinki),Kerrostalo kolmiot+,2538,00930
+2020,00930  Itäkeskus - Marjaniemi (Helsinki),Rivitalot yhteensä,3267,00930
+2020,00940  Kontula - Vesala - Kivikko (Helsinki),Kerrostalo yksiöt,3457,00940
+2020,00940  Kontula - Vesala - Kivikko (Helsinki),Kerrostalo kaksiot,2552,00940
+2020,00940  Kontula - Vesala - Kivikko (Helsinki),Kerrostalo kolmiot+,2160,00940
+2020,00940  Kontula - Vesala - Kivikko (Helsinki),Rivitalot yhteensä,2805,00940
+2020,00950  Vartioharju (Helsinki),Kerrostalo kaksiot,3383,00950
+2020,00950  Vartioharju (Helsinki),Kerrostalo kolmiot+,3490,00950
+2020,00950  Vartioharju (Helsinki),Rivitalot yhteensä,3368,00950
+2020,00960  Pohjois-Vuosaari (Helsinki),Kerrostalo yksiöt,3926,00960
+2020,00960  Pohjois-Vuosaari (Helsinki),Kerrostalo kaksiot,3074,00960
+2020,00960  Pohjois-Vuosaari (Helsinki),Kerrostalo kolmiot+,2810,00960
+2020,00960  Pohjois-Vuosaari (Helsinki),Rivitalot yhteensä,3087,00960
+2020,00970  Mellunmäki (Helsinki),Kerrostalo yksiöt,3543,00970
+2020,00970  Mellunmäki (Helsinki),Kerrostalo kaksiot,2440,00970
+2020,00970  Mellunmäki (Helsinki),Kerrostalo kolmiot+,2030,00970
+2020,00970  Mellunmäki (Helsinki),Rivitalot yhteensä,3058,00970
+2020,00980  Etelä-Vuosaari (Helsinki),Kerrostalo yksiöt,4266,00980
+2020,00980  Etelä-Vuosaari (Helsinki),Kerrostalo kaksiot,3459,00980
+2020,00980  Etelä-Vuosaari (Helsinki),Kerrostalo kolmiot+,3221,00980
+2020,00980  Etelä-Vuosaari (Helsinki),Rivitalot yhteensä,3355,00980
+2020,00990  Aurinkolahti (Helsinki),Kerrostalo yksiöt,5488,00990
+2020,00990  Aurinkolahti (Helsinki),Kerrostalo kaksiot,5128,00990
+2020,00990  Aurinkolahti (Helsinki),Kerrostalo kolmiot+,4705,00990
+2020,00990  Aurinkolahti (Helsinki),Rivitalot yhteensä,4112,00990
+2021,00100  Helsinki keskusta - Etu-Töölö (Helsinki),Kerrostalo yksiöt,9002,00100
+2021,00100  Helsinki keskusta - Etu-Töölö (Helsinki),Kerrostalo kaksiot,8094,00100
+2021,00100  Helsinki keskusta - Etu-Töölö (Helsinki),Kerrostalo kolmiot+,8090,00100
+2021,00120  Punavuori - Bulevardi (Helsinki),Kerrostalo yksiöt,9460,00120
+2021,00120  Punavuori - Bulevardi (Helsinki),Kerrostalo kaksiot,8683,00120
+2021,00120  Punavuori - Bulevardi (Helsinki),Kerrostalo kolmiot+,8908,00120
+2021,00130  Kaartinkaupunki (Helsinki),Kerrostalo yksiöt,9303,00130
+2021,00130  Kaartinkaupunki (Helsinki),Kerrostalo kaksiot,9480,00130
+2021,00130  Kaartinkaupunki (Helsinki),Kerrostalo kolmiot+,10024,00130
+2021,00140  Kaivopuisto - Ullanlinna (Helsinki),Kerrostalo yksiöt,9470,00140
+2021,00140  Kaivopuisto - Ullanlinna (Helsinki),Kerrostalo kaksiot,9311,00140
+2021,00140  Kaivopuisto - Ullanlinna (Helsinki),Kerrostalo kolmiot+,9945,00140
+2021,00150  Punavuori - Eira - Hernesaari (Helsinki),Kerrostalo yksiöt,9175,00150
+2021,00150  Punavuori - Eira - Hernesaari (Helsinki),Kerrostalo kaksiot,8715,00150
+2021,00150  Punavuori - Eira - Hernesaari (Helsinki),Kerrostalo kolmiot+,10318,00150
+2021,00160  Katajanokka (Helsinki),Kerrostalo yksiöt,8723,00160
+2021,00160  Katajanokka (Helsinki),Kerrostalo kaksiot,8112,00160
+2021,00160  Katajanokka (Helsinki),Kerrostalo kolmiot+,8143,00160
+2021,00170  Kruununhaka (Helsinki),Kerrostalo yksiöt,8481,00170
+2021,00170  Kruununhaka (Helsinki),Kerrostalo kaksiot,7965,00170
+2021,00170  Kruununhaka (Helsinki),Kerrostalo kolmiot+,7951,00170
+2021,00180  Kamppi - Ruoholahti (Helsinki),Kerrostalo yksiöt,9064,00180
+2021,00180  Kamppi - Ruoholahti (Helsinki),Kerrostalo kaksiot,7877,00180
+2021,00180  Kamppi - Ruoholahti (Helsinki),Kerrostalo kolmiot+,7759,00180
+2021,00200  Pohjois-Lauttasaari (Helsinki),Kerrostalo yksiöt,7809,00200
+2021,00200  Pohjois-Lauttasaari (Helsinki),Kerrostalo kaksiot,6901,00200
+2021,00200  Pohjois-Lauttasaari (Helsinki),Kerrostalo kolmiot+,6973,00200
+2021,00200  Pohjois-Lauttasaari (Helsinki),Rivitalot yhteensä,8377,00200
+2021,00210  Vattuniemi (Helsinki),Kerrostalo yksiöt,7457,00210
+2021,00210  Vattuniemi (Helsinki),Kerrostalo kaksiot,6918,00210
+2021,00210  Vattuniemi (Helsinki),Kerrostalo kolmiot+,7087,00210
+2021,00220  Jätkäsaari (Helsinki),Kerrostalo kaksiot,8179,00220
+2021,00220  Jätkäsaari (Helsinki),Kerrostalo kolmiot+,8198,00220
+2021,00240  Länsi-Pasila (Helsinki),Kerrostalo yksiöt,6575,00240
+2021,00240  Länsi-Pasila (Helsinki),Kerrostalo kaksiot,5372,00240
+2021,00240  Länsi-Pasila (Helsinki),Kerrostalo kolmiot+,5616,00240
+2021,00250  Taka-Töölö (Helsinki),Kerrostalo yksiöt,7959,00250
+2021,00250  Taka-Töölö (Helsinki),Kerrostalo kaksiot,7117,00250
+2021,00250  Taka-Töölö (Helsinki),Kerrostalo kolmiot+,7021,00250
+2021,00260  Keski-Töölö (Helsinki),Kerrostalo yksiöt,8331,00260
+2021,00260  Keski-Töölö (Helsinki),Kerrostalo kaksiot,7990,00260
+2021,00260  Keski-Töölö (Helsinki),Kerrostalo kolmiot+,7497,00260
+2021,00270  Pohjois-Meilahti (Helsinki),Kerrostalo yksiöt,8030,00270
+2021,00270  Pohjois-Meilahti (Helsinki),Kerrostalo kaksiot,6800,00270
+2021,00270  Pohjois-Meilahti (Helsinki),Kerrostalo kolmiot+,6286,00270
+2021,00280  Ruskeasuo (Helsinki),Kerrostalo yksiöt,6796,00280
+2021,00280  Ruskeasuo (Helsinki),Kerrostalo kaksiot,6692,00280
+2021,00280  Ruskeasuo (Helsinki),Kerrostalo kolmiot+,6255,00280
+2021,00300  Pikku Huopalahti (Helsinki),Kerrostalo kaksiot,5631,00300
+2021,00300  Pikku Huopalahti (Helsinki),Kerrostalo kolmiot+,5354,00300
+2021,00310  Kivihaka (Helsinki),Kerrostalo kaksiot,4921,00310
+2021,00310  Kivihaka (Helsinki),Kerrostalo kolmiot+,4663,00310
+2021,00320  Etelä-Haaga (Helsinki),Kerrostalo yksiöt,6796,00320
+2021,00320  Etelä-Haaga (Helsinki),Kerrostalo kaksiot,5681,00320
+2021,00320  Etelä-Haaga (Helsinki),Kerrostalo kolmiot+,5425,00320
+2021,00330  Munkkiniemi (Helsinki),Kerrostalo yksiöt,7280,00330
+2021,00330  Munkkiniemi (Helsinki),Kerrostalo kaksiot,6948,00330
+2021,00330  Munkkiniemi (Helsinki),Kerrostalo kolmiot+,6726,00330
+2021,00340  Kuusisaari - Lehtisaari (Helsinki),Kerrostalo kaksiot,4483,00340
+2021,00340  Kuusisaari - Lehtisaari (Helsinki),Kerrostalo kolmiot+,4834,00340
+2021,00340  Kuusisaari - Lehtisaari (Helsinki),Rivitalot yhteensä,4732,00340
+2021,00350  Munkkivuori - Niemenmäki (Helsinki),Kerrostalo yksiöt,6365,00350
+2021,00350  Munkkivuori - Niemenmäki (Helsinki),Kerrostalo kaksiot,5426,00350
+2021,00350  Munkkivuori - Niemenmäki (Helsinki),Kerrostalo kolmiot+,5252,00350
+2021,00360  Pajamäki (Helsinki),Kerrostalo yksiöt,5820,00360
+2021,00360  Pajamäki (Helsinki),Kerrostalo kaksiot,4628,00360
+2021,00360  Pajamäki (Helsinki),Kerrostalo kolmiot+,4815,00360
+2021,00370  Reimarla (Helsinki),Kerrostalo yksiöt,4527,00370
+2021,00370  Reimarla (Helsinki),Kerrostalo kaksiot,3641,00370
+2021,00370  Reimarla (Helsinki),Kerrostalo kolmiot+,3137,00370
+2021,00370  Reimarla (Helsinki),Rivitalot yhteensä,3613,00370
+2021,00380  Pitäjänmäen yritysalue (Helsinki),Kerrostalo yksiöt,5526,00380
+2021,00380  Pitäjänmäen yritysalue (Helsinki),Kerrostalo kaksiot,5767,00380
+2021,00380  Pitäjänmäen yritysalue (Helsinki),Kerrostalo kolmiot+,5229,00380
+2021,00390  Konala (Helsinki),Kerrostalo yksiöt,4946,00390
+2021,00390  Konala (Helsinki),Kerrostalo kaksiot,3829,00390
+2021,00390  Konala (Helsinki),Kerrostalo kolmiot+,3676,00390
+2021,00390  Konala (Helsinki),Rivitalot yhteensä,3689,00390
+2021,00400  Pohjois-Haaga (Helsinki),Kerrostalo yksiöt,6289,00400
+2021,00400  Pohjois-Haaga (Helsinki),Kerrostalo kaksiot,4934,00400
+2021,00400  Pohjois-Haaga (Helsinki),Kerrostalo kolmiot+,4236,00400
+2021,00410  Malminkartano (Helsinki),Kerrostalo yksiöt,4212,00410
+2021,00410  Malminkartano (Helsinki),Kerrostalo kaksiot,3304,00410
+2021,00410  Malminkartano (Helsinki),Kerrostalo kolmiot+,2601,00410
+2021,00410  Malminkartano (Helsinki),Rivitalot yhteensä,2770,00410
+2021,00420  Kannelmäki (Helsinki),Kerrostalo yksiöt,4682,00420
+2021,00420  Kannelmäki (Helsinki),Kerrostalo kaksiot,3680,00420
+2021,00420  Kannelmäki (Helsinki),Kerrostalo kolmiot+,3152,00420
+2021,00420  Kannelmäki (Helsinki),Rivitalot yhteensä,2834,00420
+2021,00430  Maununneva - Kuninkaantammi (Helsinki),Kerrostalo kaksiot,4370,00430
+2021,00430  Maununneva - Kuninkaantammi (Helsinki),Kerrostalo kolmiot+,4236,00430
+2021,00430  Maununneva - Kuninkaantammi (Helsinki),Rivitalot yhteensä,3847,00430
+2021,00440  Lassila (Helsinki),Kerrostalo yksiöt,4775,00440
+2021,00440  Lassila (Helsinki),Kerrostalo kaksiot,4154,00440
+2021,00440  Lassila (Helsinki),Kerrostalo kolmiot+,3884,00440
+2021,00500  Sörnäinen - Harju (Helsinki),Kerrostalo yksiöt,7341,00500
+2021,00500  Sörnäinen - Harju (Helsinki),Kerrostalo kaksiot,6559,00500
+2021,00500  Sörnäinen - Harju (Helsinki),Kerrostalo kolmiot+,5899,00500
+2021,00510  Alppila - Vallila (Helsinki),Kerrostalo yksiöt,7260,00510
+2021,00510  Alppila - Vallila (Helsinki),Kerrostalo kaksiot,6628,00510
+2021,00510  Alppila - Vallila (Helsinki),Kerrostalo kolmiot+,6541,00510
+2021,00520  Itä- ja Keski-Pasila (Helsinki),Kerrostalo yksiöt,7115,00520
+2021,00520  Itä- ja Keski-Pasila (Helsinki),Kerrostalo kaksiot,6194,00520
+2021,00520  Itä- ja Keski-Pasila (Helsinki),Kerrostalo kolmiot+,5622,00520
+2021,00530  Kallio (Helsinki),Kerrostalo yksiöt,7406,00530
+2021,00530  Kallio (Helsinki),Kerrostalo kaksiot,6613,00530
+2021,00530  Kallio (Helsinki),Kerrostalo kolmiot+,6383,00530
+2021,00540  Kalasatama - Sompasaari (Helsinki),Kerrostalo kaksiot,8344,00540
+2021,00540  Kalasatama - Sompasaari (Helsinki),Kerrostalo kolmiot+,7892,00540
+2021,00550  Vallila - Hermanni (Helsinki),Kerrostalo yksiöt,7014,00550
+2021,00550  Vallila - Hermanni (Helsinki),Kerrostalo kaksiot,6291,00550
+2021,00550  Vallila - Hermanni (Helsinki),Kerrostalo kolmiot+,6034,00550
+2021,00560  Toukola - Kumpula - Vanhakaupunki (Helsinki),Kerrostalo yksiöt,6347,00560
+2021,00560  Toukola - Kumpula - Vanhakaupunki (Helsinki),Kerrostalo kaksiot,6391,00560
+2021,00560  Toukola - Kumpula - Vanhakaupunki (Helsinki),Kerrostalo kolmiot+,6243,00560
+2021,00560  Toukola - Kumpula - Vanhakaupunki (Helsinki),Rivitalot yhteensä,5563,00560
+2021,00570  Kulosaari (Helsinki),Kerrostalo yksiöt,7212,00570
+2021,00570  Kulosaari (Helsinki),Kerrostalo kaksiot,5933,00570
+2021,00570  Kulosaari (Helsinki),Kerrostalo kolmiot+,6372,00570
+2021,00570  Kulosaari (Helsinki),Rivitalot yhteensä,5770,00570
+2021,00580  Kalasatama - Kyläsaari (Helsinki),Kerrostalo kaksiot,8191,00580
+2021,00580  Kalasatama - Kyläsaari (Helsinki),Kerrostalo kolmiot+,6636,00580
+2021,00590  Kruunuvuorenranta (Helsinki),Kerrostalo yksiöt,8089,00590
+2021,00590  Kruunuvuorenranta (Helsinki),Kerrostalo kaksiot,5743,00590
+2021,00590  Kruunuvuorenranta (Helsinki),Kerrostalo kolmiot+,5293,00590
+2021,00600  Koskela (Helsinki),Kerrostalo kaksiot,3305,00600
+2021,00600  Koskela (Helsinki),Kerrostalo kolmiot+,3370,00600
+2021,00610  Käpylä (Helsinki),Kerrostalo yksiöt,6292,00610
+2021,00610  Käpylä (Helsinki),Kerrostalo kaksiot,5950,00610
+2021,00610  Käpylä (Helsinki),Kerrostalo kolmiot+,5874,00610
+2021,00610  Käpylä (Helsinki),Rivitalot yhteensä,6155,00610
+2021,00620  Metsälä - Etelä-Oulunkylä (Helsinki),Kerrostalo kaksiot,4564,00620
+2021,00620  Metsälä - Etelä-Oulunkylä (Helsinki),Kerrostalo kolmiot+,4398,00620
+2021,00620  Metsälä - Etelä-Oulunkylä (Helsinki),Rivitalot yhteensä,3804,00620
+2021,00630  Maunula (Helsinki),Kerrostalo yksiöt,5358,00630
+2021,00630  Maunula (Helsinki),Kerrostalo kaksiot,4038,00630
+2021,00630  Maunula (Helsinki),Kerrostalo kolmiot+,3735,00630
+2021,00630  Maunula (Helsinki),Rivitalot yhteensä,4623,00630
+2021,00640  Oulunkylä - Patola (Helsinki),Kerrostalo yksiöt,5000,00640
+2021,00640  Oulunkylä - Patola (Helsinki),Kerrostalo kaksiot,4182,00640
+2021,00640  Oulunkylä - Patola (Helsinki),Kerrostalo kolmiot+,3960,00640
+2021,00640  Oulunkylä - Patola (Helsinki),Rivitalot yhteensä,4310,00640
+2021,00650  Veräjämäki (Helsinki),Kerrostalo kaksiot,3909,00650
+2021,00650  Veräjämäki (Helsinki),Kerrostalo kolmiot+,3645,00650
+2021,00650  Veräjämäki (Helsinki),Rivitalot yhteensä,3883,00650
+2021,00660  Länsi-Pakila (Helsinki),Rivitalot yhteensä,4203,00660
+2021,00670  Paloheinä (Helsinki),Rivitalot yhteensä,4246,00670
+2021,00680  Itä-Pakila (Helsinki),Rivitalot yhteensä,3996,00680
+2021,00690  Torpparinmäki (Helsinki),Rivitalot yhteensä,3578,00690
+2021,00700  Malmi (Helsinki),Kerrostalo yksiöt,4698,00700
+2021,00700  Malmi (Helsinki),Kerrostalo kaksiot,3400,00700
+2021,00700  Malmi (Helsinki),Kerrostalo kolmiot+,3024,00700
+2021,00700  Malmi (Helsinki),Rivitalot yhteensä,3269,00700
+2021,00710  Pihlajamäki - Viikinmäki (Helsinki),Kerrostalo yksiöt,4040,00710
+2021,00710  Pihlajamäki - Viikinmäki (Helsinki),Kerrostalo kaksiot,2969,00710
+2021,00710  Pihlajamäki - Viikinmäki (Helsinki),Kerrostalo kolmiot+,2710,00710
+2021,00710  Pihlajamäki - Viikinmäki (Helsinki),Rivitalot yhteensä,3295,00710
+2021,00720  Pukinmäki (Helsinki),Kerrostalo yksiöt,4349,00720
+2021,00720  Pukinmäki (Helsinki),Kerrostalo kaksiot,3487,00720
+2021,00720  Pukinmäki (Helsinki),Kerrostalo kolmiot+,3064,00720
+2021,00720  Pukinmäki (Helsinki),Rivitalot yhteensä,3533,00720
+2021,00730  Tapanila (Helsinki),Kerrostalo yksiöt,5275,00730
+2021,00730  Tapanila (Helsinki),Kerrostalo kaksiot,3648,00730
+2021,00730  Tapanila (Helsinki),Kerrostalo kolmiot+,3352,00730
+2021,00730  Tapanila (Helsinki),Rivitalot yhteensä,3571,00730
+2021,00740  Siltamäki (Helsinki),Kerrostalo yksiöt,3670,00740
+2021,00740  Siltamäki (Helsinki),Kerrostalo kaksiot,2295,00740
+2021,00740  Siltamäki (Helsinki),Kerrostalo kolmiot+,2307,00740
+2021,00740  Siltamäki (Helsinki),Rivitalot yhteensä,3260,00740
+2021,00750  Tapulikaupunki (Helsinki),Kerrostalo kaksiot,2730,00750
+2021,00750  Tapulikaupunki (Helsinki),Kerrostalo kolmiot+,2233,00750
+2021,00750  Tapulikaupunki (Helsinki),Rivitalot yhteensä,3099,00750
+2021,00760  Puistola - Heikinlaakso (Helsinki),Kerrostalo kolmiot+,2306,00760
+2021,00760  Puistola - Heikinlaakso (Helsinki),Rivitalot yhteensä,3141,00760
+2021,00770  Jakomäki - Alppikylä (Helsinki),Kerrostalo kaksiot,1991,00770
+2021,00770  Jakomäki - Alppikylä (Helsinki),Kerrostalo kolmiot+,1676,00770
+2021,00770  Jakomäki - Alppikylä (Helsinki),Rivitalot yhteensä,3891,00770
+2021,00780  Tapaninvainio (Helsinki),Kerrostalo yksiöt,3948,00780
+2021,00780  Tapaninvainio (Helsinki),Kerrostalo kaksiot,3329,00780
+2021,00780  Tapaninvainio (Helsinki),Kerrostalo kolmiot+,2909,00780
+2021,00780  Tapaninvainio (Helsinki),Rivitalot yhteensä,3586,00780
+2021,00790  Viikki (Helsinki),Kerrostalo kaksiot,5076,00790
+2021,00790  Viikki (Helsinki),Kerrostalo kolmiot+,4602,00790
+2021,00790  Viikki (Helsinki),Rivitalot yhteensä,4550,00790
+2021,00800  Länsi-Herttoniemi (Helsinki),Kerrostalo yksiöt,6234,00800
+2021,00800  Länsi-Herttoniemi (Helsinki),Kerrostalo kaksiot,5392,00800
+2021,00800  Länsi-Herttoniemi (Helsinki),Kerrostalo kolmiot+,5233,00800
+2021,00800  Länsi-Herttoniemi (Helsinki),Rivitalot yhteensä,4853,00800
+2021,00810  Herttoniemenranta (Helsinki),Kerrostalo yksiöt,5498,00810
+2021,00810  Herttoniemenranta (Helsinki),Kerrostalo kaksiot,5551,00810
+2021,00810  Herttoniemenranta (Helsinki),Kerrostalo kolmiot+,5484,00810
+2021,00810  Herttoniemenranta (Helsinki),Rivitalot yhteensä,5667,00810
+2021,00820  Roihuvuori (Helsinki),Kerrostalo yksiöt,5941,00820
+2021,00820  Roihuvuori (Helsinki),Kerrostalo kaksiot,4557,00820
+2021,00820  Roihuvuori (Helsinki),Kerrostalo kolmiot+,4185,00820
+2021,00830  Tammisalo (Helsinki),Kerrostalo kaksiot,3505,00830
+2021,00830  Tammisalo (Helsinki),Rivitalot yhteensä,4213,00830
+2021,00840  Yliskylä (Helsinki),Kerrostalo yksiöt,4675,00840
+2021,00840  Yliskylä (Helsinki),Kerrostalo kaksiot,4110,00840
+2021,00840  Yliskylä (Helsinki),Kerrostalo kolmiot+,3608,00840
+2021,00840  Yliskylä (Helsinki),Rivitalot yhteensä,4317,00840
+2021,00850  Jollas (Helsinki),Rivitalot yhteensä,4662,00850
+2021,00870  Gunillanmäki - Hevossalmi (Helsinki),Kerrostalo kaksiot,3081,00870
+2021,00870  Gunillanmäki - Hevossalmi (Helsinki),Kerrostalo kolmiot+,3173,00870
+2021,00870  Gunillanmäki - Hevossalmi (Helsinki),Rivitalot yhteensä,4276,00870
+2021,00900  Puotinharju (Helsinki),Kerrostalo yksiöt,4145,00900
+2021,00900  Puotinharju (Helsinki),Kerrostalo kaksiot,3183,00900
+2021,00900  Puotinharju (Helsinki),Kerrostalo kolmiot+,2921,00900
+2021,00900  Puotinharju (Helsinki),Rivitalot yhteensä,3552,00900
+2021,00910  Puotila (Helsinki),Kerrostalo yksiöt,4339,00910
+2021,00910  Puotila (Helsinki),Kerrostalo kaksiot,3863,00910
+2021,00910  Puotila (Helsinki),Kerrostalo kolmiot+,3453,00910
+2021,00920  Myllypuro (Helsinki),Kerrostalo yksiöt,3743,00920
+2021,00920  Myllypuro (Helsinki),Kerrostalo kaksiot,3335,00920
+2021,00920  Myllypuro (Helsinki),Kerrostalo kolmiot+,2886,00920
+2021,00920  Myllypuro (Helsinki),Rivitalot yhteensä,3691,00920
+2021,00930  Itäkeskus - Marjaniemi (Helsinki),Kerrostalo yksiöt,4216,00930
+2021,00930  Itäkeskus - Marjaniemi (Helsinki),Kerrostalo kaksiot,3119,00930
+2021,00930  Itäkeskus - Marjaniemi (Helsinki),Kerrostalo kolmiot+,3197,00930
+2021,00930  Itäkeskus - Marjaniemi (Helsinki),Rivitalot yhteensä,3564,00930
+2021,00940  Kontula - Vesala - Kivikko (Helsinki),Kerrostalo yksiöt,3762,00940
+2021,00940  Kontula - Vesala - Kivikko (Helsinki),Kerrostalo kaksiot,2730,00940
+2021,00940  Kontula - Vesala - Kivikko (Helsinki),Kerrostalo kolmiot+,2363,00940
+2021,00940  Kontula - Vesala - Kivikko (Helsinki),Rivitalot yhteensä,2897,00940
+2021,00950  Vartioharju (Helsinki),Kerrostalo yksiöt,5132,00950
+2021,00950  Vartioharju (Helsinki),Kerrostalo kaksiot,3985,00950
+2021,00950  Vartioharju (Helsinki),Kerrostalo kolmiot+,3781,00950
+2021,00950  Vartioharju (Helsinki),Rivitalot yhteensä,3671,00950
+2021,00960  Pohjois-Vuosaari (Helsinki),Kerrostalo yksiöt,4029,00960
+2021,00960  Pohjois-Vuosaari (Helsinki),Kerrostalo kaksiot,3096,00960
+2021,00960  Pohjois-Vuosaari (Helsinki),Kerrostalo kolmiot+,2734,00960
+2021,00960  Pohjois-Vuosaari (Helsinki),Rivitalot yhteensä,3197,00960
+2021,00970  Mellunmäki (Helsinki),Kerrostalo yksiöt,3462,00970
+2021,00970  Mellunmäki (Helsinki),Kerrostalo kaksiot,2645,00970
+2021,00970  Mellunmäki (Helsinki),Kerrostalo kolmiot+,2250,00970
+2021,00970  Mellunmäki (Helsinki),Rivitalot yhteensä,3022,00970
+2021,00980  Etelä-Vuosaari (Helsinki),Kerrostalo yksiöt,4179,00980
+2021,00980  Etelä-Vuosaari (Helsinki),Kerrostalo kaksiot,3452,00980
+2021,00980  Etelä-Vuosaari (Helsinki),Kerrostalo kolmiot+,3300,00980
+2021,00980  Etelä-Vuosaari (Helsinki),Rivitalot yhteensä,3288,00980
+2021,00990  Aurinkolahti (Helsinki),Kerrostalo yksiöt,6298,00990
+2021,00990  Aurinkolahti (Helsinki),Kerrostalo kaksiot,5256,00990
+2021,00990  Aurinkolahti (Helsinki),Kerrostalo kolmiot+,4952,00990
+2021,00990  Aurinkolahti (Helsinki),Rivitalot yhteensä,4392,00990
+2022,00100  Helsinki keskusta - Etu-Töölö (Helsinki),Kerrostalo yksiöt,8797,00100
+2022,00100  Helsinki keskusta - Etu-Töölö (Helsinki),Kerrostalo kaksiot,8357,00100
+2022,00100  Helsinki keskusta - Etu-Töölö (Helsinki),Kerrostalo kolmiot+,8054,00100
+2022,00120  Punavuori - Bulevardi (Helsinki),Kerrostalo yksiöt,8673,00120
+2022,00120  Punavuori - Bulevardi (Helsinki),Kerrostalo kaksiot,8665,00120
+2022,00120  Punavuori - Bulevardi (Helsinki),Kerrostalo kolmiot+,8215,00120
+2022,00130  Kaartinkaupunki (Helsinki),Kerrostalo yksiöt,9400,00130
+2022,00130  Kaartinkaupunki (Helsinki),Kerrostalo kaksiot,10691,00130
+2022,00130  Kaartinkaupunki (Helsinki),Kerrostalo kolmiot+,8785,00130
+2022,00140  Kaivopuisto - Ullanlinna (Helsinki),Kerrostalo yksiöt,9623,00140
+2022,00140  Kaivopuisto - Ullanlinna (Helsinki),Kerrostalo kaksiot,9147,00140
+2022,00140  Kaivopuisto - Ullanlinna (Helsinki),Kerrostalo kolmiot+,10041,00140
+2022,00150  Punavuori - Eira - Hernesaari (Helsinki),Kerrostalo yksiöt,8767,00150
+2022,00150  Punavuori - Eira - Hernesaari (Helsinki),Kerrostalo kaksiot,8683,00150
+2022,00150  Punavuori - Eira - Hernesaari (Helsinki),Kerrostalo kolmiot+,9585,00150
+2022,00160  Katajanokka (Helsinki),Kerrostalo yksiöt,8156,00160
+2022,00160  Katajanokka (Helsinki),Kerrostalo kaksiot,7435,00160
+2022,00160  Katajanokka (Helsinki),Kerrostalo kolmiot+,7958,00160
+2022,00170  Kruununhaka (Helsinki),Kerrostalo yksiöt,8717,00170
+2022,00170  Kruununhaka (Helsinki),Kerrostalo kaksiot,8382,00170
+2022,00170  Kruununhaka (Helsinki),Kerrostalo kolmiot+,8071,00170
+2022,00180  Kamppi - Ruoholahti (Helsinki),Kerrostalo yksiöt,8574,00180
+2022,00180  Kamppi - Ruoholahti (Helsinki),Kerrostalo kaksiot,7940,00180
+2022,00180  Kamppi - Ruoholahti (Helsinki),Kerrostalo kolmiot+,8114,00180
+2022,00200  Pohjois-Lauttasaari (Helsinki),Kerrostalo yksiöt,7656,00200
+2022,00200  Pohjois-Lauttasaari (Helsinki),Kerrostalo kaksiot,7118,00200
+2022,00200  Pohjois-Lauttasaari (Helsinki),Kerrostalo kolmiot+,7167,00200
+2022,00200  Pohjois-Lauttasaari (Helsinki),Rivitalot yhteensä,8096,00200
+2022,00210  Vattuniemi (Helsinki),Kerrostalo yksiöt,7915,00210
+2022,00210  Vattuniemi (Helsinki),Kerrostalo kaksiot,7120,00210
+2022,00210  Vattuniemi (Helsinki),Kerrostalo kolmiot+,7078,00210
+2022,00220  Jätkäsaari (Helsinki),Kerrostalo yksiöt,9167,00220
+2022,00220  Jätkäsaari (Helsinki),Kerrostalo kaksiot,8559,00220
+2022,00220  Jätkäsaari (Helsinki),Kerrostalo kolmiot+,7781,00220
+2022,00240  Länsi-Pasila (Helsinki),Kerrostalo yksiöt,5847,00240
+2022,00240  Länsi-Pasila (Helsinki),Kerrostalo kaksiot,5220,00240
+2022,00240  Länsi-Pasila (Helsinki),Kerrostalo kolmiot+,5328,00240
+2022,00250  Taka-Töölö (Helsinki),Kerrostalo yksiöt,7572,00250
+2022,00250  Taka-Töölö (Helsinki),Kerrostalo kaksiot,7021,00250
+2022,00250  Taka-Töölö (Helsinki),Kerrostalo kolmiot+,6962,00250
+2022,00260  Keski-Töölö (Helsinki),Kerrostalo yksiöt,8570,00260
+2022,00260  Keski-Töölö (Helsinki),Kerrostalo kaksiot,7572,00260
+2022,00260  Keski-Töölö (Helsinki),Kerrostalo kolmiot+,7898,00260
+2022,00270  Pohjois-Meilahti (Helsinki),Kerrostalo yksiöt,7535,00270
+2022,00270  Pohjois-Meilahti (Helsinki),Kerrostalo kaksiot,6673,00270
+2022,00270  Pohjois-Meilahti (Helsinki),Kerrostalo kolmiot+,6752,00270
+2022,00280  Ruskeasuo (Helsinki),Kerrostalo yksiöt,6542,00280
+2022,00280  Ruskeasuo (Helsinki),Kerrostalo kaksiot,6702,00280
+2022,00280  Ruskeasuo (Helsinki),Kerrostalo kolmiot+,6321,00280
+2022,00300  Pikku Huopalahti (Helsinki),Kerrostalo kaksiot,5731,00300
+2022,00300  Pikku Huopalahti (Helsinki),Kerrostalo kolmiot+,5478,00300
+2022,00310  Kivihaka (Helsinki),Kerrostalo kaksiot,4886,00310
+2022,00310  Kivihaka (Helsinki),Kerrostalo kolmiot+,3385,00310
+2022,00320  Etelä-Haaga (Helsinki),Kerrostalo yksiöt,6581,00320
+2022,00320  Etelä-Haaga (Helsinki),Kerrostalo kaksiot,5650,00320
+2022,00320  Etelä-Haaga (Helsinki),Kerrostalo kolmiot+,5329,00320
+2022,00320  Etelä-Haaga (Helsinki),Rivitalot yhteensä,5228,00320
+2022,00330  Munkkiniemi (Helsinki),Kerrostalo yksiöt,7274,00330
+2022,00330  Munkkiniemi (Helsinki),Kerrostalo kaksiot,6938,00330
+2022,00330  Munkkiniemi (Helsinki),Kerrostalo kolmiot+,7378,00330
+2022,00340  Kuusisaari - Lehtisaari (Helsinki),Kerrostalo kaksiot,4569,00340
+2022,00340  Kuusisaari - Lehtisaari (Helsinki),Kerrostalo kolmiot+,4851,00340
+2022,00340  Kuusisaari - Lehtisaari (Helsinki),Rivitalot yhteensä,4943,00340
+2022,00350  Munkkivuori - Niemenmäki (Helsinki),Kerrostalo yksiöt,6441,00350
+2022,00350  Munkkivuori - Niemenmäki (Helsinki),Kerrostalo kaksiot,5421,00350
+2022,00350  Munkkivuori - Niemenmäki (Helsinki),Kerrostalo kolmiot+,5574,00350
+2022,00360  Pajamäki (Helsinki),Kerrostalo yksiöt,5508,00360
+2022,00360  Pajamäki (Helsinki),Kerrostalo kaksiot,4494,00360
+2022,00360  Pajamäki (Helsinki),Kerrostalo kolmiot+,4134,00360
+2022,00370  Reimarla (Helsinki),Kerrostalo yksiöt,3851,00370
+2022,00370  Reimarla (Helsinki),Kerrostalo kaksiot,4000,00370
+2022,00370  Reimarla (Helsinki),Kerrostalo kolmiot+,3351,00370
+2022,00380  Pitäjänmäen yritysalue (Helsinki),Kerrostalo yksiöt,5813,00380
+2022,00380  Pitäjänmäen yritysalue (Helsinki),Kerrostalo kaksiot,5628,00380
+2022,00380  Pitäjänmäen yritysalue (Helsinki),Kerrostalo kolmiot+,5518,00380
+2022,00390  Konala (Helsinki),Kerrostalo yksiöt,4602,00390
+2022,00390  Konala (Helsinki),Kerrostalo kaksiot,3787,00390
+2022,00390  Konala (Helsinki),Kerrostalo kolmiot+,3686,00390
+2022,00390  Konala (Helsinki),Rivitalot yhteensä,3602,00390
+2022,00400  Pohjois-Haaga (Helsinki),Kerrostalo yksiöt,5556,00400
+2022,00400  Pohjois-Haaga (Helsinki),Kerrostalo kaksiot,4683,00400
+2022,00400  Pohjois-Haaga (Helsinki),Kerrostalo kolmiot+,4441,00400
+2022,00410  Malminkartano (Helsinki),Kerrostalo yksiöt,4273,00410
+2022,00410  Malminkartano (Helsinki),Kerrostalo kaksiot,3185,00410
+2022,00410  Malminkartano (Helsinki),Kerrostalo kolmiot+,2669,00410
+2022,00410  Malminkartano (Helsinki),Rivitalot yhteensä,3364,00410
+2022,00420  Kannelmäki (Helsinki),Kerrostalo yksiöt,4352,00420
+2022,00420  Kannelmäki (Helsinki),Kerrostalo kaksiot,3314,00420
+2022,00420  Kannelmäki (Helsinki),Kerrostalo kolmiot+,3001,00420
+2022,00420  Kannelmäki (Helsinki),Rivitalot yhteensä,2997,00420
+2022,00430  Maununneva - Kuninkaantammi (Helsinki),Kerrostalo kaksiot,4736,00430
+2022,00430  Maununneva - Kuninkaantammi (Helsinki),Kerrostalo kolmiot+,3852,00430
+2022,00430  Maununneva - Kuninkaantammi (Helsinki),Rivitalot yhteensä,3938,00430
+2022,00440  Lassila (Helsinki),Kerrostalo yksiöt,4588,00440
+2022,00440  Lassila (Helsinki),Kerrostalo kaksiot,3800,00440
+2022,00440  Lassila (Helsinki),Kerrostalo kolmiot+,3695,00440
+2022,00500  Sörnäinen - Harju (Helsinki),Kerrostalo yksiöt,7116,00500
+2022,00500  Sörnäinen - Harju (Helsinki),Kerrostalo kaksiot,6513,00500
+2022,00500  Sörnäinen - Harju (Helsinki),Kerrostalo kolmiot+,6317,00500
+2022,00510  Alppila - Vallila (Helsinki),Kerrostalo yksiöt,7077,00510
+2022,00510  Alppila - Vallila (Helsinki),Kerrostalo kaksiot,6667,00510
+2022,00510  Alppila - Vallila (Helsinki),Kerrostalo kolmiot+,6791,00510
+2022,00520  Itä- ja Keski-Pasila (Helsinki),Kerrostalo yksiöt,6680,00520
+2022,00520  Itä- ja Keski-Pasila (Helsinki),Kerrostalo kaksiot,6444,00520
+2022,00520  Itä- ja Keski-Pasila (Helsinki),Kerrostalo kolmiot+,5755,00520
+2022,00530  Kallio (Helsinki),Kerrostalo yksiöt,7145,00530
+2022,00530  Kallio (Helsinki),Kerrostalo kaksiot,6485,00530
+2022,00530  Kallio (Helsinki),Kerrostalo kolmiot+,6324,00530
+2022,00540  Kalasatama - Sompasaari (Helsinki),Kerrostalo yksiöt,8321,00540
+2022,00540  Kalasatama - Sompasaari (Helsinki),Kerrostalo kaksiot,8796,00540
+2022,00540  Kalasatama - Sompasaari (Helsinki),Kerrostalo kolmiot+,7779,00540
+2022,00550  Vallila - Hermanni (Helsinki),Kerrostalo yksiöt,6673,00550
+2022,00550  Vallila - Hermanni (Helsinki),Kerrostalo kaksiot,5936,00550
+2022,00550  Vallila - Hermanni (Helsinki),Kerrostalo kolmiot+,6168,00550
+2022,00560  Toukola - Kumpula - Vanhakaupunki (Helsinki),Kerrostalo yksiöt,6490,00560
+2022,00560  Toukola - Kumpula - Vanhakaupunki (Helsinki),Kerrostalo kaksiot,6263,00560
+2022,00560  Toukola - Kumpula - Vanhakaupunki (Helsinki),Kerrostalo kolmiot+,6400,00560
+2022,00560  Toukola - Kumpula - Vanhakaupunki (Helsinki),Rivitalot yhteensä,6081,00560
+2022,00570  Kulosaari (Helsinki),Kerrostalo yksiöt,7233,00570
+2022,00570  Kulosaari (Helsinki),Kerrostalo kaksiot,6863,00570
+2022,00570  Kulosaari (Helsinki),Kerrostalo kolmiot+,6073,00570
+2022,00570  Kulosaari (Helsinki),Rivitalot yhteensä,7326,00570
+2022,00580  Kalasatama - Kyläsaari (Helsinki),Kerrostalo yksiöt,9561,00580
+2022,00580  Kalasatama - Kyläsaari (Helsinki),Kerrostalo kaksiot,8540,00580
+2022,00580  Kalasatama - Kyläsaari (Helsinki),Kerrostalo kolmiot+,7639,00580
+2022,00590  Kruunuvuorenranta (Helsinki),Kerrostalo kolmiot+,5748,00590
+2022,00600  Koskela (Helsinki),Kerrostalo yksiöt,4840,00600
+2022,00600  Koskela (Helsinki),Kerrostalo kaksiot,4099,00600
+2022,00600  Koskela (Helsinki),Kerrostalo kolmiot+,2979,00600
+2022,00610  Käpylä (Helsinki),Kerrostalo yksiöt,5988,00610
+2022,00610  Käpylä (Helsinki),Kerrostalo kaksiot,5912,00610
+2022,00610  Käpylä (Helsinki),Kerrostalo kolmiot+,5639,00610
+2022,00610  Käpylä (Helsinki),Rivitalot yhteensä,8310,00610
+2022,00620  Metsälä - Etelä-Oulunkylä (Helsinki),Kerrostalo kaksiot,4659,00620
+2022,00620  Metsälä - Etelä-Oulunkylä (Helsinki),Kerrostalo kolmiot+,4408,00620
+2022,00620  Metsälä - Etelä-Oulunkylä (Helsinki),Rivitalot yhteensä,4345,00620
+2022,00630  Maunula (Helsinki),Kerrostalo yksiöt,5157,00630
+2022,00630  Maunula (Helsinki),Kerrostalo kaksiot,4144,00630
+2022,00630  Maunula (Helsinki),Kerrostalo kolmiot+,3745,00630
+2022,00630  Maunula (Helsinki),Rivitalot yhteensä,5086,00630
+2022,00640  Oulunkylä - Patola (Helsinki),Kerrostalo yksiöt,5068,00640
+2022,00640  Oulunkylä - Patola (Helsinki),Kerrostalo kaksiot,3655,00640
+2022,00640  Oulunkylä - Patola (Helsinki),Kerrostalo kolmiot+,3775,00640
+2022,00640  Oulunkylä - Patola (Helsinki),Rivitalot yhteensä,4213,00640
+2022,00650  Veräjämäki (Helsinki),Kerrostalo kaksiot,4139,00650
+2022,00650  Veräjämäki (Helsinki),Kerrostalo kolmiot+,3580,00650
+2022,00650  Veräjämäki (Helsinki),Rivitalot yhteensä,4659,00650
+2022,00660  Länsi-Pakila (Helsinki),Rivitalot yhteensä,4319,00660
+2022,00670  Paloheinä (Helsinki),Rivitalot yhteensä,4393,00670
+2022,00680  Itä-Pakila (Helsinki),Rivitalot yhteensä,4055,00680
+2022,00690  Torpparinmäki (Helsinki),Rivitalot yhteensä,3782,00690
+2022,00700  Malmi (Helsinki),Kerrostalo yksiöt,4354,00700
+2022,00700  Malmi (Helsinki),Kerrostalo kaksiot,3396,00700
+2022,00700  Malmi (Helsinki),Kerrostalo kolmiot+,2932,00700
+2022,00700  Malmi (Helsinki),Rivitalot yhteensä,3565,00700
+2022,00710  Pihlajamäki - Viikinmäki (Helsinki),Kerrostalo yksiöt,4179,00710
+2022,00710  Pihlajamäki - Viikinmäki (Helsinki),Kerrostalo kaksiot,2957,00710
+2022,00710  Pihlajamäki - Viikinmäki (Helsinki),Kerrostalo kolmiot+,2680,00710
+2022,00710  Pihlajamäki - Viikinmäki (Helsinki),Rivitalot yhteensä,3586,00710
+2022,00720  Pukinmäki (Helsinki),Kerrostalo yksiöt,4201,00720
+2022,00720  Pukinmäki (Helsinki),Kerrostalo kaksiot,3422,00720
+2022,00720  Pukinmäki (Helsinki),Kerrostalo kolmiot+,3155,00720
+2022,00720  Pukinmäki (Helsinki),Rivitalot yhteensä,3391,00720
+2022,00730  Tapanila (Helsinki),Kerrostalo yksiöt,4617,00730
+2022,00730  Tapanila (Helsinki),Kerrostalo kaksiot,3663,00730
+2022,00730  Tapanila (Helsinki),Kerrostalo kolmiot+,3695,00730
+2022,00730  Tapanila (Helsinki),Rivitalot yhteensä,3750,00730
+2022,00740  Siltamäki (Helsinki),Kerrostalo yksiöt,3576,00740
+2022,00740  Siltamäki (Helsinki),Kerrostalo kaksiot,2626,00740
+2022,00740  Siltamäki (Helsinki),Kerrostalo kolmiot+,2587,00740
+2022,00740  Siltamäki (Helsinki),Rivitalot yhteensä,3180,00740
+2022,00750  Tapulikaupunki (Helsinki),Kerrostalo kaksiot,2331,00750
+2022,00750  Tapulikaupunki (Helsinki),Kerrostalo kolmiot+,1955,00750
+2022,00750  Tapulikaupunki (Helsinki),Rivitalot yhteensä,3295,00750
+2022,00760  Puistola - Heikinlaakso (Helsinki),Rivitalot yhteensä,3203,00760
+2022,00770  Jakomäki - Alppikylä (Helsinki),Kerrostalo kaksiot,2113,00770
+2022,00770  Jakomäki - Alppikylä (Helsinki),Kerrostalo kolmiot+,2193,00770
+2022,00770  Jakomäki - Alppikylä (Helsinki),Rivitalot yhteensä,3829,00770
+2022,00780  Tapaninvainio (Helsinki),Kerrostalo kaksiot,3579,00780
+2022,00780  Tapaninvainio (Helsinki),Kerrostalo kolmiot+,3186,00780
+2022,00780  Tapaninvainio (Helsinki),Rivitalot yhteensä,3602,00780
+2022,00790  Viikki (Helsinki),Kerrostalo kaksiot,5036,00790
+2022,00790  Viikki (Helsinki),Kerrostalo kolmiot+,4654,00790
+2022,00790  Viikki (Helsinki),Rivitalot yhteensä,4940,00790
+2022,00800  Länsi-Herttoniemi (Helsinki),Kerrostalo yksiöt,5945,00800
+2022,00800  Länsi-Herttoniemi (Helsinki),Kerrostalo kaksiot,5648,00800
+2022,00800  Länsi-Herttoniemi (Helsinki),Kerrostalo kolmiot+,5302,00800
+2022,00810  Herttoniemenranta (Helsinki),Kerrostalo yksiöt,5932,00810
+2022,00810  Herttoniemenranta (Helsinki),Kerrostalo kaksiot,5856,00810
+2022,00810  Herttoniemenranta (Helsinki),Kerrostalo kolmiot+,5954,00810
+2022,00820  Roihuvuori (Helsinki),Kerrostalo yksiöt,5269,00820
+2022,00820  Roihuvuori (Helsinki),Kerrostalo kaksiot,4700,00820
+2022,00820  Roihuvuori (Helsinki),Kerrostalo kolmiot+,4399,00820
+2022,00830  Tammisalo (Helsinki),Kerrostalo kaksiot,4213,00830
+2022,00830  Tammisalo (Helsinki),Rivitalot yhteensä,4309,00830
+2022,00840  Yliskylä (Helsinki),Kerrostalo yksiöt,5051,00840
+2022,00840  Yliskylä (Helsinki),Kerrostalo kaksiot,4268,00840
+2022,00840  Yliskylä (Helsinki),Kerrostalo kolmiot+,4142,00840
+2022,00840  Yliskylä (Helsinki),Rivitalot yhteensä,4257,00840
+2022,00850  Jollas (Helsinki),Rivitalot yhteensä,4302,00850
+2022,00870  Gunillanmäki - Hevossalmi (Helsinki),Kerrostalo yksiöt,4090,00870
+2022,00870  Gunillanmäki - Hevossalmi (Helsinki),Kerrostalo kaksiot,3477,00870
+2022,00870  Gunillanmäki - Hevossalmi (Helsinki),Kerrostalo kolmiot+,3121,00870
+2022,00870  Gunillanmäki - Hevossalmi (Helsinki),Rivitalot yhteensä,3809,00870
+2022,00900  Puotinharju (Helsinki),Kerrostalo yksiöt,3867,00900
+2022,00900  Puotinharju (Helsinki),Kerrostalo kaksiot,3090,00900
+2022,00900  Puotinharju (Helsinki),Kerrostalo kolmiot+,2788,00900
+2022,00910  Puotila (Helsinki),Kerrostalo yksiöt,4636,00910
+2022,00910  Puotila (Helsinki),Kerrostalo kaksiot,3768,00910
+2022,00910  Puotila (Helsinki),Kerrostalo kolmiot+,3578,00910
+2022,00910  Puotila (Helsinki),Rivitalot yhteensä,3884,00910
+2022,00920  Myllypuro (Helsinki),Kerrostalo kaksiot,3390,00920
+2022,00920  Myllypuro (Helsinki),Kerrostalo kolmiot+,2907,00920
+2022,00920  Myllypuro (Helsinki),Rivitalot yhteensä,3541,00920
+2022,00930  Itäkeskus - Marjaniemi (Helsinki),Kerrostalo kaksiot,2803,00930
+2022,00930  Itäkeskus - Marjaniemi (Helsinki),Kerrostalo kolmiot+,3234,00930
+2022,00930  Itäkeskus - Marjaniemi (Helsinki),Rivitalot yhteensä,3999,00930
+2022,00940  Kontula - Vesala - Kivikko (Helsinki),Kerrostalo yksiöt,4429,00940
+2022,00940  Kontula - Vesala - Kivikko (Helsinki),Kerrostalo kaksiot,2749,00940
+2022,00940  Kontula - Vesala - Kivikko (Helsinki),Kerrostalo kolmiot+,2399,00940
+2022,00940  Kontula - Vesala - Kivikko (Helsinki),Rivitalot yhteensä,3003,00940
+2022,00950  Vartioharju (Helsinki),Kerrostalo yksiöt,4846,00950
+2022,00950  Vartioharju (Helsinki),Kerrostalo kaksiot,3772,00950
+2022,00950  Vartioharju (Helsinki),Kerrostalo kolmiot+,3744,00950
+2022,00950  Vartioharju (Helsinki),Rivitalot yhteensä,3680,00950
+2022,00960  Pohjois-Vuosaari (Helsinki),Kerrostalo yksiöt,3650,00960
+2022,00960  Pohjois-Vuosaari (Helsinki),Kerrostalo kaksiot,2935,00960
+2022,00960  Pohjois-Vuosaari (Helsinki),Kerrostalo kolmiot+,2729,00960
+2022,00960  Pohjois-Vuosaari (Helsinki),Rivitalot yhteensä,3429,00960
+2022,00970  Mellunmäki (Helsinki),Kerrostalo yksiöt,3528,00970
+2022,00970  Mellunmäki (Helsinki),Kerrostalo kaksiot,2996,00970
+2022,00970  Mellunmäki (Helsinki),Kerrostalo kolmiot+,3004,00970
+2022,00970  Mellunmäki (Helsinki),Rivitalot yhteensä,3460,00970
+2022,00980  Etelä-Vuosaari (Helsinki),Kerrostalo yksiöt,3924,00980
+2022,00980  Etelä-Vuosaari (Helsinki),Kerrostalo kaksiot,3411,00980
+2022,00980  Etelä-Vuosaari (Helsinki),Kerrostalo kolmiot+,3241,00980
+2022,00980  Etelä-Vuosaari (Helsinki),Rivitalot yhteensä,3380,00980
+2022,00990  Aurinkolahti (Helsinki),Kerrostalo yksiöt,5775,00990
+2022,00990  Aurinkolahti (Helsinki),Kerrostalo kaksiot,5252,00990
+2022,00990  Aurinkolahti (Helsinki),Kerrostalo kolmiot+,4867,00990
+2022,00990  Aurinkolahti (Helsinki),Rivitalot yhteensä,4073,00990
+2023,00100  Helsinki keskusta - Etu-Töölö (Helsinki),Kerrostalo yksiöt,8018,00100
+2023,00100  Helsinki keskusta - Etu-Töölö (Helsinki),Kerrostalo kaksiot,7682,00100
+2023,00100  Helsinki keskusta - Etu-Töölö (Helsinki),Kerrostalo kolmiot+,7594,00100
+2023,00120  Punavuori - Bulevardi (Helsinki),Kerrostalo yksiöt,8028,00120
+2023,00120  Punavuori - Bulevardi (Helsinki),Kerrostalo kaksiot,7613,00120
+2023,00120  Punavuori - Bulevardi (Helsinki),Kerrostalo kolmiot+,8018,00120
+2023,00130  Kaartinkaupunki (Helsinki),Kerrostalo yksiöt,8648,00130
+2023,00130  Kaartinkaupunki (Helsinki),Kerrostalo kaksiot,7744,00130
+2023,00130  Kaartinkaupunki (Helsinki),Kerrostalo kolmiot+,9153,00130
+2023,00140  Kaivopuisto - Ullanlinna (Helsinki),Kerrostalo yksiöt,8144,00140
+2023,00140  Kaivopuisto - Ullanlinna (Helsinki),Kerrostalo kaksiot,8347,00140
+2023,00140  Kaivopuisto - Ullanlinna (Helsinki),Kerrostalo kolmiot+,9829,00140
+2023,00150  Punavuori - Eira - Hernesaari (Helsinki),Kerrostalo yksiöt,8218,00150
+2023,00150  Punavuori - Eira - Hernesaari (Helsinki),Kerrostalo kaksiot,7744,00150
+2023,00150  Punavuori - Eira - Hernesaari (Helsinki),Kerrostalo kolmiot+,8889,00150
+2023,00160  Katajanokka (Helsinki),Kerrostalo yksiöt,7788,00160
+2023,00160  Katajanokka (Helsinki),Kerrostalo kaksiot,8852,00160
+2023,00160  Katajanokka (Helsinki),Kerrostalo kolmiot+,7711,00160
+2023,00170  Kruununhaka (Helsinki),Kerrostalo yksiöt,8221,00170
+2023,00170  Kruununhaka (Helsinki),Kerrostalo kaksiot,7570,00170
+2023,00170  Kruununhaka (Helsinki),Kerrostalo kolmiot+,7285,00170
+2023,00180  Kamppi - Ruoholahti (Helsinki),Kerrostalo yksiöt,7639,00180
+2023,00180  Kamppi - Ruoholahti (Helsinki),Kerrostalo kaksiot,7120,00180
+2023,00180  Kamppi - Ruoholahti (Helsinki),Kerrostalo kolmiot+,7546,00180
+2023,00200  Pohjois-Lauttasaari (Helsinki),Kerrostalo yksiöt,6632,00200
+2023,00200  Pohjois-Lauttasaari (Helsinki),Kerrostalo kaksiot,6392,00200
+2023,00200  Pohjois-Lauttasaari (Helsinki),Kerrostalo kolmiot+,6699,00200
+2023,00200  Pohjois-Lauttasaari (Helsinki),Rivitalot yhteensä,7503,00200
+2023,00210  Vattuniemi (Helsinki),Kerrostalo yksiöt,6517,00210
+2023,00210  Vattuniemi (Helsinki),Kerrostalo kaksiot,6389,00210
+2023,00210  Vattuniemi (Helsinki),Kerrostalo kolmiot+,6738,00210
+2023,00220  Jätkäsaari (Helsinki),Kerrostalo kaksiot,7308,00220
+2023,00220  Jätkäsaari (Helsinki),Kerrostalo kolmiot+,8058,00220
+2023,00240  Länsi-Pasila (Helsinki),Kerrostalo kaksiot,4808,00240
+2023,00240  Länsi-Pasila (Helsinki),Kerrostalo kolmiot+,4979,00240
+2023,00250  Taka-Töölö (Helsinki),Kerrostalo yksiöt,7368,00250
+2023,00250  Taka-Töölö (Helsinki),Kerrostalo kaksiot,6531,00250
+2023,00250  Taka-Töölö (Helsinki),Kerrostalo kolmiot+,6600,00250
+2023,00260  Keski-Töölö (Helsinki),Kerrostalo yksiöt,7269,00260
+2023,00260  Keski-Töölö (Helsinki),Kerrostalo kaksiot,7546,00260
+2023,00260  Keski-Töölö (Helsinki),Kerrostalo kolmiot+,7138,00260
+2023,00270  Pohjois-Meilahti (Helsinki),Kerrostalo yksiöt,7001,00270
+2023,00270  Pohjois-Meilahti (Helsinki),Kerrostalo kaksiot,6046,00270
+2023,00270  Pohjois-Meilahti (Helsinki),Kerrostalo kolmiot+,5905,00270
+2023,00280  Ruskeasuo (Helsinki),Kerrostalo yksiöt,6346,00280
+2023,00280  Ruskeasuo (Helsinki),Kerrostalo kaksiot,5544,00280
+2023,00280  Ruskeasuo (Helsinki),Kerrostalo kolmiot+,5481,00280
+2023,00300  Pikku Huopalahti (Helsinki),Kerrostalo yksiöt,5258,00300
+2023,00300  Pikku Huopalahti (Helsinki),Kerrostalo kaksiot,4951,00300
+2023,00300  Pikku Huopalahti (Helsinki),Kerrostalo kolmiot+,4126,00300
+2023,00310  Kivihaka (Helsinki),Kerrostalo yksiöt,5439,00310
+2023,00310  Kivihaka (Helsinki),Kerrostalo kolmiot+,4131,00310
+2023,00320  Etelä-Haaga (Helsinki),Kerrostalo yksiöt,5738,00320
+2023,00320  Etelä-Haaga (Helsinki),Kerrostalo kaksiot,5076,00320
+2023,00320  Etelä-Haaga (Helsinki),Kerrostalo kolmiot+,4996,00320
+2023,00330  Munkkiniemi (Helsinki),Kerrostalo yksiöt,6360,00330
+2023,00330  Munkkiniemi (Helsinki),Kerrostalo kaksiot,6496,00330
+2023,00330  Munkkiniemi (Helsinki),Kerrostalo kolmiot+,6797,00330
+2023,00340  Kuusisaari - Lehtisaari (Helsinki),Kerrostalo kolmiot+,3943,00340
+2023,00340  Kuusisaari - Lehtisaari (Helsinki),Rivitalot yhteensä,4930,00340
+2023,00350  Munkkivuori - Niemenmäki (Helsinki),Kerrostalo yksiöt,5456,00350
+2023,00350  Munkkivuori - Niemenmäki (Helsinki),Kerrostalo kaksiot,4940,00350
+2023,00350  Munkkivuori - Niemenmäki (Helsinki),Kerrostalo kolmiot+,4945,00350
+2023,00360  Pajamäki (Helsinki),Kerrostalo yksiöt,4662,00360
+2023,00360  Pajamäki (Helsinki),Kerrostalo kaksiot,4190,00360
+2023,00360  Pajamäki (Helsinki),Kerrostalo kolmiot+,3993,00360
+2023,00370  Reimarla (Helsinki),Kerrostalo kaksiot,3718,00370
+2023,00370  Reimarla (Helsinki),Kerrostalo kolmiot+,3282,00370
+2023,00370  Reimarla (Helsinki),Rivitalot yhteensä,2976,00370
+2023,00380  Pitäjänmäen yritysalue (Helsinki),Kerrostalo kaksiot,4995,00380
+2023,00380  Pitäjänmäen yritysalue (Helsinki),Kerrostalo kolmiot+,5655,00380
+2023,00390  Konala (Helsinki),Kerrostalo yksiöt,4290,00390
+2023,00390  Konala (Helsinki),Kerrostalo kaksiot,3676,00390
+2023,00390  Konala (Helsinki),Kerrostalo kolmiot+,3386,00390
+2023,00390  Konala (Helsinki),Rivitalot yhteensä,3308,00390
+2023,00400  Pohjois-Haaga (Helsinki),Kerrostalo yksiöt,5189,00400
+2023,00400  Pohjois-Haaga (Helsinki),Kerrostalo kaksiot,4396,00400
+2023,00400  Pohjois-Haaga (Helsinki),Kerrostalo kolmiot+,4460,00400
+2023,00410  Malminkartano (Helsinki),Kerrostalo yksiöt,3537,00410
+2023,00410  Malminkartano (Helsinki),Kerrostalo kaksiot,2795,00410
+2023,00410  Malminkartano (Helsinki),Kerrostalo kolmiot+,2577,00410
+2023,00410  Malminkartano (Helsinki),Rivitalot yhteensä,3900,00410
+2023,00420  Kannelmäki (Helsinki),Kerrostalo yksiöt,3758,00420
+2023,00420  Kannelmäki (Helsinki),Kerrostalo kaksiot,3135,00420
+2023,00420  Kannelmäki (Helsinki),Kerrostalo kolmiot+,2771,00420
+2023,00420  Kannelmäki (Helsinki),Rivitalot yhteensä,2042,00420
+2023,00430  Maununneva - Kuninkaantammi (Helsinki),Kerrostalo kaksiot,4114,00430
+2023,00430  Maununneva - Kuninkaantammi (Helsinki),Kerrostalo kolmiot+,3836,00430
+2023,00430  Maununneva - Kuninkaantammi (Helsinki),Rivitalot yhteensä,3940,00430
+2023,00440  Lassila (Helsinki),Kerrostalo yksiöt,3871,00440
+2023,00440  Lassila (Helsinki),Kerrostalo kaksiot,3416,00440
+2023,00440  Lassila (Helsinki),Kerrostalo kolmiot+,3197,00440
+2023,00500  Sörnäinen - Harju (Helsinki),Kerrostalo yksiöt,6095,00500
+2023,00500  Sörnäinen - Harju (Helsinki),Kerrostalo kaksiot,5493,00500
+2023,00500  Sörnäinen - Harju (Helsinki),Kerrostalo kolmiot+,5989,00500
+2023,00510  Alppila - Vallila (Helsinki),Kerrostalo yksiöt,6279,00510
+2023,00510  Alppila - Vallila (Helsinki),Kerrostalo kaksiot,5710,00510
+2023,00510  Alppila - Vallila (Helsinki),Kerrostalo kolmiot+,6263,00510
+2023,00520  Itä- ja Keski-Pasila (Helsinki),Kerrostalo yksiöt,6002,00520
+2023,00520  Itä- ja Keski-Pasila (Helsinki),Kerrostalo kaksiot,6010,00520
+2023,00520  Itä- ja Keski-Pasila (Helsinki),Kerrostalo kolmiot+,5598,00520
+2023,00530  Kallio (Helsinki),Kerrostalo yksiöt,6554,00530
+2023,00530  Kallio (Helsinki),Kerrostalo kaksiot,5921,00530
+2023,00530  Kallio (Helsinki),Kerrostalo kolmiot+,5905,00530
+2023,00540  Kalasatama - Sompasaari (Helsinki),Kerrostalo kaksiot,8224,00540
+2023,00540  Kalasatama - Sompasaari (Helsinki),Kerrostalo kolmiot+,7705,00540
+2023,00550  Vallila - Hermanni (Helsinki),Kerrostalo yksiöt,5754,00550
+2023,00550  Vallila - Hermanni (Helsinki),Kerrostalo kaksiot,5647,00550
+2023,00550  Vallila - Hermanni (Helsinki),Kerrostalo kolmiot+,5672,00550
+2023,00560  Toukola - Kumpula - Vanhakaupunki (Helsinki),Kerrostalo yksiöt,5909,00560
+2023,00560  Toukola - Kumpula - Vanhakaupunki (Helsinki),Kerrostalo kaksiot,5882,00560
+2023,00560  Toukola - Kumpula - Vanhakaupunki (Helsinki),Kerrostalo kolmiot+,5827,00560
+2023,00560  Toukola - Kumpula - Vanhakaupunki (Helsinki),Rivitalot yhteensä,6177,00560
+2023,00570  Kulosaari (Helsinki),Kerrostalo yksiöt,6637,00570
+2023,00570  Kulosaari (Helsinki),Kerrostalo kaksiot,5585,00570
+2023,00570  Kulosaari (Helsinki),Kerrostalo kolmiot+,5551,00570
+2023,00570  Kulosaari (Helsinki),Rivitalot yhteensä,5566,00570
+2023,00580  Kalasatama - Kyläsaari (Helsinki),Kerrostalo yksiöt,8776,00580
+2023,00580  Kalasatama - Kyläsaari (Helsinki),Kerrostalo kaksiot,8155,00580
+2023,00580  Kalasatama - Kyläsaari (Helsinki),Kerrostalo kolmiot+,7163,00580
+2023,00590  Kruunuvuorenranta (Helsinki),Kerrostalo kaksiot,5408,00590
+2023,00590  Kruunuvuorenranta (Helsinki),Kerrostalo kolmiot+,5435,00590
+2023,00600  Koskela (Helsinki),Kerrostalo kaksiot,3614,00600
+2023,00600  Koskela (Helsinki),Kerrostalo kolmiot+,3092,00600
+2023,00610  Käpylä (Helsinki),Kerrostalo yksiöt,5525,00610
+2023,00610  Käpylä (Helsinki),Kerrostalo kaksiot,5294,00610
+2023,00610  Käpylä (Helsinki),Kerrostalo kolmiot+,5240,00610
+2023,00610  Käpylä (Helsinki),Rivitalot yhteensä,6451,00610
+2023,00620  Metsälä - Etelä-Oulunkylä (Helsinki),Kerrostalo kaksiot,3820,00620
+2023,00620  Metsälä - Etelä-Oulunkylä (Helsinki),Kerrostalo kolmiot+,4204,00620
+2023,00620  Metsälä - Etelä-Oulunkylä (Helsinki),Rivitalot yhteensä,3609,00620
+2023,00630  Maunula (Helsinki),Kerrostalo yksiöt,4598,00630
+2023,00630  Maunula (Helsinki),Kerrostalo kaksiot,3935,00630
+2023,00630  Maunula (Helsinki),Kerrostalo kolmiot+,3818,00630
+2023,00630  Maunula (Helsinki),Rivitalot yhteensä,5147,00630
+2023,00640  Oulunkylä - Patola (Helsinki),Kerrostalo yksiöt,4174,00640
+2023,00640  Oulunkylä - Patola (Helsinki),Kerrostalo kaksiot,3701,00640
+2023,00640  Oulunkylä - Patola (Helsinki),Kerrostalo kolmiot+,3477,00640
+2023,00640  Oulunkylä - Patola (Helsinki),Rivitalot yhteensä,4158,00640
+2023,00650  Veräjämäki (Helsinki),Kerrostalo kaksiot,3772,00650
+2023,00650  Veräjämäki (Helsinki),Kerrostalo kolmiot+,3404,00650
+2023,00650  Veräjämäki (Helsinki),Rivitalot yhteensä,4399,00650
+2023,00660  Länsi-Pakila (Helsinki),Rivitalot yhteensä,4048,00660
+2023,00670  Paloheinä (Helsinki),Rivitalot yhteensä,3852,00670
+2023,00680  Itä-Pakila (Helsinki),Rivitalot yhteensä,4060,00680
+2023,00690  Torpparinmäki (Helsinki),Rivitalot yhteensä,3282,00690
+2023,00700  Malmi (Helsinki),Kerrostalo yksiöt,4012,00700
+2023,00700  Malmi (Helsinki),Kerrostalo kaksiot,3135,00700
+2023,00700  Malmi (Helsinki),Kerrostalo kolmiot+,2650,00700
+2023,00700  Malmi (Helsinki),Rivitalot yhteensä,3593,00700
+2023,00710  Pihlajamäki - Viikinmäki (Helsinki),Kerrostalo yksiöt,4301,00710
+2023,00710  Pihlajamäki - Viikinmäki (Helsinki),Kerrostalo kaksiot,3074,00710
+2023,00710  Pihlajamäki - Viikinmäki (Helsinki),Kerrostalo kolmiot+,2574,00710
+2023,00710  Pihlajamäki - Viikinmäki (Helsinki),Rivitalot yhteensä,3167,00710
+2023,00720  Pukinmäki (Helsinki),Kerrostalo yksiöt,4146,00720
+2023,00720  Pukinmäki (Helsinki),Kerrostalo kaksiot,3029,00720
+2023,00720  Pukinmäki (Helsinki),Kerrostalo kolmiot+,2995,00720
+2023,00720  Pukinmäki (Helsinki),Rivitalot yhteensä,3279,00720
+2023,00730  Tapanila (Helsinki),Kerrostalo yksiöt,4691,00730
+2023,00730  Tapanila (Helsinki),Kerrostalo kaksiot,2962,00730
+2023,00730  Tapanila (Helsinki),Kerrostalo kolmiot+,3092,00730
+2023,00730  Tapanila (Helsinki),Rivitalot yhteensä,3532,00730
+2023,00740  Siltamäki (Helsinki),Kerrostalo yksiöt,3636,00740
+2023,00740  Siltamäki (Helsinki),Kerrostalo kaksiot,2381,00740
+2023,00740  Siltamäki (Helsinki),Kerrostalo kolmiot+,2375,00740
+2023,00740  Siltamäki (Helsinki),Rivitalot yhteensä,3205,00740
+2023,00750  Tapulikaupunki (Helsinki),Kerrostalo kaksiot,2271,00750
+2023,00750  Tapulikaupunki (Helsinki),Kerrostalo kolmiot+,1968,00750
+2023,00750  Tapulikaupunki (Helsinki),Rivitalot yhteensä,2830,00750
+2023,00760  Puistola - Heikinlaakso (Helsinki),Kerrostalo kolmiot+,2498,00760
+2023,00760  Puistola - Heikinlaakso (Helsinki),Rivitalot yhteensä,2931,00760
+2023,00770  Jakomäki - Alppikylä (Helsinki),Kerrostalo kaksiot,2552,00770
+2023,00770  Jakomäki - Alppikylä (Helsinki),Kerrostalo kolmiot+,2223,00770
+2023,00770  Jakomäki - Alppikylä (Helsinki),Rivitalot yhteensä,3454,00770
+2023,00780  Tapaninvainio (Helsinki),Kerrostalo kaksiot,3175,00780
+2023,00780  Tapaninvainio (Helsinki),Kerrostalo kolmiot+,2769,00780
+2023,00780  Tapaninvainio (Helsinki),Rivitalot yhteensä,3429,00780
+2023,00790  Viikki (Helsinki),Kerrostalo kaksiot,4461,00790
+2023,00790  Viikki (Helsinki),Kerrostalo kolmiot+,4241,00790
+2023,00790  Viikki (Helsinki),Rivitalot yhteensä,4572,00790
+2023,00800  Länsi-Herttoniemi (Helsinki),Kerrostalo yksiöt,5663,00800
+2023,00800  Länsi-Herttoniemi (Helsinki),Kerrostalo kaksiot,4858,00800
+2023,00800  Länsi-Herttoniemi (Helsinki),Kerrostalo kolmiot+,5215,00800
+2023,00810  Herttoniemenranta (Helsinki),Kerrostalo kaksiot,5502,00810
+2023,00810  Herttoniemenranta (Helsinki),Kerrostalo kolmiot+,5325,00810
+2023,00820  Roihuvuori (Helsinki),Kerrostalo yksiöt,4461,00820
+2023,00820  Roihuvuori (Helsinki),Kerrostalo kaksiot,3976,00820
+2023,00820  Roihuvuori (Helsinki),Kerrostalo kolmiot+,4052,00820
+2023,00830  Tammisalo (Helsinki),Rivitalot yhteensä,4489,00830
+2023,00840  Yliskylä (Helsinki),Kerrostalo yksiöt,4710,00840
+2023,00840  Yliskylä (Helsinki),Kerrostalo kaksiot,4034,00840
+2023,00840  Yliskylä (Helsinki),Kerrostalo kolmiot+,3513,00840
+2023,00840  Yliskylä (Helsinki),Rivitalot yhteensä,3894,00840
+2023,00850  Jollas (Helsinki),Rivitalot yhteensä,4316,00850
+2023,00870  Gunillanmäki - Hevossalmi (Helsinki),Kerrostalo kaksiot,3062,00870
+2023,00870  Gunillanmäki - Hevossalmi (Helsinki),Kerrostalo kolmiot+,3904,00870
+2023,00870  Gunillanmäki - Hevossalmi (Helsinki),Rivitalot yhteensä,4576,00870
+2023,00900  Puotinharju (Helsinki),Kerrostalo yksiöt,3560,00900
+2023,00900  Puotinharju (Helsinki),Kerrostalo kaksiot,2954,00900
+2023,00900  Puotinharju (Helsinki),Kerrostalo kolmiot+,2568,00900
+2023,00900  Puotinharju (Helsinki),Rivitalot yhteensä,2835,00900
+2023,00910  Puotila (Helsinki),Kerrostalo yksiöt,3985,00910
+2023,00910  Puotila (Helsinki),Kerrostalo kaksiot,3527,00910
+2023,00910  Puotila (Helsinki),Kerrostalo kolmiot+,3269,00910
+2023,00920  Myllypuro (Helsinki),Kerrostalo kaksiot,2856,00920
+2023,00920  Myllypuro (Helsinki),Kerrostalo kolmiot+,2844,00920
+2023,00920  Myllypuro (Helsinki),Rivitalot yhteensä,3618,00920
+2023,00930  Itäkeskus - Marjaniemi (Helsinki),Kerrostalo kaksiot,2767,00930
+2023,00930  Itäkeskus - Marjaniemi (Helsinki),Kerrostalo kolmiot+,2229,00930
+2023,00930  Itäkeskus - Marjaniemi (Helsinki),Rivitalot yhteensä,4196,00930
+2023,00940  Kontula - Vesala - Kivikko (Helsinki),Kerrostalo yksiöt,3463,00940
+2023,00940  Kontula - Vesala - Kivikko (Helsinki),Kerrostalo kaksiot,2495,00940
+2023,00940  Kontula - Vesala - Kivikko (Helsinki),Kerrostalo kolmiot+,2250,00940
+2023,00940  Kontula - Vesala - Kivikko (Helsinki),Rivitalot yhteensä,2495,00940
+2023,00950  Vartioharju (Helsinki),Kerrostalo yksiöt,3787,00950
+2023,00950  Vartioharju (Helsinki),Kerrostalo kaksiot,3446,00950
+2023,00950  Vartioharju (Helsinki),Rivitalot yhteensä,3682,00950
+2023,00960  Pohjois-Vuosaari (Helsinki),Kerrostalo yksiöt,3505,00960
+2023,00960  Pohjois-Vuosaari (Helsinki),Kerrostalo kaksiot,2812,00960
+2023,00960  Pohjois-Vuosaari (Helsinki),Kerrostalo kolmiot+,2510,00960
+2023,00960  Pohjois-Vuosaari (Helsinki),Rivitalot yhteensä,3045,00960
+2023,00970  Mellunmäki (Helsinki),Kerrostalo yksiöt,3098,00970
+2023,00970  Mellunmäki (Helsinki),Kerrostalo kaksiot,2483,00970
+2023,00970  Mellunmäki (Helsinki),Kerrostalo kolmiot+,2386,00970
+2023,00970  Mellunmäki (Helsinki),Rivitalot yhteensä,3246,00970
+2023,00980  Etelä-Vuosaari (Helsinki),Kerrostalo yksiöt,3890,00980
+2023,00980  Etelä-Vuosaari (Helsinki),Kerrostalo kaksiot,3093,00980
+2023,00980  Etelä-Vuosaari (Helsinki),Kerrostalo kolmiot+,3142,00980
+2023,00980  Etelä-Vuosaari (Helsinki),Rivitalot yhteensä,3332,00980
+2023,00990  Aurinkolahti (Helsinki),Kerrostalo yksiöt,5258,00990
+2023,00990  Aurinkolahti (Helsinki),Kerrostalo kaksiot,4854,00990
+2023,00990  Aurinkolahti (Helsinki),Kerrostalo kolmiot+,4661,00990
+2024,00100  Helsinki keskusta - Etu-Töölö (Helsinki),Kerrostalo yksiöt,7812,00100
+2024,00100  Helsinki keskusta - Etu-Töölö (Helsinki),Kerrostalo kaksiot,7263,00100
+2024,00100  Helsinki keskusta - Etu-Töölö (Helsinki),Kerrostalo kolmiot+,7240,00100
+2024,00120  Punavuori - Bulevardi (Helsinki),Kerrostalo yksiöt,8614,00120
+2024,00120  Punavuori - Bulevardi (Helsinki),Kerrostalo kaksiot,7919,00120
+2024,00120  Punavuori - Bulevardi (Helsinki),Kerrostalo kolmiot+,7873,00120
+2024,00130  Kaartinkaupunki (Helsinki),Kerrostalo yksiöt,8604,00130
+2024,00130  Kaartinkaupunki (Helsinki),Kerrostalo kolmiot+,8128,00130
+2024,00140  Kaivopuisto - Ullanlinna (Helsinki),Kerrostalo yksiöt,8031,00140
+2024,00140  Kaivopuisto - Ullanlinna (Helsinki),Kerrostalo kaksiot,7928,00140
+2024,00140  Kaivopuisto - Ullanlinna (Helsinki),Kerrostalo kolmiot+,8944,00140
+2024,00150  Punavuori - Eira - Hernesaari (Helsinki),Kerrostalo yksiöt,7850,00150
+2024,00150  Punavuori - Eira - Hernesaari (Helsinki),Kerrostalo kaksiot,7893,00150
+2024,00150  Punavuori - Eira - Hernesaari (Helsinki),Kerrostalo kolmiot+,9275,00150
+2024,00160  Katajanokka (Helsinki),Kerrostalo yksiöt,8065,00160
+2024,00160  Katajanokka (Helsinki),Kerrostalo kaksiot,6265,00160
+2024,00160  Katajanokka (Helsinki),Kerrostalo kolmiot+,7427,00160
+2024,00170  Kruununhaka (Helsinki),Kerrostalo yksiöt,7927,00170
+2024,00170  Kruununhaka (Helsinki),Kerrostalo kaksiot,7321,00170
+2024,00170  Kruununhaka (Helsinki),Kerrostalo kolmiot+,7297,00170
+2024,00180  Kamppi - Ruoholahti (Helsinki),Kerrostalo yksiöt,7376,00180
+2024,00180  Kamppi - Ruoholahti (Helsinki),Kerrostalo kaksiot,6870,00180
+2024,00180  Kamppi - Ruoholahti (Helsinki),Kerrostalo kolmiot+,6431,00180
+2024,00200  Pohjois-Lauttasaari (Helsinki),Kerrostalo yksiöt,6467,00200
+2024,00200  Pohjois-Lauttasaari (Helsinki),Kerrostalo kaksiot,6115,00200
+2024,00200  Pohjois-Lauttasaari (Helsinki),Kerrostalo kolmiot+,6276,00200
+2024,00200  Pohjois-Lauttasaari (Helsinki),Rivitalot yhteensä,7119,00200
+2024,00210  Vattuniemi (Helsinki),Kerrostalo yksiöt,6616,00210
+2024,00210  Vattuniemi (Helsinki),Kerrostalo kaksiot,6253,00210
+2024,00210  Vattuniemi (Helsinki),Kerrostalo kolmiot+,6729,00210
+2024,00220  Jätkäsaari (Helsinki),Kerrostalo yksiöt,8146,00220
+2024,00220  Jätkäsaari (Helsinki),Kerrostalo kaksiot,7748,00220
+2024,00220  Jätkäsaari (Helsinki),Kerrostalo kolmiot+,6651,00220
+2024,00240  Länsi-Pasila (Helsinki),Kerrostalo yksiöt,5969,00240
+2024,00240  Länsi-Pasila (Helsinki),Kerrostalo kaksiot,4668,00240
+2024,00240  Länsi-Pasila (Helsinki),Kerrostalo kolmiot+,5010,00240
+2024,00250  Taka-Töölö (Helsinki),Kerrostalo yksiöt,6899,00250
+2024,00250  Taka-Töölö (Helsinki),Kerrostalo kaksiot,6687,00250
+2024,00250  Taka-Töölö (Helsinki),Kerrostalo kolmiot+,6336,00250
+2024,00260  Keski-Töölö (Helsinki),Kerrostalo yksiöt,7091,00260
+2024,00260  Keski-Töölö (Helsinki),Kerrostalo kaksiot,7426,00260
+2024,00260  Keski-Töölö (Helsinki),Kerrostalo kolmiot+,7780,00260
+2024,00270  Pohjois-Meilahti (Helsinki),Kerrostalo yksiöt,6386,00270
+2024,00270  Pohjois-Meilahti (Helsinki),Kerrostalo kaksiot,5429,00270
+2024,00270  Pohjois-Meilahti (Helsinki),Kerrostalo kolmiot+,5559,00270
+2024,00280  Ruskeasuo (Helsinki),Kerrostalo kaksiot,5480,00280
+2024,00280  Ruskeasuo (Helsinki),Kerrostalo kolmiot+,5582,00280
+2024,00300  Pikku Huopalahti (Helsinki),Kerrostalo yksiöt,5321,00300
+2024,00300  Pikku Huopalahti (Helsinki),Kerrostalo kaksiot,4650,00300
+2024,00300  Pikku Huopalahti (Helsinki),Kerrostalo kolmiot+,4633,00300
+2024,00310  Kivihaka (Helsinki),Kerrostalo kaksiot,4125,00310
+2024,00320  Etelä-Haaga (Helsinki),Kerrostalo yksiöt,5342,00320
+2024,00320  Etelä-Haaga (Helsinki),Kerrostalo kaksiot,4955,00320
+2024,00320  Etelä-Haaga (Helsinki),Kerrostalo kolmiot+,4928,00320
+2024,00330  Munkkiniemi (Helsinki),Kerrostalo yksiöt,6485,00330
+2024,00330  Munkkiniemi (Helsinki),Kerrostalo kaksiot,6139,00330
+2024,00330  Munkkiniemi (Helsinki),Kerrostalo kolmiot+,6406,00330
+2024,00330  Munkkiniemi (Helsinki),Rivitalot yhteensä,7341,00330
+2024,00340  Kuusisaari - Lehtisaari (Helsinki),Kerrostalo kolmiot+,4442,00340
+2024,00340  Kuusisaari - Lehtisaari (Helsinki),Rivitalot yhteensä,4381,00340
+2024,00350  Munkkivuori - Niemenmäki (Helsinki),Kerrostalo yksiöt,4908,00350
+2024,00350  Munkkivuori - Niemenmäki (Helsinki),Kerrostalo kaksiot,4689,00350
+2024,00350  Munkkivuori - Niemenmäki (Helsinki),Kerrostalo kolmiot+,4703,00350
+2024,00360  Pajamäki (Helsinki),Kerrostalo kaksiot,3837,00360
+2024,00360  Pajamäki (Helsinki),Kerrostalo kolmiot+,3810,00360
+2024,00370  Reimarla (Helsinki),Kerrostalo yksiöt,3753,00370
+2024,00370  Reimarla (Helsinki),Kerrostalo kaksiot,3564,00370
+2024,00370  Reimarla (Helsinki),Kerrostalo kolmiot+,2827,00370
+2024,00370  Reimarla (Helsinki),Rivitalot yhteensä,3084,00370
+2024,00380  Pitäjänmäen yritysalue (Helsinki),Kerrostalo kaksiot,5375,00380
+2024,00380  Pitäjänmäen yritysalue (Helsinki),Kerrostalo kolmiot+,5049,00380
+2024,00390  Konala (Helsinki),Kerrostalo yksiöt,4094,00390
+2024,00390  Konala (Helsinki),Kerrostalo kaksiot,3338,00390
+2024,00390  Konala (Helsinki),Kerrostalo kolmiot+,3321,00390
+2024,00390  Konala (Helsinki),Rivitalot yhteensä,3203,00390
+2024,00400  Pohjois-Haaga (Helsinki),Kerrostalo yksiöt,4668,00400
+2024,00400  Pohjois-Haaga (Helsinki),Kerrostalo kaksiot,3939,00400
+2024,00400  Pohjois-Haaga (Helsinki),Kerrostalo kolmiot+,4175,00400
+2024,00410  Malminkartano (Helsinki),Kerrostalo kaksiot,2494,00410
+2024,00410  Malminkartano (Helsinki),Kerrostalo kolmiot+,2572,00410
+2024,00410  Malminkartano (Helsinki),Rivitalot yhteensä,3800,00410
+2024,00420  Kannelmäki (Helsinki),Kerrostalo yksiöt,3751,00420
+2024,00420  Kannelmäki (Helsinki),Kerrostalo kaksiot,2939,00420
+2024,00420  Kannelmäki (Helsinki),Kerrostalo kolmiot+,2667,00420
+2024,00420  Kannelmäki (Helsinki),Rivitalot yhteensä,2657,00420
+2024,00430  Maununneva - Kuninkaantammi (Helsinki),Kerrostalo kolmiot+,4149,00430
+2024,00430  Maununneva - Kuninkaantammi (Helsinki),Rivitalot yhteensä,3396,00430
+2024,00440  Lassila (Helsinki),Kerrostalo yksiöt,4416,00440
+2024,00440  Lassila (Helsinki),Kerrostalo kaksiot,3316,00440
+2024,00440  Lassila (Helsinki),Kerrostalo kolmiot+,3061,00440
+2024,00500  Sörnäinen - Harju (Helsinki),Kerrostalo yksiöt,6009,00500
+2024,00500  Sörnäinen - Harju (Helsinki),Kerrostalo kaksiot,5283,00500
+2024,00500  Sörnäinen - Harju (Helsinki),Kerrostalo kolmiot+,5291,00500
+2024,00510  Alppila - Vallila (Helsinki),Kerrostalo yksiöt,6141,00510
+2024,00510  Alppila - Vallila (Helsinki),Kerrostalo kaksiot,5470,00510
+2024,00510  Alppila - Vallila (Helsinki),Kerrostalo kolmiot+,5981,00510
+2024,00520  Itä- ja Keski-Pasila (Helsinki),Kerrostalo yksiöt,6382,00520
+2024,00520  Itä- ja Keski-Pasila (Helsinki),Kerrostalo kaksiot,5187,00520
+2024,00520  Itä- ja Keski-Pasila (Helsinki),Kerrostalo kolmiot+,5445,00520
+2024,00530  Kallio (Helsinki),Kerrostalo yksiöt,6188,00530
+2024,00530  Kallio (Helsinki),Kerrostalo kaksiot,5591,00530
+2024,00530  Kallio (Helsinki),Kerrostalo kolmiot+,5582,00530
+2024,00540  Kalasatama - Sompasaari (Helsinki),Kerrostalo yksiöt,9009,00540
+2024,00540  Kalasatama - Sompasaari (Helsinki),Kerrostalo kaksiot,7497,00540
+2024,00540  Kalasatama - Sompasaari (Helsinki),Kerrostalo kolmiot+,7811,00540
+2024,00550  Vallila - Hermanni (Helsinki),Kerrostalo yksiöt,6006,00550
+2024,00550  Vallila - Hermanni (Helsinki),Kerrostalo kaksiot,5377,00550
+2024,00550  Vallila - Hermanni (Helsinki),Kerrostalo kolmiot+,5363,00550
+2024,00560  Toukola - Kumpula - Vanhakaupunki (Helsinki),Kerrostalo yksiöt,5763,00560
+2024,00560  Toukola - Kumpula - Vanhakaupunki (Helsinki),Kerrostalo kaksiot,5467,00560
+2024,00560  Toukola - Kumpula - Vanhakaupunki (Helsinki),Kerrostalo kolmiot+,5758,00560
+2024,00570  Kulosaari (Helsinki),Kerrostalo yksiöt,5767,00570
+2024,00570  Kulosaari (Helsinki),Kerrostalo kaksiot,5359,00570
+2024,00570  Kulosaari (Helsinki),Kerrostalo kolmiot+,5288,00570
+2024,00570  Kulosaari (Helsinki),Rivitalot yhteensä,6408,00570
+2024,00580  Kalasatama - Kyläsaari (Helsinki),Kerrostalo yksiöt,8845,00580
+2024,00580  Kalasatama - Kyläsaari (Helsinki),Kerrostalo kaksiot,8206,00580
+2024,00580  Kalasatama - Kyläsaari (Helsinki),Kerrostalo kolmiot+,7594,00580
+2024,00590  Kruunuvuorenranta (Helsinki),Kerrostalo kaksiot,6036,00590
+2024,00590  Kruunuvuorenranta (Helsinki),Kerrostalo kolmiot+,6705,00590
+2024,00600  Koskela (Helsinki),Kerrostalo kolmiot+,2757,00600
+2024,00610  Käpylä (Helsinki),Kerrostalo yksiöt,5826,00610
+2024,00610  Käpylä (Helsinki),Kerrostalo kaksiot,5198,00610
+2024,00610  Käpylä (Helsinki),Kerrostalo kolmiot+,5069,00610
+2024,00610  Käpylä (Helsinki),Rivitalot yhteensä,6718,00610
+2024,00620  Metsälä - Etelä-Oulunkylä (Helsinki),Kerrostalo kaksiot,3747,00620
+2024,00620  Metsälä - Etelä-Oulunkylä (Helsinki),Kerrostalo kolmiot+,4130,00620
+2024,00620  Metsälä - Etelä-Oulunkylä (Helsinki),Rivitalot yhteensä,3536,00620
+2024,00630  Maunula (Helsinki),Kerrostalo yksiöt,4240,00630
+2024,00630  Maunula (Helsinki),Kerrostalo kaksiot,3638,00630
+2024,00630  Maunula (Helsinki),Kerrostalo kolmiot+,3574,00630
+2024,00630  Maunula (Helsinki),Rivitalot yhteensä,4650,00630
+2024,00640  Oulunkylä - Patola (Helsinki),Kerrostalo yksiöt,4142,00640
+2024,00640  Oulunkylä - Patola (Helsinki),Kerrostalo kaksiot,3359,00640
+2024,00640  Oulunkylä - Patola (Helsinki),Kerrostalo kolmiot+,3480,00640
+2024,00640  Oulunkylä - Patola (Helsinki),Rivitalot yhteensä,3784,00640
+2024,00650  Veräjämäki (Helsinki),Kerrostalo kolmiot+,4204,00650
+2024,00650  Veräjämäki (Helsinki),Rivitalot yhteensä,3560,00650
+2024,00660  Länsi-Pakila (Helsinki),Rivitalot yhteensä,3752,00660
+2024,00670  Paloheinä (Helsinki),Rivitalot yhteensä,3917,00670
+2024,00680  Itä-Pakila (Helsinki),Rivitalot yhteensä,3806,00680
+2024,00690  Torpparinmäki (Helsinki),Rivitalot yhteensä,3052,00690
+2024,00700  Malmi (Helsinki),Kerrostalo yksiöt,3585,00700
+2024,00700  Malmi (Helsinki),Kerrostalo kaksiot,3033,00700
+2024,00700  Malmi (Helsinki),Kerrostalo kolmiot+,2764,00700
+2024,00700  Malmi (Helsinki),Rivitalot yhteensä,3093,00700
+2024,00710  Pihlajamäki - Viikinmäki (Helsinki),Kerrostalo yksiöt,3345,00710
+2024,00710  Pihlajamäki - Viikinmäki (Helsinki),Kerrostalo kaksiot,2701,00710
+2024,00710  Pihlajamäki - Viikinmäki (Helsinki),Kerrostalo kolmiot+,2133,00710
+2024,00710  Pihlajamäki - Viikinmäki (Helsinki),Rivitalot yhteensä,3950,00710
+2024,00720  Pukinmäki (Helsinki),Kerrostalo yksiöt,4074,00720
+2024,00720  Pukinmäki (Helsinki),Kerrostalo kaksiot,2792,00720
+2024,00720  Pukinmäki (Helsinki),Kerrostalo kolmiot+,2897,00720
+2024,00720  Pukinmäki (Helsinki),Rivitalot yhteensä,3191,00720
+2024,00730  Tapanila (Helsinki),Kerrostalo yksiöt,3998,00730
+2024,00730  Tapanila (Helsinki),Kerrostalo kaksiot,3366,00730
+2024,00730  Tapanila (Helsinki),Kerrostalo kolmiot+,3326,00730
+2024,00730  Tapanila (Helsinki),Rivitalot yhteensä,3435,00730
+2024,00740  Siltamäki (Helsinki),Kerrostalo kaksiot,2188,00740
+2024,00740  Siltamäki (Helsinki),Kerrostalo kolmiot+,2114,00740
+2024,00740  Siltamäki (Helsinki),Rivitalot yhteensä,2958,00740
+2024,00750  Tapulikaupunki (Helsinki),Kerrostalo kaksiot,2104,00750
+2024,00750  Tapulikaupunki (Helsinki),Kerrostalo kolmiot+,1909,00750
+2024,00750  Tapulikaupunki (Helsinki),Rivitalot yhteensä,2993,00750
+2024,00760  Puistola - Heikinlaakso (Helsinki),Kerrostalo kaksiot,1878,00760
+2024,00760  Puistola - Heikinlaakso (Helsinki),Rivitalot yhteensä,2771,00760
+2024,00770  Jakomäki - Alppikylä (Helsinki),Kerrostalo yksiöt,1957,00770
+2024,00770  Jakomäki - Alppikylä (Helsinki),Kerrostalo kaksiot,1558,00770
+2024,00770  Jakomäki - Alppikylä (Helsinki),Kerrostalo kolmiot+,2137,00770
+2024,00770  Jakomäki - Alppikylä (Helsinki),Rivitalot yhteensä,3461,00770
+2024,00780  Tapaninvainio (Helsinki),Kerrostalo yksiöt,3464,00780
+2024,00780  Tapaninvainio (Helsinki),Kerrostalo kaksiot,2996,00780
+2024,00780  Tapaninvainio (Helsinki),Kerrostalo kolmiot+,2629,00780
+2024,00780  Tapaninvainio (Helsinki),Rivitalot yhteensä,3279,00780
+2024,00790  Viikki (Helsinki),Kerrostalo kaksiot,4185,00790
+2024,00790  Viikki (Helsinki),Kerrostalo kolmiot+,4019,00790
+2024,00790  Viikki (Helsinki),Rivitalot yhteensä,4260,00790
+2024,00800  Länsi-Herttoniemi (Helsinki),Kerrostalo yksiöt,5248,00800
+2024,00800  Länsi-Herttoniemi (Helsinki),Kerrostalo kaksiot,4874,00800
+2024,00800  Länsi-Herttoniemi (Helsinki),Kerrostalo kolmiot+,5139,00800
+2024,00800  Länsi-Herttoniemi (Helsinki),Rivitalot yhteensä,6012,00800
+2024,00810  Herttoniemenranta (Helsinki),Kerrostalo kaksiot,5391,00810
+2024,00810  Herttoniemenranta (Helsinki),Kerrostalo kolmiot+,4793,00810
+2024,00820  Roihuvuori (Helsinki),Kerrostalo yksiöt,4428,00820
+2024,00820  Roihuvuori (Helsinki),Kerrostalo kaksiot,3845,00820
+2024,00820  Roihuvuori (Helsinki),Kerrostalo kolmiot+,3789,00820
+2024,00830  Tammisalo (Helsinki),Rivitalot yhteensä,4090,00830
+2024,00840  Yliskylä (Helsinki),Kerrostalo yksiöt,4404,00840
+2024,00840  Yliskylä (Helsinki),Kerrostalo kaksiot,3820,00840
+2024,00840  Yliskylä (Helsinki),Kerrostalo kolmiot+,3432,00840
+2024,00840  Yliskylä (Helsinki),Rivitalot yhteensä,3538,00840
+2024,00850  Jollas (Helsinki),Rivitalot yhteensä,4072,00850
+2024,00870  Gunillanmäki - Hevossalmi (Helsinki),Kerrostalo kolmiot+,3123,00870
+2024,00870  Gunillanmäki - Hevossalmi (Helsinki),Rivitalot yhteensä,3768,00870
+2024,00900  Puotinharju (Helsinki),Kerrostalo kaksiot,3091,00900
+2024,00900  Puotinharju (Helsinki),Kerrostalo kolmiot+,2423,00900
+2024,00910  Puotila (Helsinki),Kerrostalo yksiöt,4061,00910
+2024,00910  Puotila (Helsinki),Kerrostalo kaksiot,3079,00910
+2024,00910  Puotila (Helsinki),Kerrostalo kolmiot+,3206,00910
+2024,00920  Myllypuro (Helsinki),Kerrostalo yksiöt,3742,00920
+2024,00920  Myllypuro (Helsinki),Kerrostalo kaksiot,2703,00920
+2024,00920  Myllypuro (Helsinki),Kerrostalo kolmiot+,2591,00920
+2024,00920  Myllypuro (Helsinki),Rivitalot yhteensä,3474,00920
+2024,00930  Itäkeskus - Marjaniemi (Helsinki),Kerrostalo kaksiot,2604,00930
+2024,00930  Itäkeskus - Marjaniemi (Helsinki),Kerrostalo kolmiot+,2398,00930
+2024,00930  Itäkeskus - Marjaniemi (Helsinki),Rivitalot yhteensä,4077,00930
+2024,00940  Kontula - Vesala - Kivikko (Helsinki),Kerrostalo yksiöt,3125,00940
+2024,00940  Kontula - Vesala - Kivikko (Helsinki),Kerrostalo kaksiot,2205,00940
+2024,00940  Kontula - Vesala - Kivikko (Helsinki),Kerrostalo kolmiot+,2062,00940
+2024,00940  Kontula - Vesala - Kivikko (Helsinki),Rivitalot yhteensä,2579,00940
+2024,00950  Vartioharju (Helsinki),Kerrostalo kaksiot,3327,00950
+2024,00950  Vartioharju (Helsinki),Kerrostalo kolmiot+,3492,00950
+2024,00950  Vartioharju (Helsinki),Rivitalot yhteensä,3489,00950
+2024,00960  Pohjois-Vuosaari (Helsinki),Kerrostalo yksiöt,3006,00960
+2024,00960  Pohjois-Vuosaari (Helsinki),Kerrostalo kaksiot,2440,00960
+2024,00960  Pohjois-Vuosaari (Helsinki),Kerrostalo kolmiot+,2559,00960
+2024,00960  Pohjois-Vuosaari (Helsinki),Rivitalot yhteensä,3065,00960
+2024,00970  Mellunmäki (Helsinki),Kerrostalo yksiöt,2647,00970
+2024,00970  Mellunmäki (Helsinki),Kerrostalo kaksiot,2347,00970
+2024,00970  Mellunmäki (Helsinki),Kerrostalo kolmiot+,1983,00970
+2024,00970  Mellunmäki (Helsinki),Rivitalot yhteensä,2953,00970
+2024,00980  Etelä-Vuosaari (Helsinki),Kerrostalo yksiöt,3345,00980
+2024,00980  Etelä-Vuosaari (Helsinki),Kerrostalo kaksiot,3058,00980
+2024,00980  Etelä-Vuosaari (Helsinki),Kerrostalo kolmiot+,2744,00980
+2024,00980  Etelä-Vuosaari (Helsinki),Rivitalot yhteensä,3456,00980
+2024,00990  Aurinkolahti (Helsinki),Kerrostalo yksiöt,4943,00990
+2024,00990  Aurinkolahti (Helsinki),Kerrostalo kaksiot,4589,00990
+2024,00990  Aurinkolahti (Helsinki),Kerrostalo kolmiot+,4503,00990
+2025,00100  Helsinki keskusta - Etu-Töölö (Helsinki),Kerrostalo yksiöt,7371,00100
+2025,00100  Helsinki keskusta - Etu-Töölö (Helsinki),Kerrostalo kaksiot,7254,00100
+2025,00100  Helsinki keskusta - Etu-Töölö (Helsinki),Kerrostalo kolmiot+,7353,00100
+2025,00120  Punavuori - Bulevardi (Helsinki),Kerrostalo yksiöt,7851,00120
+2025,00120  Punavuori - Bulevardi (Helsinki),Kerrostalo kaksiot,8066,00120
+2025,00120  Punavuori - Bulevardi (Helsinki),Kerrostalo kolmiot+,8886,00120
+2025,00130  Kaartinkaupunki (Helsinki),Kerrostalo yksiöt,7877,00130
+2025,00130  Kaartinkaupunki (Helsinki),Kerrostalo kaksiot,7546,00130
+2025,00130  Kaartinkaupunki (Helsinki),Kerrostalo kolmiot+,7684,00130
+2025,00140  Kaivopuisto - Ullanlinna (Helsinki),Kerrostalo yksiöt,8002,00140
+2025,00140  Kaivopuisto - Ullanlinna (Helsinki),Kerrostalo kaksiot,8129,00140
+2025,00140  Kaivopuisto - Ullanlinna (Helsinki),Kerrostalo kolmiot+,9653,00140
+2025,00150  Punavuori - Eira - Hernesaari (Helsinki),Kerrostalo yksiöt,7796,00150
+2025,00150  Punavuori - Eira - Hernesaari (Helsinki),Kerrostalo kaksiot,8047,00150
+2025,00150  Punavuori - Eira - Hernesaari (Helsinki),Kerrostalo kolmiot+,8852,00150
+2025,00160  Katajanokka (Helsinki),Kerrostalo yksiöt,7497,00160
+2025,00160  Katajanokka (Helsinki),Kerrostalo kaksiot,7425,00160
+2025,00160  Katajanokka (Helsinki),Kerrostalo kolmiot+,7288,00160
+2025,00170  Kruununhaka (Helsinki),Kerrostalo yksiöt,7344,00170
+2025,00170  Kruununhaka (Helsinki),Kerrostalo kaksiot,7399,00170
+2025,00170  Kruununhaka (Helsinki),Kerrostalo kolmiot+,7149,00170
+2025,00180  Kamppi - Ruoholahti (Helsinki),Kerrostalo yksiöt,7157,00180
+2025,00180  Kamppi - Ruoholahti (Helsinki),Kerrostalo kaksiot,6493,00180
+2025,00180  Kamppi - Ruoholahti (Helsinki),Kerrostalo kolmiot+,6655,00180
+2025,00200  Pohjois-Lauttasaari (Helsinki),Kerrostalo yksiöt,6449,00200
+2025,00200  Pohjois-Lauttasaari (Helsinki),Kerrostalo kaksiot,6017,00200
+2025,00200  Pohjois-Lauttasaari (Helsinki),Kerrostalo kolmiot+,6444,00200
+2025,00200  Pohjois-Lauttasaari (Helsinki),Rivitalot yhteensä,7948,00200
+2025,00210  Vattuniemi (Helsinki),Kerrostalo yksiöt,5981,00210
+2025,00210  Vattuniemi (Helsinki),Kerrostalo kaksiot,5918,00210
+2025,00210  Vattuniemi (Helsinki),Kerrostalo kolmiot+,6664,00210
+2025,00220  Jätkäsaari (Helsinki),Kerrostalo yksiöt,7090,00220
+2025,00220  Jätkäsaari (Helsinki),Kerrostalo kaksiot,7549,00220
+2025,00220  Jätkäsaari (Helsinki),Kerrostalo kolmiot+,7077,00220
+2025,00240  Länsi-Pasila (Helsinki),Kerrostalo yksiöt,5011,00240
+2025,00240  Länsi-Pasila (Helsinki),Kerrostalo kaksiot,4514,00240
+2025,00240  Länsi-Pasila (Helsinki),Kerrostalo kolmiot+,4051,00240
+2025,00250  Taka-Töölö (Helsinki),Kerrostalo yksiöt,6758,00250
+2025,00250  Taka-Töölö (Helsinki),Kerrostalo kaksiot,6207,00250
+2025,00250  Taka-Töölö (Helsinki),Kerrostalo kolmiot+,6250,00250
+2025,00260  Keski-Töölö (Helsinki),Kerrostalo yksiöt,6638,00260
+2025,00260  Keski-Töölö (Helsinki),Kerrostalo kaksiot,7062,00260
+2025,00260  Keski-Töölö (Helsinki),Kerrostalo kolmiot+,7486,00260
+2025,00270  Pohjois-Meilahti (Helsinki),Kerrostalo yksiöt,5811,00270
+2025,00270  Pohjois-Meilahti (Helsinki),Kerrostalo kaksiot,5546,00270
+2025,00270  Pohjois-Meilahti (Helsinki),Kerrostalo kolmiot+,5653,00270
+2025,00280  Ruskeasuo (Helsinki),Kerrostalo yksiöt,5490,00280
+2025,00280  Ruskeasuo (Helsinki),Kerrostalo kaksiot,5299,00280
+2025,00280  Ruskeasuo (Helsinki),Kerrostalo kolmiot+,4864,00280
+2025,00300  Pikku Huopalahti (Helsinki),Kerrostalo yksiöt,4745,00300
+2025,00300  Pikku Huopalahti (Helsinki),Kerrostalo kaksiot,4490,00300
+2025,00300  Pikku Huopalahti (Helsinki),Kerrostalo kolmiot+,4468,00300
+2025,00310  Kivihaka (Helsinki),Kerrostalo kolmiot+,3982,00310
+2025,00320  Etelä-Haaga (Helsinki),Kerrostalo yksiöt,5004,00320
+2025,00320  Etelä-Haaga (Helsinki),Kerrostalo kaksiot,4948,00320
+2025,00320  Etelä-Haaga (Helsinki),Kerrostalo kolmiot+,5029,00320
+2025,00330  Munkkiniemi (Helsinki),Kerrostalo yksiöt,6752,00330
+2025,00330  Munkkiniemi (Helsinki),Kerrostalo kaksiot,6111,00330
+2025,00330  Munkkiniemi (Helsinki),Kerrostalo kolmiot+,6358,00330
+2025,00340  Kuusisaari - Lehtisaari (Helsinki),Kerrostalo kaksiot,3520,00340
+2025,00340  Kuusisaari - Lehtisaari (Helsinki),Kerrostalo kolmiot+,3173,00340
+2025,00340  Kuusisaari - Lehtisaari (Helsinki),Rivitalot yhteensä,4805,00340
+2025,00350  Munkkivuori - Niemenmäki (Helsinki),Kerrostalo yksiöt,4668,00350
+2025,00350  Munkkivuori - Niemenmäki (Helsinki),Kerrostalo kaksiot,4475,00350
+2025,00350  Munkkivuori - Niemenmäki (Helsinki),Kerrostalo kolmiot+,4748,00350
+2025,00360  Pajamäki (Helsinki),Kerrostalo yksiöt,4183,00360
+2025,00360  Pajamäki (Helsinki),Kerrostalo kaksiot,3966,00360
+2025,00360  Pajamäki (Helsinki),Kerrostalo kolmiot+,3664,00360
+2025,00370  Reimarla (Helsinki),Kerrostalo kaksiot,3257,00370
+2025,00370  Reimarla (Helsinki),Kerrostalo kolmiot+,3311,00370
+2025,00370  Reimarla (Helsinki),Rivitalot yhteensä,3241,00370
+2025,00380  Pitäjänmäen yritysalue (Helsinki),Kerrostalo kaksiot,4377,00380
+2025,00380  Pitäjänmäen yritysalue (Helsinki),Kerrostalo kolmiot+,4733,00380
+2025,00390  Konala (Helsinki),Kerrostalo yksiöt,3434,00390
+2025,00390  Konala (Helsinki),Kerrostalo kaksiot,3120,00390
+2025,00390  Konala (Helsinki),Kerrostalo kolmiot+,3470,00390
+2025,00390  Konala (Helsinki),Rivitalot yhteensä,2824,00390
+2025,00400  Pohjois-Haaga (Helsinki),Kerrostalo yksiöt,4662,00400
+2025,00400  Pohjois-Haaga (Helsinki),Kerrostalo kaksiot,4167,00400
+2025,00400  Pohjois-Haaga (Helsinki),Kerrostalo kolmiot+,3872,00400
+2025,00410  Malminkartano (Helsinki),Kerrostalo yksiöt,2907,00410
+2025,00410  Malminkartano (Helsinki),Kerrostalo kaksiot,2085,00410
+2025,00410  Malminkartano (Helsinki),Kerrostalo kolmiot+,2229,00410
+2025,00410  Malminkartano (Helsinki),Rivitalot yhteensä,3243,00410
+2025,00420  Kannelmäki (Helsinki),Kerrostalo yksiöt,3763,00420
+2025,00420  Kannelmäki (Helsinki),Kerrostalo kaksiot,2985,00420
+2025,00420  Kannelmäki (Helsinki),Kerrostalo kolmiot+,2681,00420
+2025,00420  Kannelmäki (Helsinki),Rivitalot yhteensä,2775,00420
+2025,00430  Maununneva - Kuninkaantammi (Helsinki),Kerrostalo kaksiot,4074,00430
+2025,00430  Maununneva - Kuninkaantammi (Helsinki),Kerrostalo kolmiot+,3780,00430
+2025,00430  Maununneva - Kuninkaantammi (Helsinki),Rivitalot yhteensä,3358,00430
+2025,00440  Lassila (Helsinki),Kerrostalo yksiöt,3820,00440
+2025,00440  Lassila (Helsinki),Kerrostalo kaksiot,3405,00440
+2025,00440  Lassila (Helsinki),Kerrostalo kolmiot+,3043,00440
+2025,00500  Sörnäinen - Harju (Helsinki),Kerrostalo yksiöt,5302,00500
+2025,00500  Sörnäinen - Harju (Helsinki),Kerrostalo kaksiot,5173,00500
+2025,00500  Sörnäinen - Harju (Helsinki),Kerrostalo kolmiot+,5032,00500
+2025,00510  Alppila - Vallila (Helsinki),Kerrostalo yksiöt,5490,00510
+2025,00510  Alppila - Vallila (Helsinki),Kerrostalo kaksiot,5369,00510
+2025,00510  Alppila - Vallila (Helsinki),Kerrostalo kolmiot+,5676,00510
+2025,00520  Itä- ja Keski-Pasila (Helsinki),Kerrostalo yksiöt,6210,00520
+2025,00520  Itä- ja Keski-Pasila (Helsinki),Kerrostalo kaksiot,5651,00520
+2025,00520  Itä- ja Keski-Pasila (Helsinki),Kerrostalo kolmiot+,5190,00520
+2025,00530  Kallio (Helsinki),Kerrostalo yksiöt,5743,00530
+2025,00530  Kallio (Helsinki),Kerrostalo kaksiot,5470,00530
+2025,00530  Kallio (Helsinki),Kerrostalo kolmiot+,5817,00530
+2025,00540  Kalasatama - Sompasaari (Helsinki),Kerrostalo yksiöt,9156,00540
+2025,00540  Kalasatama - Sompasaari (Helsinki),Kerrostalo kaksiot,7966,00540
+2025,00540  Kalasatama - Sompasaari (Helsinki),Kerrostalo kolmiot+,7160,00540
+2025,00550  Vallila - Hermanni (Helsinki),Kerrostalo yksiöt,5525,00550
+2025,00550  Vallila - Hermanni (Helsinki),Kerrostalo kaksiot,5148,00550
+2025,00550  Vallila - Hermanni (Helsinki),Kerrostalo kolmiot+,5333,00550
+2025,00560  Toukola - Kumpula - Vanhakaupunki (Helsinki),Kerrostalo yksiöt,5584,00560
+2025,00560  Toukola - Kumpula - Vanhakaupunki (Helsinki),Kerrostalo kaksiot,5387,00560
+2025,00560  Toukola - Kumpula - Vanhakaupunki (Helsinki),Kerrostalo kolmiot+,5354,00560
+2025,00570  Kulosaari (Helsinki),Kerrostalo yksiöt,5747,00570
+2025,00570  Kulosaari (Helsinki),Kerrostalo kaksiot,5380,00570
+2025,00570  Kulosaari (Helsinki),Kerrostalo kolmiot+,5209,00570
+2025,00570  Kulosaari (Helsinki),Rivitalot yhteensä,5744,00570
+2025,00580  Kalasatama - Kyläsaari (Helsinki),Kerrostalo yksiöt,7939,00580
+2025,00580  Kalasatama - Kyläsaari (Helsinki),Kerrostalo kaksiot,7066,00580
+2025,00580  Kalasatama - Kyläsaari (Helsinki),Kerrostalo kolmiot+,7455,00580
+2025,00590  Kruunuvuorenranta (Helsinki),Kerrostalo kolmiot+,5199,00590
+2025,00600  Koskela (Helsinki),Kerrostalo yksiöt,4140,00600
+2025,00600  Koskela (Helsinki),Kerrostalo kaksiot,3586,00600
+2025,00600  Koskela (Helsinki),Kerrostalo kolmiot+,2803,00600
+2025,00610  Käpylä (Helsinki),Kerrostalo yksiöt,4665,00610
+2025,00610  Käpylä (Helsinki),Kerrostalo kaksiot,4879,00610
+2025,00610  Käpylä (Helsinki),Kerrostalo kolmiot+,5085,00610
+2025,00610  Käpylä (Helsinki),Rivitalot yhteensä,6665,00610
+2025,00620  Metsälä - Etelä-Oulunkylä (Helsinki),Kerrostalo kaksiot,3717,00620
+2025,00620  Metsälä - Etelä-Oulunkylä (Helsinki),Kerrostalo kolmiot+,3820,00620
+2025,00620  Metsälä - Etelä-Oulunkylä (Helsinki),Rivitalot yhteensä,4013,00620
+2025,00630  Maunula (Helsinki),Kerrostalo yksiöt,3995,00630
+2025,00630  Maunula (Helsinki),Kerrostalo kaksiot,3499,00630
+2025,00630  Maunula (Helsinki),Kerrostalo kolmiot+,3036,00630
+2025,00630  Maunula (Helsinki),Rivitalot yhteensä,4283,00630
+2025,00640  Oulunkylä - Patola (Helsinki),Kerrostalo yksiöt,4485,00640
+2025,00640  Oulunkylä - Patola (Helsinki),Kerrostalo kaksiot,3461,00640
+2025,00640  Oulunkylä - Patola (Helsinki),Kerrostalo kolmiot+,3597,00640
+2025,00640  Oulunkylä - Patola (Helsinki),Rivitalot yhteensä,3966,00640
+2025,00650  Veräjämäki (Helsinki),Kerrostalo kaksiot,4072,00650
+2025,00650  Veräjämäki (Helsinki),Kerrostalo kolmiot+,4319,00650
+2025,00650  Veräjämäki (Helsinki),Rivitalot yhteensä,3980,00650
+2025,00660  Länsi-Pakila (Helsinki),Rivitalot yhteensä,4161,00660
+2025,00670  Paloheinä (Helsinki),Rivitalot yhteensä,3746,00670
+2025,00680  Itä-Pakila (Helsinki),Rivitalot yhteensä,3498,00680
+2025,00690  Torpparinmäki (Helsinki),Rivitalot yhteensä,3434,00690
+2025,00700  Malmi (Helsinki),Kerrostalo yksiöt,3590,00700
+2025,00700  Malmi (Helsinki),Kerrostalo kaksiot,2819,00700
+2025,00700  Malmi (Helsinki),Kerrostalo kolmiot+,2642,00700
+2025,00700  Malmi (Helsinki),Rivitalot yhteensä,3290,00700
+2025,00710  Pihlajamäki - Viikinmäki (Helsinki),Kerrostalo yksiöt,3087,00710
+2025,00710  Pihlajamäki - Viikinmäki (Helsinki),Kerrostalo kaksiot,2411,00710
+2025,00710  Pihlajamäki - Viikinmäki (Helsinki),Kerrostalo kolmiot+,2252,00710
+2025,00710  Pihlajamäki - Viikinmäki (Helsinki),Rivitalot yhteensä,3206,00710
+2025,00720  Pukinmäki (Helsinki),Kerrostalo yksiöt,3533,00720
+2025,00720  Pukinmäki (Helsinki),Kerrostalo kaksiot,2481,00720
+2025,00720  Pukinmäki (Helsinki),Kerrostalo kolmiot+,2621,00720
+2025,00720  Pukinmäki (Helsinki),Rivitalot yhteensä,2810,00720
+2025,00730  Tapanila (Helsinki),Kerrostalo yksiöt,4338,00730
+2025,00730  Tapanila (Helsinki),Kerrostalo kaksiot,3997,00730
+2025,00730  Tapanila (Helsinki),Kerrostalo kolmiot+,3409,00730
+2025,00730  Tapanila (Helsinki),Rivitalot yhteensä,3241,00730
+2025,00740  Siltamäki (Helsinki),Kerrostalo yksiöt,2510,00740
+2025,00740  Siltamäki (Helsinki),Kerrostalo kaksiot,1798,00740
+2025,00740  Siltamäki (Helsinki),Kerrostalo kolmiot+,1737,00740
+2025,00740  Siltamäki (Helsinki),Rivitalot yhteensä,3033,00740
+2025,00750  Tapulikaupunki (Helsinki),Kerrostalo kaksiot,1962,00750
+2025,00750  Tapulikaupunki (Helsinki),Kerrostalo kolmiot+,2250,00750
+2025,00750  Tapulikaupunki (Helsinki),Rivitalot yhteensä,2973,00750
+2025,00760  Puistola - Heikinlaakso (Helsinki),Rivitalot yhteensä,3019,00760
+2025,00770  Jakomäki - Alppikylä (Helsinki),Kerrostalo kolmiot+,2222,00770
+2025,00770  Jakomäki - Alppikylä (Helsinki),Rivitalot yhteensä,3212,00770
+2025,00780  Tapaninvainio (Helsinki),Kerrostalo yksiöt,3273,00780
+2025,00780  Tapaninvainio (Helsinki),Kerrostalo kaksiot,2879,00780
+2025,00780  Tapaninvainio (Helsinki),Kerrostalo kolmiot+,2354,00780
+2025,00780  Tapaninvainio (Helsinki),Rivitalot yhteensä,3062,00780
+2025,00790  Viikki (Helsinki),Kerrostalo kaksiot,4491,00790
+2025,00790  Viikki (Helsinki),Kerrostalo kolmiot+,3989,00790
+2025,00790  Viikki (Helsinki),Rivitalot yhteensä,4096,00790
+2025,00800  Länsi-Herttoniemi (Helsinki),Kerrostalo yksiöt,4756,00800
+2025,00800  Länsi-Herttoniemi (Helsinki),Kerrostalo kaksiot,4681,00800
+2025,00800  Länsi-Herttoniemi (Helsinki),Kerrostalo kolmiot+,4741,00800
+2025,00810  Herttoniemenranta (Helsinki),Kerrostalo yksiöt,5379,00810
+2025,00810  Herttoniemenranta (Helsinki),Kerrostalo kaksiot,5123,00810
+2025,00810  Herttoniemenranta (Helsinki),Kerrostalo kolmiot+,4971,00810
+2025,00820  Roihuvuori (Helsinki),Kerrostalo yksiöt,4096,00820
+2025,00820  Roihuvuori (Helsinki),Kerrostalo kaksiot,3825,00820
+2025,00820  Roihuvuori (Helsinki),Kerrostalo kolmiot+,3722,00820
+2025,00830  Tammisalo (Helsinki),Rivitalot yhteensä,4540,00830
+2025,00840  Yliskylä (Helsinki),Kerrostalo yksiöt,4074,00840
+2025,00840  Yliskylä (Helsinki),Kerrostalo kaksiot,3500,00840
+2025,00840  Yliskylä (Helsinki),Kerrostalo kolmiot+,3524,00840
+2025,00840  Yliskylä (Helsinki),Rivitalot yhteensä,3850,00840
+2025,00850  Jollas (Helsinki),Rivitalot yhteensä,4188,00850
+2025,00870  Gunillanmäki - Hevossalmi (Helsinki),Kerrostalo kaksiot,2875,00870
+2025,00870  Gunillanmäki - Hevossalmi (Helsinki),Kerrostalo kolmiot+,2722,00870
+2025,00870  Gunillanmäki - Hevossalmi (Helsinki),Rivitalot yhteensä,3905,00870
+2025,00900  Puotinharju (Helsinki),Kerrostalo kaksiot,2315,00900
+2025,00900  Puotinharju (Helsinki),Kerrostalo kolmiot+,2183,00900
+2025,00910  Puotila (Helsinki),Kerrostalo yksiöt,3413,00910
+2025,00910  Puotila (Helsinki),Kerrostalo kaksiot,3154,00910
+2025,00910  Puotila (Helsinki),Kerrostalo kolmiot+,3128,00910
+2025,00920  Myllypuro (Helsinki),Kerrostalo yksiöt,2931,00920
+2025,00920  Myllypuro (Helsinki),Kerrostalo kaksiot,2651,00920
+2025,00920  Myllypuro (Helsinki),Kerrostalo kolmiot+,2589,00920
+2025,00920  Myllypuro (Helsinki),Rivitalot yhteensä,3325,00920
+2025,00930  Itäkeskus - Marjaniemi (Helsinki),Kerrostalo yksiöt,2329,00930
+2025,00930  Itäkeskus - Marjaniemi (Helsinki),Kerrostalo kaksiot,2332,00930
+2025,00930  Itäkeskus - Marjaniemi (Helsinki),Kerrostalo kolmiot+,2163,00930
+2025,00930  Itäkeskus - Marjaniemi (Helsinki),Rivitalot yhteensä,3516,00930
+2025,00940  Kontula - Vesala - Kivikko (Helsinki),Kerrostalo yksiöt,3073,00940
+2025,00940  Kontula - Vesala - Kivikko (Helsinki),Kerrostalo kaksiot,2152,00940
+2025,00940  Kontula - Vesala - Kivikko (Helsinki),Kerrostalo kolmiot+,2000,00940
+2025,00940  Kontula - Vesala - Kivikko (Helsinki),Rivitalot yhteensä,2510,00940
+2025,00950  Vartioharju (Helsinki),Kerrostalo kaksiot,3073,00950
+2025,00950  Vartioharju (Helsinki),Kerrostalo kolmiot+,3037,00950
+2025,00950  Vartioharju (Helsinki),Rivitalot yhteensä,3165,00950
+2025,00960  Pohjois-Vuosaari (Helsinki),Kerrostalo yksiöt,2752,00960
+2025,00960  Pohjois-Vuosaari (Helsinki),Kerrostalo kaksiot,2243,00960
+2025,00960  Pohjois-Vuosaari (Helsinki),Kerrostalo kolmiot+,2322,00960
+2025,00960  Pohjois-Vuosaari (Helsinki),Rivitalot yhteensä,2833,00960
+2025,00970  Mellunmäki (Helsinki),Kerrostalo yksiöt,2700,00970
+2025,00970  Mellunmäki (Helsinki),Kerrostalo kaksiot,1949,00970
+2025,00970  Mellunmäki (Helsinki),Kerrostalo kolmiot+,1812,00970
+2025,00970  Mellunmäki (Helsinki),Rivitalot yhteensä,2787,00970
+2025,00980  Etelä-Vuosaari (Helsinki),Kerrostalo yksiöt,3244,00980
+2025,00980  Etelä-Vuosaari (Helsinki),Kerrostalo kaksiot,2759,00980
+2025,00980  Etelä-Vuosaari (Helsinki),Kerrostalo kolmiot+,2707,00980
+2025,00980  Etelä-Vuosaari (Helsinki),Rivitalot yhteensä,3233,00980
+2025,00990  Aurinkolahti (Helsinki),Kerrostalo kaksiot,4381,00990
+2025,00990  Aurinkolahti (Helsinki),Kerrostalo kolmiot+,4494,00990
+2025,00990  Aurinkolahti (Helsinki),Rivitalot yhteensä,4345,00990

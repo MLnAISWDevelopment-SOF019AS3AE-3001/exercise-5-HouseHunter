@@ -1,0 +1,183 @@
+name: Train housing model
+
+on:
+  push:
+    branches:
+      - main
+    paths:
+      - "training/**"
+      - ".github/workflows/train-housing-model.yml"
+  workflow_dispatch:
+
+permissions:
+  contents: write
+
+concurrency:
+  group: housing-training-${{ github.ref }}
+  cancel-in-progress: false
+
+jobs:
+  train-and-deploy:
+    runs-on: ubuntu-latest
+    timeout-minutes: 180
+    env:
+      MODEL_RELEASE_TAG: housing-model-${{ github.sha }}-${{ github.run_id }}-${{ github.run_attempt }}
+    steps:
+      - name: Check out source
+        uses: actions/checkout@v4
+
+      - name: Set up uv
+        uses: astral-sh/setup-uv@v6
+        with:
+          enable-cache: true
+          cache-dependency-glob: |
+            training/requirements.txt
+            training/requirements-kfp.txt
+
+      - name: Install pipeline and MLflow clients
+        run: |
+          uv venv --python 3.11 "$RUNNER_TEMP/kfp-venv"
+          uv venv --python 3.11 "$RUNNER_TEMP/mlflow-venv"
+          uv pip install --python "$RUNNER_TEMP/kfp-venv/bin/python" -r training/requirements-kfp.txt
+          uv pip install --python "$RUNNER_TEMP/mlflow-venv/bin/python" -r training/requirements.txt
+
+      - name: Submit training and download selected model
+        shell: bash
+        env:
+          SSH_HOST: ${{ secrets.OSS_MLOPS_SSH_HOST }}
+          SSH_USER: ${{ secrets.OSS_MLOPS_SSH_USER }}
+          SSH_PRIVATE_KEY: ${{ secrets.OSS_MLOPS_SSH_KEY }}
+          SSH_KNOWN_HOSTS: ${{ secrets.OSS_MLOPS_KNOWN_HOSTS }}
+          SSH_PORT: ${{ vars.OSS_MLOPS_SSH_PORT || '22' }}
+          KFP_ENDPOINT: http://127.0.0.1:8080
+          MLFLOW_CLIENT_TRACKING_URI: http://127.0.0.1:5000
+          CLUSTER_MLFLOW_TRACKING_URI: ${{ vars.CLUSTER_MLFLOW_TRACKING_URI || 'http://mlflow.mlflow.svc.cluster.local:5000' }}
+          CLUSTER_MLFLOW_S3_ENDPOINT_URL: ${{ vars.CLUSTER_MLFLOW_S3_ENDPOINT_URL || 'http://mlflow-minio-service.mlflow.svc.cluster.local:9000' }}
+          KUBEFLOW_NAMESPACE: ${{ vars.KUBEFLOW_NAMESPACE || 'kubeflow-user-example-com' }}
+          GITHUB_REPOSITORY: ${{ github.repository }}
+          GITHUB_SHA: ${{ github.sha }}
+          GITHUB_RUN_ID: ${{ github.run_id }}
+        run: |
+          set -euo pipefail
+          if [[ -z "$SSH_HOST" || -z "$SSH_USER" || -z "$SSH_PRIVATE_KEY" || -z "$SSH_KNOWN_HOSTS" ]]; then
+            echo "::error::Set OSS_MLOPS_SSH_HOST, OSS_MLOPS_SSH_USER, OSS_MLOPS_SSH_KEY, and OSS_MLOPS_KNOWN_HOSTS."
+            exit 1
+          fi
+          if [[ ! "$SSH_PORT" =~ ^[0-9]+$ ]]; then
+            echo "::error::OSS_MLOPS_SSH_PORT must be a numeric TCP port."
+            exit 1
+          fi
+
+          key_file="$RUNNER_TEMP/ossmlops_ssh_key"
+          known_hosts_file="$RUNNER_TEMP/ossmlops_known_hosts"
+          printf '%s\n' "$SSH_PRIVATE_KEY" > "$key_file"
+          printf '%s\n' "$SSH_KNOWN_HOSTS" > "$known_hosts_file"
+          chmod 600 "$key_file" "$known_hosts_file"
+          unset SSH_PRIVATE_KEY SSH_KNOWN_HOSTS
+
+          ssh \
+            -i "$key_file" \
+            -p "$SSH_PORT" \
+            -N \
+            -o BatchMode=yes \
+            -o IdentitiesOnly=yes \
+            -o StrictHostKeyChecking=yes \
+            -o UserKnownHostsFile="$known_hosts_file" \
+            -o ExitOnForwardFailure=yes \
+            -L 127.0.0.1:5000:127.0.0.1:5000 \
+            -L 127.0.0.1:8080:127.0.0.1:8080 \
+            "$SSH_USER@$SSH_HOST" &
+          tunnel_pid=$!
+          trap 'kill "$tunnel_pid" 2>/dev/null || true; rm -f "$key_file" "$known_hosts_file"' EXIT
+
+          for attempt in {1..30}; do
+            if nc -z 127.0.0.1 5000 && nc -z 127.0.0.1 8080; then
+              break
+            fi
+            if ! kill -0 "$tunnel_pid" 2>/dev/null; then
+              echo "::error::SSH tunnel exited before its forwarded ports became available."
+              exit 1
+            fi
+            sleep 1
+          done
+          if ! nc -z 127.0.0.1 5000 || ! nc -z 127.0.0.1 8080; then
+            echo "::error::Timed out waiting for the MLflow/Kubeflow SSH forwards."
+            exit 1
+          fi
+
+          "$RUNNER_TEMP/kfp-venv/bin/python" -m training.submit_pipeline
+          "$RUNNER_TEMP/mlflow-venv/bin/python" -m training.download_model
+
+      - name: Upload trained model artifact
+        uses: actions/upload-artifact@v4
+        with:
+          name: housing-model-${{ github.run_id }}
+          path: |
+            training-output/model.joblib
+            training-output/postal_codes.json
+            training-output/manifest.json
+            training-output/SHA256SUMS
+          if-no-files-found: error
+          retention-days: 30
+
+      - name: Publish versioned model release
+        shell: bash
+        env:
+          GH_TOKEN: ${{ github.token }}
+          GITHUB_REPOSITORY: ${{ github.repository }}
+          GITHUB_SHA: ${{ github.sha }}
+        run: |
+          set -euo pipefail
+          (
+            cd training-output
+            sha256sum -c SHA256SUMS
+          )
+          gh release create "$MODEL_RELEASE_TAG" \
+            --repo "$GITHUB_REPOSITORY" \
+            --target "$GITHUB_SHA" \
+            --title "Housing model for $GITHUB_SHA" \
+            --notes "Selected model from Actions run $GITHUB_RUN_ID. See manifest.json for MLflow run, metrics, and checksums." \
+            training-output/model.joblib \
+            training-output/postal_codes.json \
+            training-output/manifest.json \
+            training-output/SHA256SUMS
+
+      - name: Prepare FastAPI build context
+        shell: bash
+        env:
+          GH_TOKEN: ${{ github.token }}
+          GITHUB_REPOSITORY: ${{ github.repository }}
+        run: |
+          set -euo pipefail
+
+          release_dir="$RUNNER_TEMP/model-release"
+          mkdir -p "$release_dir"
+          gh release download "$MODEL_RELEASE_TAG" \
+            --repo "$GITHUB_REPOSITORY" \
+            --pattern model.joblib \
+            --pattern postal_codes.json \
+            --pattern manifest.json \
+            --pattern SHA256SUMS \
+            --dir "$release_dir"
+          (
+            cd "$release_dir"
+            sha256sum -c SHA256SUMS
+          )
+
+          build_context="$RUNNER_TEMP/fastapi-build-context"
+          mkdir -p "$build_context/services/fastapi"
+          for file in Dockerfile requirements.txt app.py runtime.py; do
+            cp "services/fastapi/$file" "$build_context/services/fastapi/$file"
+          done
+          cp "$release_dir/model.joblib" "$build_context/services/fastapi/model.joblib"
+          cp "$release_dir/postal_codes.json" "$build_context/services/fastapi/postal_codes.json"
+
+      - name: Deploy trained model to FastAPI
+        uses: ./.github/actions/deploy-openshift
+        with:
+          buildconfig: exercise-5-fastapi
+          deployment: exercise-5-fastapi
+          openshift_server: ${{ secrets.OPENSHIFT_SERVER }}
+          openshift_token: ${{ secrets.OPENSHIFT_TOKEN }}
+          openshift_project: ${{ secrets.OPENSHIFT_PROJECT }}
+          build_context: ${{ runner.temp }}/fastapi-build-context
