@@ -19,15 +19,24 @@
 
 ## Application
 
-- _To be completed by Member 3._
+The `exercise-5-fastapi` service loads `services/fastapi/model.joblib` and the
+postal-code mapping. Its `/predict` endpoint accepts `Vuosi`, `Postinumero`,
+and `Talotyyppi`, and returns a housing price in EUR/m2. The housing agent
+passes user requests to this API through the MCP service.
 
-## Tools
+## Tools provided to the agent
 
-- _To be completed by Member 3._
+The agent is offered one tool: `predict_housing_price`, provided by
+`exercise-5-mcp`. It forwards `Vuosi`, `Postinumero`, and `Talotyyppi` to the
+FastAPI `/predict` endpoint with the course key and returns the model response.
 
 ## Guardrails
 
-- _To be completed by Member 3._
+- Predictions are estimates per square metre, not total property prices.
+- The model only supports the listed year, Helsinki postal code, and housing
+  type fields; unsupported housing types are rejected.
+- The API-to-MCP request uses `X-Course-Key`; chat access is separately gated
+  by the course password.
 
 ## Experiments
 

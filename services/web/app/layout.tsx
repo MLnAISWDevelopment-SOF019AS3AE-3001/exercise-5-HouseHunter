@@ -19,11 +19,10 @@ const jetBrainsMono = JetBrains_Mono({
 
 export const metadata: Metadata = {
   title: {
-    default: "Wine quality agent",
-    template: "%s | Wine quality agent",
+    default: "Helsinki Housing Hunter",
+    template: "%s | Helsinki Housing Hunter",
   },
-  description:
-    "Course agent that can search the wine-quality notes and call the Exercise 3 quality model.",
+  description: "Estimate Helsinki housing prices per square metre.",
 };
 
 export default function RootLayout({

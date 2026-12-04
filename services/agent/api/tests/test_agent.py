@@ -1,4 +1,4 @@
-"""The agent loop and the four modes. These do not call Aitta or FastAPI."""
+"""The agent loop and housing tool modes. These do not call Aitta or FastAPI."""
 
 import asyncio
 from types import SimpleNamespace
@@ -7,6 +7,7 @@ from api.routers.agent import (
     MODES,
     AskRequest,
     _stream_response,
+    _housing_tool_specs,
     run_turn_stream,
     tools_for,
 )
@@ -65,12 +66,32 @@ class _Client:
         self.chat = SimpleNamespace(completions=_Completions(replies))
 
 
+class _HousingSession:
+    async def call_tool(self, name, arguments):
+        assert name == "predict_housing_price"
+        assert arguments == {
+            "Vuosi": 2025,
+            "Postinumero": "00100",
+            "Talotyyppi": "Kerrostalo yksiöt",
+        }
+        return SimpleNamespace(
+            content=[
+                SimpleNamespace(
+                    text='{"predicted_price_eur_m2": 8123.45, "unit": "EUR/m2"}'
+                )
+            ],
+            isError=False,
+        )
+
+
 async def _collect(events):
     return [event async for event in events]
 
 
 def test_mode_names_exist():
-    assert set(MODES) == {"notes", "estimate", "both", "model-alone"}
+    assert set(MODES) == {"estimate", "model-alone"}
+    housing_tool = {"function": {"name": "predict_housing_price"}}
+    assert tools_for("estimate", [housing_tool]) == [housing_tool]
     assert tools_for("model-alone", []) == []
 
 
@@ -95,37 +116,66 @@ def test_tool_calls_are_reassembled_and_traced_before_streaming_the_answer():
             [
                 _chunk(
                     tool_calls=[
-                        _tool_call(0, call_id="call-1", name="search_notes", arguments='{"query":'),
+                        _tool_call(
+                            0,
+                            call_id="call-1",
+                            name="predict_housing_price",
+                            arguments='{"Vuosi":2025,"Postinumero":"00100",',
+                        ),
                     ]
                 ),
                 _chunk(
                     tool_calls=[
-                        _tool_call(0, arguments=' "residual sugar"}'),
+                        _tool_call(
+                            0,
+                            arguments='"Talotyyppi":"Kerrostalo yksiöt"}',
+                        ),
                     ]
                 ),
             ],
-            [_chunk(content="Residual sugar is left after fermentation.")],
+            [_chunk(content="The predicted price is 8123.45 EUR/m2.")],
         ]
     )
-    tools = [
-        {
-            "type": "function",
-            "function": {
-                "name": "search_notes",
-                "description": "Search the wine notes.",
-                "parameters": {"type": "object", "properties": {}},
-            },
-        }
-    ]
+    tool_schema = {
+        "type": "object",
+        "properties": {
+            "Vuosi": {"type": "integer"},
+            "Postinumero": {"type": "string"},
+            "Talotyyppi": {"type": "string"},
+        },
+        "required": ["Vuosi", "Postinumero", "Talotyyppi"],
+    }
+    listed = SimpleNamespace(
+        tools=[
+            SimpleNamespace(
+                name="predict_housing_price",
+                description="Predict price per square metre.",
+                input_schema=tool_schema,
+            )
+        ]
+    )
+    tools = _housing_tool_specs(listed)
+    session = _HousingSession()
 
     events = asyncio.run(
-        _collect(run_turn_stream(client, "What is residual sugar?", tools, None))
+        _collect(
+            run_turn_stream(
+                client,
+                "Estimate a one-bedroom apartment in 00100 for 2025.",
+                tools,
+                session,
+            )
+        )
     )
 
-    assert ("delta", {"text": "Residual sugar is left after fermentation."}) in events
+    assert ("delta", {"text": "The predicted price is 8123.45 EUR/m2."}) in events
     assert events[-1][0] == "done"
-    assert events[-1][1]["trace"][0]["tool"] == "search_notes"
-    assert events[-1][1]["trace"][0]["arguments"] == {"query": "residual sugar"}
+    assert events[-1][1]["trace"][0]["tool"] == "predict_housing_price"
+    assert events[-1][1]["trace"][0]["arguments"] == {
+        "Vuosi": 2025,
+        "Postinumero": "00100",
+        "Talotyyppi": "Kerrostalo yksiöt",
+    }
     assert client.chat.completions.seen[0]["stream"] is True
 
 
@@ -156,6 +206,50 @@ def test_stream_response_encodes_deltas_and_completion_as_sse():
     assert events[0] == 'event: delta\ndata: {"text": "Hello."}\n\n'
     assert events[1] == (
         'event: done\ndata: {"answer": "Hello.", "trace": [], "mode": "model-alone"}\n\n'
+    )
+
+
+def test_estimate_mode_offers_housing_tool_from_mcp(monkeypatch):
+    schema = {
+        "type": "object",
+        "properties": {
+            "Vuosi": {"type": "integer"},
+            "Postinumero": {"type": "string"},
+            "Talotyyppi": {"type": "string"},
+        },
+        "required": ["Vuosi", "Postinumero", "Talotyyppi"],
+    }
+
+    class ListedSession:
+        async def list_tools(self):
+            return SimpleNamespace(
+                tools=[
+                    SimpleNamespace(
+                        name="predict_housing_price",
+                        description="Predict price per square metre.",
+                        input_schema=schema,
+                    )
+                ]
+            )
+
+    async def open_session(_stack):
+        return ListedSession()
+
+    monkeypatch.setattr("api.routers.agent._open_housing_session", open_session)
+    client = _Client([[_chunk(content="Provide the year and housing type.")]])
+    body = AskRequest(
+        question="Estimate an apartment in postal code 00100.",
+        mode="estimate",
+    )
+
+    events = asyncio.run(_collect(_stream_response(body, client)))
+
+    offered = client.chat.completions.seen[0]["tools"]
+    assert offered[0]["function"]["name"] == "predict_housing_price"
+    assert offered[0]["function"]["parameters"] == schema
+    assert events[-1] == (
+        "event: done\ndata: "
+        '{"answer": "Provide the year and housing type.", "trace": [], "mode": "estimate"}\n\n'
     )
 
 

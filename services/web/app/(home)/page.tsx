@@ -5,18 +5,17 @@ export default function HomePage() {
     <section className="bg-card space-y-6 rounded-3xl border p-8 shadow-sm md:p-12">
       <div className="space-y-3">
         <h1 className="font-serif text-4xl font-semibold tracking-tight sm:text-5xl">
-          Wine quality agent
+          Helsinki Housing Hunter
         </h1>
         <p className="text-muted-foreground text-lg">
-          This agent answers from the same wine notes as Exercise 2, and it can
-          call the quality model deployed in Exercise 3. The mode chooses which
-          of those it is offered. The agent decides whether to use them.
+          Ask the agent to estimate Helsinki housing prices using the deployed
+          prediction model. It needs a year, postal code, and housing type.
         </p>
       </div>
       <p className="text-muted-foreground">
-        Notes can cite the library. Estimate can return a quality number from
-        the deployed model. Both can do each. Model alone has neither, so the
-        answer is what the chat model already knows.
+        Choose Price estimate to use the model-backed service. Estimates are
+        prices per square metre, not total property prices. Model alone is
+        available for comparison and must not invent an estimate.
       </p>
       <Link
         href="/chat"

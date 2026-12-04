@@ -30,9 +30,7 @@ type SsePayload = {
 };
 
 const MODES = [
-  { id: "notes", label: "Notes" },
-  { id: "estimate", label: "Estimate" },
-  { id: "both", label: "Both" },
+  { id: "estimate", label: "Price estimate" },
   { id: "model-alone", label: "Model alone" },
 ] as const;
 
@@ -57,7 +55,7 @@ function parseSseFrame(
 }
 
 export default function ChatPage() {
-  const [mode, setMode] = useState<(typeof MODES)[number]["id"]>("notes");
+  const [mode, setMode] = useState<(typeof MODES)[number]["id"]>("estimate");
   const [thinkingMode, setThinkingMode] = useState(false);
   const [question, setQuestion] = useState("");
   const [pending, setPending] = useState(false);
@@ -185,9 +183,10 @@ export default function ChatPage() {
           Chat
         </h1>
         <p className="text-muted-foreground">
-          Choose a mode, then ask in your own words. Answers stream as they are
-          generated. The trace under the answer is what you paste into
-          trials.md.
+          Ask for a Helsinki housing-price estimate by providing a year, postal
+          code, and housing type (Kerrostalo yksiöt, Kerrostalo kaksiot,
+          Kerrostalo kolmiot+, or Rivitalot yhteensä). Estimates are returned in
+          EUR/m2. Model alone does not use the prediction service.
         </p>
       </div>
       <form onSubmit={onSubmit} className="space-y-4">
@@ -247,7 +246,7 @@ export default function ChatPage() {
             key={turn.id}
             className="bg-card space-y-3 rounded-2xl border p-5"
           >
-            <p className="text-muted-foreground text-sm">{turn.mode}</p>
+            <p className="text-muted-foreground text-sm">            {MODES.find((item) => item.id === turn.mode)?.label ?? turn.mode}</p>
             <p className="font-medium">{turn.question}</p>
             {turn.thinkingMode && (
               <Reasoning isStreaming={turn.streaming} className="text-xs">

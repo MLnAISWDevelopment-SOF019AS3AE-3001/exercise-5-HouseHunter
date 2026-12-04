@@ -1,7 +1,7 @@
 [project]
 name = "exercise-5-agent"
 version = "0.1.0"
-description = "Exercise 5 wine-quality agent"
+description = "Exercise 5 Helsinki housing-price agent"
 requires-python = ">=3.11"
 
 dependencies = [
@@ -9,7 +9,9 @@ dependencies = [
     "uvicorn[standard]>=0.40.0",
     "python-multipart>=0.0.21",
     "python-dotenv>=1.2.1",
-    "gaik[rag-workflow]>=0.8.0",
+    "httpx>=0.27",
+    "PyMuPDF>=1.24",
+    "gaik>=0.8.0",
     "mcp>=2.3,<3",
 ]
 

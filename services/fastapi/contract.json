@@ -1,15 +1,26 @@
 {
-  "columns": [
-    "fixed acidity",
-    "volatile acidity",
-    "citric acid",
-    "residual sugar",
-    "chlorides",
-    "free sulfur dioxide",
-    "total sulfur dioxide",
-    "density",
-    "pH",
-    "sulphates",
-    "alcohol"
-  ]
+  "request": {
+    "Vuosi": {
+      "type": "integer",
+      "description": "Prediction year."
+    },
+    "Postinumero": {
+      "type": "string",
+      "description": "Helsinki postal code."
+    },
+    "Talotyyppi": {
+      "type": "string",
+      "enum": [
+        "Kerrostalo yksiöt",
+        "Kerrostalo kaksiot",
+        "Kerrostalo kolmiot+",
+        "Rivitalot yhteensä"
+      ]
+    }
+  },
+  "required": ["Vuosi", "Postinumero", "Talotyyppi"],
+  "response": {
+    "predicted_price_eur_m2": "number",
+    "unit": "EUR/m2"
+  }
 }

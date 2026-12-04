@@ -16,7 +16,7 @@ export default async function LoginPage({
       >
         <div className="space-y-2">
           <h1 className="font-serif text-3xl font-semibold tracking-tight">
-            Wine quality agent
+            Helsinki Housing Hunter
           </h1>
           <p className="text-muted-foreground">
             Enter the password you chose for this deployment. The chat stays
