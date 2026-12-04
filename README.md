@@ -89,8 +89,9 @@ from the selected release instead.
 
 The Kubeflow component logs experiment metrics and stores the selected
 `model.joblib` and `postal_codes.json` as ordinary MLflow run artifacts and
-Kubeflow outputs. It does not log an MLflow Model, avoiding the logged-model
-API that is unavailable on the course MLflow server.
+Kubeflow outputs named `exercise-5-househunter-model` and
+`exercise-5-househunter-postal-codes`. It does not log an MLflow Model,
+avoiding the logged-model API that is unavailable on the course MLflow server.
 
 Each successful training run publishes a versioned GitHub Release tagged
 `housing-model-<commit>-<run-id>-<attempt>`. It contains the selected model,

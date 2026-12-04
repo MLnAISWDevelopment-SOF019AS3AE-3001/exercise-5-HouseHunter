@@ -42,8 +42,8 @@ def main() -> None:
     run_id = selected_run.info.run_id
     hashes = {}
     artifacts = (
-        ("saved_model", "model.joblib"),
-        ("postal_codes", "postal_codes.json"),
+        ("exercise_5_househunter_model", "model.joblib"),
+        ("exercise_5_househunter_postal_codes", "postal_codes.json"),
     )
     for source_name, artifact_name in artifacts:
         artifact_url = (

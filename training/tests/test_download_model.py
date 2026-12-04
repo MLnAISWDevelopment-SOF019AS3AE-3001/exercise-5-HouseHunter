@@ -77,15 +77,18 @@ class DownloadModelTest(unittest.TestCase):
             output_path = Path(output_dir)
             self.assertEqual(
                 requested_paths,
-                ["serving/saved_model", "serving/postal_codes"],
+                [
+                    "serving/exercise_5_househunter_model",
+                    "serving/exercise_5_househunter_postal_codes",
+                ],
             )
             self.assertEqual(
                 (output_path / "model.joblib").read_bytes(),
-                b"serving/saved_model",
+                b"serving/exercise_5_househunter_model",
             )
             self.assertEqual(
                 (output_path / "postal_codes.json").read_bytes(),
-                b"serving/postal_codes",
+                b"serving/exercise_5_househunter_postal_codes",
             )
             manifest = json.loads((output_path / "manifest.json").read_text())
             self.assertEqual(

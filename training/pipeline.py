@@ -21,8 +21,8 @@ def train_housing_model(
     github_repository: str,
     git_commit_hash: str,
     github_run_id: str,
-    saved_model: Output[Model],
-    postal_codes: Output[Dataset],
+    exercise_5_househunter_model: Output[Model],
+    exercise_5_househunter_postal_codes: Output[Dataset],
 ) -> str:
     import json
     import os
@@ -148,8 +148,8 @@ def train_housing_model(
         postal_code.split()[0]: postal_code
         for postal_code in sorted(df["Postinumero"].dropna().unique().tolist())
     }
-    model_path = Path(saved_model.path)
-    postal_codes_path = Path(postal_codes.path)
+    model_path = Path(exercise_5_househunter_model.path)
+    postal_codes_path = Path(exercise_5_househunter_postal_codes.path)
     model_path.parent.mkdir(parents=True, exist_ok=True)
     postal_codes_path.parent.mkdir(parents=True, exist_ok=True)
     joblib.dump(best_pipe, model_path)
@@ -160,8 +160,12 @@ def train_housing_model(
     client.set_tag(best_run_id, "selected_model", "true")
     client.log_artifact(best_run_id, str(model_path), artifact_path="serving")
     client.log_artifact(best_run_id, str(postal_codes_path), artifact_path="serving")
-    saved_model.metadata["framework"] = "scikit-learn"
-    saved_model.metadata["serialization_format"] = "joblib"
+    exercise_5_househunter_model.name = "exercise-5-househunter-model"
+    exercise_5_househunter_model.metadata["framework"] = "scikit-learn"
+    exercise_5_househunter_model.metadata["serialization_format"] = "joblib"
+    exercise_5_househunter_postal_codes.name = (
+        "exercise-5-househunter-postal-codes"
+    )
 
     print(
         f"Selected run {best_run_id} with RMSE {best_rmse:.2f}; "
