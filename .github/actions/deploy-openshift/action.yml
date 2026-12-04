@@ -17,6 +17,10 @@ inputs:
   openshift_project:
     description: OpenShift project name
     required: true
+  build_context:
+    description: Optional directory to upload as a binary build source
+    required: false
+    default: ""
 
 runs:
   using: composite
@@ -32,8 +36,13 @@ runs:
       env:
         BUILDCONFIG: ${{ inputs.buildconfig }}
         DEPLOYMENT: ${{ inputs.deployment }}
+        BUILD_CONTEXT: ${{ inputs.build_context }}
         GITHUB_SHA: ${{ github.sha }}
       run: |
         set -euo pipefail
-        oc start-build "$BUILDCONFIG" --commit="$GITHUB_SHA" --follow
+        if [[ -n "$BUILD_CONTEXT" ]]; then
+          oc start-build "$BUILDCONFIG" --from-dir="$BUILD_CONTEXT" --follow
+        else
+          oc start-build "$BUILDCONFIG" --commit="$GITHUB_SHA" --follow
+        fi
         oc rollout status "deployment/$DEPLOYMENT" --timeout=10m

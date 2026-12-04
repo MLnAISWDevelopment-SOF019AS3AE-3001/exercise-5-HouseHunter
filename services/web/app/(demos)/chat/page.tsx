@@ -30,7 +30,7 @@ type SsePayload = {
 };
 
 const MODES = [
-  { id: "estimate", label: "Price estimate" },
+  { id: "estimate", label: "Housing estimate / mortgage" },
   { id: "model-alone", label: "Model alone" },
 ] as const;
 

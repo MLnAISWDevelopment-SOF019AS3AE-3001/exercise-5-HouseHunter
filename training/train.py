@@ -4,6 +4,7 @@ import mlflow
 import mlflow.sklearn
 import numpy as np
 import pandas as pd
+from pathlib import Path
 from sklearn.compose import ColumnTransformer
 from sklearn.ensemble import GradientBoostingRegressor, RandomForestRegressor
 from sklearn.linear_model import Ridge
@@ -12,8 +13,16 @@ from sklearn.model_selection import train_test_split
 from sklearn.pipeline import Pipeline
 from sklearn.preprocessing import OneHotEncoder
 
+ROOT = Path(__file__).resolve().parents[1]
+OUTPUT_DIR = ROOT / "training-output"
+OUTPUT_DIR.mkdir(parents=True, exist_ok=True)
+
 # 1. Load & clean Helsinki data
-df = pd.read_csv("13mu_20261201-121615.csv", sep=";", encoding="utf-8-sig")
+df = pd.read_csv(
+    ROOT / "training/data/13mu_20261201-121615.csv",
+    sep=";",
+    encoding="utf-8-sig",
+)
 df = df[df["Postinumero"].str.contains("(Helsinki)", regex=False)].copy()
 df["Neliöhinta (EUR/m2)"] = pd.to_numeric(df["Neliöhinta (EUR/m2)"], errors="coerce")
 df = df.dropna(subset=["Neliöhinta (EUR/m2)"]).copy()
@@ -75,13 +84,16 @@ for run_name, model in candidates:
             best_pipe = pipe
             best_name = run_name
 
-# 2. Export best model & postal code lookup into services/fastapi/
-joblib.dump(best_pipe, "services/fastapi/model.joblib")
+# 2. Export best model & postal code lookup outside the tracked serving files.
+joblib.dump(best_pipe, OUTPUT_DIR / "model.joblib")
 
 postal_map = {
     pc.split()[0]: pc for pc in sorted(df["Postinumero"].unique().tolist())
 }
-with open("services/fastapi/postal_codes.json", "w", encoding="utf-8") as f:
+with open(OUTPUT_DIR / "postal_codes.json", "w", encoding="utf-8") as f:
     json.dump(postal_map, f, ensure_ascii=False, indent=2)
 
-print(f"\nSaved best model ({best_name}, RMSE={best_rmse:.2f}) -> services/fastapi/model.joblib")
+print(
+    f"\nSaved best model ({best_name}, RMSE={best_rmse:.2f}) "
+    "-> training-output/model.joblib"
+)

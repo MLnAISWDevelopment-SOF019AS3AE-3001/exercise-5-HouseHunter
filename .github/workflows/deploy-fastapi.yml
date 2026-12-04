@@ -8,6 +8,11 @@ on:
       - "services/fastapi/**"
       - ".dockerignore"
   workflow_dispatch:
+    inputs:
+      model_release_tag:
+        description: "Housing model release tag (blank uses the newest release)"
+        required: false
+        type: string
 
 permissions:
   contents: read
@@ -17,10 +22,63 @@ jobs:
     runs-on: ubuntu-latest
     steps:
       - uses: actions/checkout@v4
-      - uses: ./.github/actions/deploy-openshift
+
+      - name: Download and verify housing model release
+        id: model
+        shell: bash
+        env:
+          GH_TOKEN: ${{ github.token }}
+          GITHUB_REPOSITORY: ${{ github.repository }}
+          MODEL_RELEASE_TAG_INPUT: ${{ inputs.model_release_tag || '' }}
+        run: |
+          set -euo pipefail
+          release_tag="$MODEL_RELEASE_TAG_INPUT"
+          if [[ -z "$release_tag" ]]; then
+            release_tag="$(gh release list \
+              --repo "$GITHUB_REPOSITORY" \
+              --limit 100 \
+              --json tagName,publishedAt,isDraft,isPrerelease \
+              --jq '[.[] | select(.tagName | startswith("housing-model-")) | select(.isDraft == false and .isPrerelease == false)] | sort_by(.publishedAt) | last | .tagName // empty')"
+          fi
+          if [[ -z "$release_tag" || "$release_tag" != housing-model-* ]]; then
+            echo "::error::No housing-model release found. Run the training workflow first or provide a valid release tag."
+            exit 1
+          fi
+
+          release_dir="$RUNNER_TEMP/model-release"
+          mkdir -p "$release_dir"
+          gh release download "$release_tag" \
+            --repo "$GITHUB_REPOSITORY" \
+            --pattern model.joblib \
+            --pattern postal_codes.json \
+            --pattern manifest.json \
+            --pattern SHA256SUMS \
+            --dir "$release_dir"
+          (
+            cd "$release_dir"
+            sha256sum -c SHA256SUMS
+          )
+          echo "tag=$release_tag" >> "$GITHUB_OUTPUT"
+
+      - name: Prepare FastAPI build context
+        shell: bash
+        run: |
+          set -euo pipefail
+          release_dir="$RUNNER_TEMP/model-release"
+          build_context="$RUNNER_TEMP/fastapi-build-context"
+          mkdir -p "$build_context/services/fastapi"
+          for file in Dockerfile requirements.txt app.py runtime.py; do
+            cp "services/fastapi/$file" "$build_context/services/fastapi/$file"
+          done
+          cp "$release_dir/model.joblib" "$build_context/services/fastapi/model.joblib"
+          cp "$release_dir/postal_codes.json" "$build_context/services/fastapi/postal_codes.json"
+
+      - name: Deploy FastAPI with selected model release
+        uses: ./.github/actions/deploy-openshift
         with:
           buildconfig: exercise-5-fastapi
           deployment: exercise-5-fastapi
           openshift_server: ${{ secrets.OPENSHIFT_SERVER }}
           openshift_token: ${{ secrets.OPENSHIFT_TOKEN }}
           openshift_project: ${{ secrets.OPENSHIFT_PROJECT }}
+          build_context: ${{ runner.temp }}/fastapi-build-context

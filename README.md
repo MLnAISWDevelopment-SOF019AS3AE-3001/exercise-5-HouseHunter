@@ -29,17 +29,27 @@ postal-code mapping. Its `/predict` endpoint accepts `Vuosi`, `Postinumero`,
 and `Talotyyppi`, and returns a housing price in EUR/m2. The housing agent
 passes user requests to this API through the MCP service.
 
-## Tools provided to the agent
+## Tools
 
-The agent is offered one tool: `predict_housing_price`, provided by
-`exercise-5-mcp`. It forwards `Vuosi`, `Postinumero`, and `Talotyyppi` to the
-FastAPI `/predict` endpoint with the course key and returns the model response.
+The agent is offered two tools by `exercise-5-mcp`:
+
+- `predict_housing_price` forwards `Vuosi`, `Postinumero`, and `Talotyyppi` to
+  the FastAPI `/predict` endpoint with the course key and returns the model
+  response.
+- `calculate_mortgage` calculates an indicative fixed-rate annuity payment from
+  the purchase price, down payment, annual interest rate, and term. It excludes
+  fees, insurance, taxes, and other housing costs.
 
 ## Guardrails
 
 - Predictions are estimates per square metre, not total property prices.
 - The model only supports the listed year, Helsinki postal code, and housing
   type fields; unsupported housing types are rejected.
+- Mortgage results are illustrative principal-and-interest calculations, not
+  personalized financial advice.
+- Historical-price comparisons, live listings, neighborhood facts, and other
+  real-estate topics need appropriate source-backed tools before the agent can
+  answer them reliably.
 - The API-to-MCP request uses `X-Course-Key`; chat access is separately gated
   by the course password.
 
@@ -56,3 +66,57 @@ Experiments were tracked in **MLflow** under experiment `hel_housing_hunter_13mu
 - `GradientBoosting_lr0.1_d4` achieved the best overall test fit (`RMSE: 523.65 EUR/m2`, `R²: 0.9075`).
 - `Ridge_alpha_1.0` was a strong linear baseline (`RMSE: 528.33 EUR/m2`, `R²: 0.9058`) with the lowest `MAE` (`397.62 EUR/m2`).
 - `RandomForest_n200_d15` had higher test error (`RMSE: 1054.66 EUR/m2`, `R²: 0.6246`) due to overfitting with `max_depth=15` on sparse one-hot features.
+
+## Automated training
+
+The [training/](./training/) directory contains the Kubeflow pipeline and the
+expected data location. Add the semicolon-delimited Statistics Finland CSV as
+`training/data/13mu_20261201-121615.csv`; its format and required columns are
+described in [training/data/README.md](./training/data/README.md). The workflow
+uses the CSV at the exact commit being trained.
+
+The **Train housing model** workflow runs on pushes to `main` that change
+`training/` or the workflow, and can also be started manually from Actions.
+It opens an SSH tunnel to Kubeflow (`8080`) and MLflow
+(`5000`), submits and waits for the Kubeflow run, downloads the selected model
+from MLflow, uploads `model.joblib` and `postal_codes.json` as a workflow
+artifact, then builds and rolls out the FastAPI image. Generated model files
+are not committed to the repository. Run the local trainer with
+`python training/train.py`; it writes results under the ignored
+`training-output/` directory. The currently tracked model files remain a
+baseline for local builds; automated FastAPI deployments assemble the image
+from the selected release instead.
+
+Each successful training run publishes a versioned GitHub Release tagged
+`housing-model-<commit>-<run-id>-<attempt>`. It contains the selected model,
+postal-code mapping, a manifest with MLflow metrics and provenance, and
+`SHA256SUMS`. The workflow also downloads and verifies those release assets
+before its immediate deployment. Release creation requires the training
+workflow's `contents: write` permission.
+
+Later FastAPI deployments download and verify the newest published
+`housing-model-*` release before building. For a manual FastAPI deployment,
+provide a specific release tag to roll forward or roll back. The workflow
+fails clearly if no housing-model release exists, so run training once to
+publish the first release before relying on model-aware FastAPI deployments.
+The short-lived Actions artifact remains available for run-level inspection;
+the GitHub Release is the durable, versioned source for later deployments.
+
+Configure these GitHub Actions **secrets**:
+
+- `OSS_MLOPS_SSH_HOST`, `OSS_MLOPS_SSH_USER`, `OSS_MLOPS_SSH_KEY`, and
+  `OSS_MLOPS_KNOWN_HOSTS` for the SSH tunnel. The known-hosts entry pins the
+  SSH server identity; do not disable host-key verification.
+- `OPENSHIFT_SERVER`, `OPENSHIFT_TOKEN`, and `OPENSHIFT_PROJECT` for the
+  FastAPI build and rollout.
+
+The workflow defaults to the course cluster's internal MLflow and MinIO
+service URLs and Kubeflow namespace. Override them with repository Actions
+**variables** `CLUSTER_MLFLOW_TRACKING_URI`,
+`CLUSTER_MLFLOW_S3_ENDPOINT_URL`, and `KUBEFLOW_NAMESPACE` if needed. The
+Kubeflow namespace must contain an `aws-secret` with `AWS_ACCESS_KEY_ID` and
+`AWS_SECRET_ACCESS_KEY` keys for the training task's MLflow artifact storage.
+The cluster must also be able to fetch the commit-pinned CSV from GitHub.
+MLflow must proxy artifact downloads through port 5000 for the Actions runner
+to retrieve the model. The pipeline pods use cluster-internal service URLs;
+they cannot use the runner's SSH-forwarded localhost ports.

@@ -30,19 +30,22 @@ AITTA_BASE_URL = "https://aitta-api.csc.fi/openai/v1"
 MAX_ROUNDS = 4
 
 MODES = {
-    "estimate": ("predict_housing_price",),
+    "estimate": ("predict_housing_price", "calculate_mortgage"),
     "model-alone": (),
 }
 
 SCOPE_RULE = """
-- Only help with Helsinki housing-price estimates per square metre.
+- Help with Helsinki housing-price estimates per square metre and indicative mortgage-payment calculations.
 - Before predicting, collect a year (Vuosi), postal code (Postinumero), and one supported housing type (Talotyyppi): Kerrostalo yksiöt, Kerrostalo kaksiot, Kerrostalo kolmiot+, or Rivitalot yhteensä.
 - Never infer missing inputs. If an input is missing or the housing type is ambiguous, ask a follow-up and do not call the tool yet.
 - When all inputs are known and the tool is offered, call predict_housing_price with those exact values.
 - Report only the price returned by the tool, in EUR/m2. Do not calculate a total property price.
+- For mortgage calculations, collect the purchase price, down payment, annual interest rate, and loan term in years. Call calculate_mortgage with those exact values; explain that the result is illustrative and excludes fees and other housing costs.
+- Do not give mortgage calculations unless the calculate_mortgage tool is offered, and do not present them as personalized financial advice.
+- Historical-price comparisons, current listings, neighborhood facts, and other real-estate questions are not supported unless a suitable source-backed tool is offered.
 - If the tool is unavailable or fails, explain that the estimate could not be retrieved; do not make up a result.
-- In model-alone mode, do not provide a numeric estimate.
-- Politely decline requests unrelated to Helsinki housing-price estimates.
+- In model-alone mode, do not provide numeric housing-price or mortgage estimates.
+- Politely decline requests outside the supported housing estimate and mortgage calculation scope.
 """
 
 SYSTEM_PROMPT = f"""You are a Helsinki housing-price estimation assistant.
@@ -80,7 +83,12 @@ def tools_for(mode: str, housing_tools: list[dict[str, Any]]) -> list[dict[str, 
     """Tools the model is offered for one mode."""
     if mode not in MODES:
         raise ValueError(mode)
-    return housing_tools if "predict_housing_price" in MODES[mode] else []
+    allowed_names = set(MODES[mode])
+    return [
+        tool
+        for tool in housing_tools
+        if tool.get("function", {}).get("name") in allowed_names
+    ]
 
 
 def mcp_url() -> str:
@@ -103,12 +111,12 @@ def chat_client() -> AsyncOpenAI:
     )
 
 
-async def _housing_result(session: Any, arguments: dict[str, Any]) -> str:
-    result = await session.call_tool("predict_housing_price", arguments)
+async def _tool_result(session: Any, name: str, arguments: dict[str, Any]) -> str:
+    result = await session.call_tool(name, arguments)
     if getattr(result, "isError", False) or getattr(result, "is_error", False):
         text = _result_text(result)
-        return text or "predict_housing_price failed."
-    return _result_text(result) or "predict_housing_price returned an empty result."
+        return text or f"{name} failed."
+    return _result_text(result) or f"{name} returned an empty result."
 
 
 def _result_text(result: Any) -> str:
@@ -200,10 +208,9 @@ async def run_turn_stream(
             name = call["function"]["name"]
             raw_arguments = call["function"]["arguments"] or "{}"
             logger.info(
-                "Agent tool call id=%s name=%s arguments=%s",
+                "Agent tool call id=%s name=%s",
                 call["id"],
                 name,
-                raw_arguments,
             )
             try:
                 arguments = json.loads(raw_arguments)
@@ -212,9 +219,8 @@ async def run_turn_stream(
             if not isinstance(arguments, dict):
                 arguments = {}
             result = f"{name} is not available in this mode."
-            if name in offered:
-                if name == "predict_housing_price" and session is not None:
-                    result = await _housing_result(session, arguments)
+            if name in offered and session is not None:
+                result = await _tool_result(session, name, arguments)
             trace.append({"tool": name, "arguments": arguments, "result": result})
             messages.append(
                 {"role": "tool", "tool_call_id": call["id"], "content": result}
@@ -226,10 +232,10 @@ async def run_turn_stream(
     yield "done", {"answer": answer, "trace": trace}
 
 
-def _housing_tool_specs(listed: Any) -> list[dict[str, Any]]:
+def _housing_tool_specs(listed: Any, allowed_names: tuple[str, ...]) -> list[dict[str, Any]]:
     specs = []
     for tool in getattr(listed, "tools", []) or []:
-        if tool.name != "predict_housing_price":
+        if tool.name not in allowed_names:
             continue
         schema = getattr(tool, "input_schema", None) or getattr(tool, "inputSchema", None)
         specs.append(
@@ -260,12 +266,17 @@ async def _stream_response(body: AskRequest, client: AsyncOpenAI) -> AsyncGenera
         try:
             session = None
             housing_tools: list[dict[str, Any]] = []
-            if "predict_housing_price" in MODES[body.mode]:
+            allowed_names = MODES[body.mode]
+            if allowed_names:
                 session = await _open_housing_session(stack)
                 listed = await session.list_tools()
-                housing_tools = _housing_tool_specs(listed)
-                if not housing_tools:
-                    raise RuntimeError("The MCP server has no predict_housing_price tool.")
+                housing_tools = _housing_tool_specs(listed, allowed_names)
+                found = {tool["function"]["name"] for tool in housing_tools}
+                missing = set(allowed_names) - found
+                if missing:
+                    raise RuntimeError(
+                        f"The MCP server is missing required tools: {', '.join(sorted(missing))}."
+                    )
             async for event_type, data in run_turn_stream(
                 client,
                 body.question.strip(),
@@ -286,7 +297,7 @@ async def query(body: AskRequest) -> StreamingResponse:
     if body.mode not in MODES:
         raise HTTPException(
             status_code=400,
-            detail="mode is one of estimate, model-alone",
+            detail=f"mode is one of {', '.join(MODES)}",
         )
     try:
         client = chat_client()
