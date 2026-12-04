@@ -3,6 +3,8 @@ import json
 import os
 import shutil
 from pathlib import Path
+from urllib.parse import urlencode
+from urllib.request import urlopen
 
 from mlflow.tracking import MlflowClient
 
@@ -44,13 +46,14 @@ def main() -> None:
         ("postal_codes", "postal_codes.json"),
     )
     for source_name, artifact_name in artifacts:
-        downloaded_path = client.download_artifacts(
-            run_id=run_id,
-            path=f"serving/{source_name}",
-            dst_path=str(output_dir),
+        artifact_url = (
+            f"{tracking_uri.rstrip('/')}/get-artifact?"
+            f"{urlencode({'run_id': run_id, 'path': f'serving/{source_name}'})}"
         )
         destination = output_dir / artifact_name
-        shutil.copy2(downloaded_path, destination)
+        with urlopen(artifact_url, timeout=120) as response:
+            with destination.open("wb") as file:
+                shutil.copyfileobj(response, file)
         hashes[artifact_name] = hashlib.sha256(destination.read_bytes()).hexdigest()
 
     tags = selected_run.data.tags
