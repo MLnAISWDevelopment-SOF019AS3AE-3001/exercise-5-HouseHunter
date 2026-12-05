@@ -2,8 +2,8 @@ import { formatPrediction, housingTypes, PredictionInput, validateInput } from "
 
 export type ChatMessage = { role: "user" | "assistant"; content: string };
 export type ToolCall = { function: { name: string; arguments: string } };
-export type AgentCompletion = { tool_calls: ToolCall[]; interrupted: boolean; truncated: boolean; content?: string };
-export type Complete = (messages: ChatMessage[], onContent?: (content: string) => void) => Promise<AgentCompletion>;
+export type AgentCompletion = { tool_calls: ToolCall[]; interrupted: boolean; truncated: boolean; content?: string; reasoning_content?: string };
+export type Complete = (messages: ChatMessage[], onContent?: (content: string) => void, onReasoning?: (reasoning: string) => void) => Promise<AgentCompletion>;
 export type StreamFollowup = (messages: ChatMessage[], choices: string[], onText: (text: string) => void, signal: AbortSignal) => Promise<string>;
 
 export const predictionTool = {
@@ -40,19 +40,29 @@ export async function agentTurn(
   streamFollowup: StreamFollowup,
   onText: (text: string) => void,
   guardrails = true,
+  onReasoning: (reasoning: string) => void = () => {},
 ): Promise<string> {
   if (signal.aborted) throw new Error("Chat cancelled.");
   let acceptingContent = true;
+  let reasoning = "";
   let result: AgentCompletion;
   try {
     result = await complete(messages.slice(-12), guardrails ? undefined : (content) => {
       if (acceptingContent && !signal.aborted) onText(content);
+    }, (content) => {
+      if (acceptingContent && !signal.aborted) {
+        reasoning = content;
+        onReasoning(content);
+      }
     });
   } finally {
     acceptingContent = false;
   }
   if (signal.aborted || result.interrupted) throw new Error("Chat cancelled.");
   if (result.truncated) throw new Error("The model response was incomplete. Please try again.");
+  if (result.reasoning_content !== undefined && result.reasoning_content !== reasoning) {
+    onReasoning(result.reasoning_content);
+  }
   const calls = result.tool_calls ?? [];
   if (!calls.length) {
     if (!guardrails) {

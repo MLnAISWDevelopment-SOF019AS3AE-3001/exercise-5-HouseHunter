@@ -57,20 +57,25 @@ release candidate; verify compatibility when upgrading Expo or the model.
    is checked, but its contents are not cryptographically verified, so configure
    a trusted source.
 5. In chat, provide the year, postal code and exact displayed Finnish housing
-   type. Response guardrails are on by default: model text is limited to
-   constrained follow-ups and prices come from the API. In Settings, uncheck
+   type. Response guardrails are on by default: final responses are limited to
+   constrained follow-ups and prices come from the API. The model's reasoning
+   streams separately in a collapsible section and is always unverified, even
+   with response guardrails on; it may contain invented prices or facts.
+   Reasoning is not an API prediction. In Settings, uncheck
    **Response guardrails** to stream the model's unverified text and compare its replies.
    In that mode the model may invent prices or facts; do not treat its answers
    as verified estimates. The choice is saved immediately and applies to all
    chats, including after restarting the app. Warning banners are shown by
    default; dismiss one to hide them, or use **Show guardrails warnings** in
    Settings to show them again. This preference is saved immediately and
-   persists across app restarts. Guardrails-off response labels remain visible
-   even when warning banners are hidden.
+   persists across app restarts. Warning icons remain visible even when banners
+   are hidden; tap an icon for details about unverified reasoning or responses
+   generated with guardrails off.
    In both modes the app validates tool arguments against the conversation and
    displays the actual API result when a tool call succeeds. Authentication,
    input validation and API error handling are not disabled by the checkbox.
-   Conversation is kept in memory only for the current screen session.
+   Reasoning is shown only when the model produces it, and, like the rest of
+   the conversation, is kept in memory only for the current screen session.
 
 The model was trained using 2015–2025 Helsinki data. The API does not reject
 unknown postal codes or out-of-training years; results in those cases may be

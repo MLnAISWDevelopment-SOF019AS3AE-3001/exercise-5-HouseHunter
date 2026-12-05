@@ -94,4 +94,47 @@ describe("local agent tool", () => {
     }, async () => { throw new Error("unexpected"); }, controller.signal, followup, (text) => updates.push(text), false)).rejects.toThrow("cancelled");
     expect(updates).toEqual([]);
   });
+
+  test("streams reasoning with guardrails on and retains the final parsed reasoning for a tool result", async () => {
+    const updates: string[] = [];
+    const answer = await agentTurn(messages, async (_history, onContent, onReasoning) => {
+      expect(onContent).toBeUndefined();
+      onReasoning?.("Checking");
+      onReasoning?.("Checking details");
+      return { ...call(JSON.stringify(input)), reasoning_content: "Checking details." };
+    }, async (received) => ({ ...received, predicted_price_eur_m2: 8123, unit: "EUR/m2" }),
+    new AbortController().signal, followup, ignoreText, true, (text) => updates.push(text));
+    expect(updates).toEqual(["Checking", "Checking details", "Checking details."]);
+    expect(answer).toContain("8,123 EUR/m²");
+  });
+
+  test("surfaces final-only reasoning with guardrails off without mixing it with the answer", async () => {
+    const reasoning: string[] = [];
+    const text: string[] = [];
+    const answer = await agentTurn(messages, async (_history, onContent) => {
+      onContent?.("Answer");
+      return { tool_calls: [], interrupted: false, truncated: false, content: "Answer", reasoning_content: "Thought" };
+    }, async () => { throw new Error("unexpected"); }, new AbortController().signal, followup,
+    (value) => text.push(value), false, (value) => reasoning.push(value));
+    expect(text).toEqual(["Answer"]);
+    expect(reasoning).toEqual(["Thought"]);
+    expect(answer).toBe("Answer");
+  });
+
+  test("ignores late or cancelled reasoning updates", async () => {
+    const updates: string[] = [];
+    let update: ((text: string) => void) | undefined;
+    await agentTurn(messages, async (_history, _onContent, onReasoning) => {
+      update = onReasoning;
+      return { tool_calls: [], interrupted: false, truncated: false };
+    }, async () => { throw new Error("unexpected"); }, new AbortController().signal, followup, ignoreText, true, (text) => updates.push(text));
+    update?.("late");
+    const controller = new AbortController();
+    await expect(agentTurn(messages, async (_history, _onContent, onReasoning) => {
+      controller.abort();
+      onReasoning?.("cancelled");
+      return { tool_calls: [], interrupted: false, truncated: false, reasoning_content: "cancelled" };
+    }, async () => { throw new Error("unexpected"); }, controller.signal, followup, ignoreText, true, (text) => updates.push(text))).rejects.toThrow("cancelled");
+    expect(updates).toEqual([]);
+  });
 });
