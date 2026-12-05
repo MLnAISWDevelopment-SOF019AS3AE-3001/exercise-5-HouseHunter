@@ -1,5 +1,6 @@
 import {
   Button,
+  DisclosureGroup,
   Host,
   HStack,
   Image,
@@ -49,19 +50,24 @@ import {
   type HousingPrediction,
 } from "../features/housing/prediction";
 import { localInference } from "../features/ml/engine";
+import {
+  buildLocalReasoningPrompt,
+  parseLocalReasoningResponse,
+  REASONING_MODE_KEY,
+} from "../features/ml/reasoning";
 import { APP_COLORS, PRIMARY_ACTION_COLOR } from "../theme/colors";
 
 const AGENT_URL_KEY = "agent-service-url";
 const COURSE_PASSWORD_KEY = "course-access-password";
-const MESSAGE_FONT_SIZE = 15;
 const MAX_BUBBLE_WIDTH_RATIO = 0.8;
 const BUBBLE_HORIZONTAL_PADDING = 28;
-const ESTIMATED_GLYPH_WIDTH = MESSAGE_FONT_SIZE * 0.5;
 
 type Message = {
   id: string;
   role: "user" | "assistant";
   text: string;
+  reasoning?: string;
+  streaming?: boolean;
   prediction?: HousingPrediction;
 };
 
@@ -80,9 +86,7 @@ function MessageBubble({
   const foreground = isUser ? "#FFFFFF" : APP_COLORS.heading;
   const maxTextWidth =
     rowWidth * MAX_BUBBLE_WIDTH_RATIO - BUBBLE_HORIZONTAL_PADDING;
-  // Use an estimated width to avoid stretching short-message bubbles.
-  const constrainTextWidth =
-    message.text.length * ESTIMATED_GLYPH_WIDTH > maxTextWidth;
+  const constrainTextWidth = message.text.length > 28;
 
   return (
     <HStack
@@ -106,9 +110,42 @@ function MessageBubble({
             ),
           ]}
         >
+          {message.reasoning ? (
+            <DisclosureGroup
+              isExpanded={message.streaming || undefined}
+              modifiers={[
+                frame({ maxWidth: maxTextWidth, alignment: "leading" }),
+                font({ textStyle: "caption", weight: "regular" }),
+                foregroundStyle(APP_COLORS.muted),
+              ]}
+            >
+              <DisclosureGroup.Label>
+                <Text
+                  modifiers={[
+                    font({ textStyle: "caption", weight: "regular" }),
+                    foregroundStyle(
+                      isUser ? APP_COLORS.onBlue : PRIMARY_ACTION_COLOR,
+                    ),
+                  ]}
+                >
+                  Reasoning
+                </Text>
+              </DisclosureGroup.Label>
+              <Text
+                modifiers={[
+                  font({ textStyle: "caption" }),
+                  foregroundStyle(APP_COLORS.muted),
+                  lineSpacing(2),
+                  frame({ maxWidth: maxTextWidth, alignment: "leading" }),
+                ]}
+              >
+                {message.reasoning}
+              </Text>
+            </DisclosureGroup>
+          ) : null}
           <Text
             modifiers={[
-              font({ size: MESSAGE_FONT_SIZE, weight: "regular" }),
+              font({ textStyle: "body", weight: "regular" }),
               foregroundStyle(foreground),
               lineSpacing(3),
               ...(constrainTextWidth
@@ -134,7 +171,7 @@ function MessageBubble({
             >
               <Text
                 modifiers={[
-                  font({ size: 10, weight: "bold" }),
+                  font({ textStyle: "caption2", weight: "bold" }),
                   foregroundStyle(isUser ? APP_COLORS.onBlue : APP_COLORS.muted),
                 ]}
               >
@@ -142,7 +179,7 @@ function MessageBubble({
               </Text>
               <Text
                 modifiers={[
-                  font({ size: 23, weight: "bold" }),
+                  font({ textStyle: "title2", weight: "bold" }),
                   foregroundStyle(foreground),
                 ]}
               >
@@ -157,7 +194,7 @@ function MessageBubble({
               </Text>
               <Text
                 modifiers={[
-                  font({ size: 13 }),
+                  font({ textStyle: "footnote" }),
                   foregroundStyle(isUser ? APP_COLORS.onBlue : APP_COLORS.text),
                 ]}
               >
@@ -166,7 +203,7 @@ function MessageBubble({
               </Text>
               <Text
                 modifiers={[
-                  font({ size: 11 }),
+                  font({ textStyle: "caption2" }),
                   foregroundStyle(isUser ? APP_COLORS.onBlue : APP_COLORS.muted),
                 ]}
               >
@@ -197,6 +234,7 @@ export default function HomeScreen() {
   const [coursePassword, setCoursePassword] = useState("");
   const [accessLoaded, setAccessLoaded] = useState(false);
   const [accessError, setAccessError] = useState<string | null>(null);
+  const [reasoningEnabled, setReasoningEnabled] = useState(false);
   const composerText = useNativeState("");
   const visibleMessageId = useNativeState<string | null>(null);
   const hasMountedMessages = useRef(false);
@@ -209,11 +247,13 @@ export default function HomeScreen() {
       Promise.all([
         SecureStore.getItemAsync(AGENT_URL_KEY),
         SecureStore.getItemAsync(COURSE_PASSWORD_KEY),
+        SecureStore.getItemAsync(REASONING_MODE_KEY),
       ])
-        .then(([savedUrl, savedPassword]) => {
+        .then(([savedUrl, savedPassword, savedReasoning]) => {
           if (!active) return;
           setAgentUrl(savedUrl ?? process.env.EXPO_PUBLIC_AGENT_URL ?? "");
           setCoursePassword(savedPassword ?? "");
+          setReasoningEnabled(savedReasoning === "true");
         })
         .catch((error: unknown) => {
           if (active) {
@@ -254,11 +294,48 @@ export default function HomeScreen() {
     ]);
 
     setIsSending(true);
+    let streamedText = "";
+    let streamedMessageId: string | null = null;
+    const generationSubscription = reasoningEnabled
+      ? localInference.addListener("onGenerationText", (event) => {
+          streamedText += event.text;
+          const streamedResponse =
+            parseLocalReasoningResponse(streamedText);
+          if (!streamedResponse.reasoning) return;
+          if (!streamedMessageId) {
+            streamedMessageId = messageId();
+            setMessages((current) => [
+              ...current,
+              {
+                id: streamedMessageId!,
+                role: "assistant",
+                text: "Working through the details…",
+                reasoning: streamedResponse.reasoning ?? undefined,
+                streaming: true,
+              },
+            ]);
+            return;
+          }
+          setMessages((current) =>
+            current.map((message) =>
+              message.id === streamedMessageId
+                ? {
+                    ...message,
+                    reasoning: streamedResponse.reasoning ?? "",
+                  }
+                : message,
+            ),
+          );
+        })
+      : null;
     try {
       let raw: string;
       try {
         raw = await localInference.generate(
-          buildIntentPrompt(userMessage, intent),
+          buildLocalReasoningPrompt(
+            buildIntentPrompt(userMessage, intent),
+            reasoningEnabled,
+          ),
         );
       } catch (error) {
         console.error("Assistant couldn't process the message.", error);
@@ -272,7 +349,13 @@ export default function HomeScreen() {
         ]);
         return;
       }
-      const extracted = parseModelIntent(raw);
+      const localResponse = parseLocalReasoningResponse(raw);
+      if (streamedMessageId) {
+        setMessages((current) =>
+          current.filter((message) => message.id !== streamedMessageId),
+        );
+      }
+      const extracted = parseModelIntent(localResponse.jsonText);
       if (!extracted) {
         setMessages((current) => [
           ...current,
@@ -292,6 +375,7 @@ export default function HomeScreen() {
             id: messageId(),
             role: "assistant",
             text: "I can help estimate home prices in Helsinki per square metre. Please tell me the year, postal code, and home type.",
+            reasoning: localResponse.reasoning ?? undefined,
           },
         ]);
         return;
@@ -303,7 +387,12 @@ export default function HomeScreen() {
       if (missingPrompt) {
         setMessages((current) => [
           ...current,
-          { id: messageId(), role: "assistant", text: missingPrompt },
+          {
+            id: messageId(),
+            role: "assistant",
+            text: missingPrompt,
+            reasoning: localResponse.reasoning ?? undefined,
+          },
         ]);
         return;
       }
@@ -332,6 +421,7 @@ export default function HomeScreen() {
           id: messageId(),
           role: "assistant",
           text: "Here’s an estimated price per square metre for the home you described.",
+          reasoning: localResponse.reasoning ?? undefined,
           prediction: result,
         },
       ]);
@@ -352,6 +442,7 @@ export default function HomeScreen() {
         console.error("Housing estimate request failed.", error);
       }
     } finally {
+      generationSubscription?.remove();
       setIsSending(false);
     }
   }
@@ -379,7 +470,7 @@ export default function HomeScreen() {
         >
           <Text
             modifiers={[
-              font({ size: 11, weight: "bold", smallCaps: true }),
+              font({ textStyle: "caption2", weight: "bold", smallCaps: true }),
               foregroundStyle(APP_COLORS.eyebrow),
             ]}
           >
@@ -399,7 +490,7 @@ export default function HomeScreen() {
           <Text
             modifiers={[
               padding({ horizontal: 18, bottom: 8 }),
-              font({ size: 13, weight: "medium" }),
+              font({ textStyle: "footnote", weight: "medium" }),
               foregroundStyle(APP_COLORS.error),
               accessibilityLabel("Saved settings error"),
             ]}
@@ -436,7 +527,7 @@ export default function HomeScreen() {
               <Text
                 modifiers={[
                   padding({ horizontal: 30, vertical: 6 }),
-                  font({ size: 13, weight: "regular" }),
+                  font({ textStyle: "footnote", weight: "regular" }),
                   foregroundStyle(APP_COLORS.muted),
                   frame({ maxWidth: Infinity, alignment: "leading" }),
                   scrollTargetId("thinking"),
@@ -468,7 +559,7 @@ export default function HomeScreen() {
               modifiers={[
                 accessibilityLabel("Housing estimate message"),
                 textFieldStyle("roundedBorder"),
-                font({ size: 16 }),
+                font({ textStyle: "body" }),
                 foregroundStyle(APP_COLORS.heading),
                 frame({ maxWidth: Infinity }),
                 onSubmit(() => {
@@ -491,7 +582,7 @@ export default function HomeScreen() {
           </HStack>
           <Text
             modifiers={[
-              font({ size: 11 }),
+              font({ textStyle: "caption2" }),
               foregroundStyle(APP_COLORS.muted),
               frame({ maxWidth: Infinity, alignment: "center" }),
             ]}

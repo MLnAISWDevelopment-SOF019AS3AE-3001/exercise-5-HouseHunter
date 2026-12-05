@@ -121,7 +121,7 @@ export function ModelStartupGate({ children }: Props) {
         >
           <Text
             modifiers={[
-              font({ size: 11, weight: "bold", smallCaps: true }),
+              font({ textStyle: "caption2", weight: "bold", smallCaps: true }),
               foregroundStyle(APP_COLORS.eyebrow),
             ]}
           >
@@ -150,7 +150,7 @@ export function ModelStartupGate({ children }: Props) {
               <Text
                 modifiers={[
                   accessibilityLabel("Assistant setup error"),
-                  font({ size: 14, weight: "medium" }),
+                  font({ textStyle: "subheadline", weight: "medium" }),
                   foregroundStyle(APP_COLORS.error),
                 ]}
               >
@@ -177,7 +177,7 @@ export function ModelStartupGate({ children }: Props) {
               >
                 <Text
                   modifiers={[
-                    font({ size: 14, weight: "semibold" }),
+                    font({ textStyle: "subheadline", weight: "semibold" }),
                     foregroundStyle(APP_COLORS.heading),
                   ]}
                 >
@@ -188,7 +188,7 @@ export function ModelStartupGate({ children }: Props) {
                 <Spacer />
                 <Text
                   modifiers={[
-                    font({ size: 14, weight: "bold" }),
+                    font({ textStyle: "subheadline", weight: "bold" }),
                     foregroundStyle(PRIMARY_ACTION_COLOR),
                   ]}
                 >
@@ -207,7 +207,7 @@ export function ModelStartupGate({ children }: Props) {
               />
               <Text
                 modifiers={[
-                  font({ size: 13 }),
+                  font({ textStyle: "footnote" }),
                   foregroundStyle(APP_COLORS.muted),
                 ]}
               >

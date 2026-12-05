@@ -7,6 +7,10 @@ export type ModelDownloadProgressEvent = {
   fractionCompleted: number;
 };
 
+export type LocalGenerationTextEvent = {
+  text: string;
+};
+
 export type LocalModelInfo = {
   name: string;
   backend: string;
@@ -21,6 +25,10 @@ export interface HouseHunterLocalLLMModule {
   addListener(
     eventName: "onDownloadProgress",
     listener: (event: ModelDownloadProgressEvent) => void,
+  ): EventSubscription;
+  addListener(
+    eventName: "onGenerationText",
+    listener: (event: LocalGenerationTextEvent) => void,
   ): EventSubscription;
 }
 

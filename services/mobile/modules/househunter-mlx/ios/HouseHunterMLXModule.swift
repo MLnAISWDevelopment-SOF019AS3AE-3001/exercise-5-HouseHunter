@@ -293,7 +293,10 @@ private actor Gemma4Runtime {
     }
   }
 
-  func generate(prompt: String) async throws -> String {
+  func generate(
+    prompt: String,
+    textHandler: @escaping @Sendable (String) -> Void
+  ) async throws -> String {
     guard let modelContainer else {
       throw NSError(
         domain: "HouseHunterMLX",
@@ -303,7 +306,12 @@ private actor Gemma4Runtime {
     }
 
     let session = ChatSession(modelContainer)
-    return try await session.respond(to: prompt)
+    var generated = ""
+    for try await text in session.streamResponse(to: prompt) {
+      generated += text
+      textHandler(text)
+    }
+    return generated
   }
 }
 
@@ -312,7 +320,7 @@ public class HouseHunterLocalLLMModule: Module, @unchecked Sendable {
   public func definition() -> ModuleDefinition {
     Name("HouseHunterLocalLLM")
 
-    Events("onDownloadProgress")
+    Events("onDownloadProgress", "onGenerationText")
 
     AsyncFunction("getModelInfo") { () -> [String: String] in
       #if targetEnvironment(simulator)
@@ -353,9 +361,13 @@ public class HouseHunterLocalLLMModule: Module, @unchecked Sendable {
 
     AsyncFunction("generate") { (prompt: String) async throws -> String in
       #if targetEnvironment(simulator)
-        try await LlamaCppRuntime.shared.generate(prompt: prompt)
+        try await LlamaCppRuntime.shared.generate(prompt: prompt) { text in
+          self.sendEvent("onGenerationText", ["text": text])
+        }
       #else
-        try await Gemma4Runtime.shared.generate(prompt: prompt)
+        try await Gemma4Runtime.shared.generate(prompt: prompt) { text in
+          self.sendEvent("onGenerationText", ["text": text])
+        }
       #endif
     }
   }

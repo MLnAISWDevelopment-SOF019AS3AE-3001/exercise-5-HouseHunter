@@ -316,7 +316,10 @@ actor LlamaCppRuntime {
     }
   }
 
-  func generate(prompt: String) throws -> String {
+  func generate(
+    prompt: String,
+    textHandler: @escaping @Sendable (String) -> Void
+  ) throws -> String {
     guard let model, let context else {
       throw NSError(
         domain: "HouseHunterLocalLLM",
@@ -379,7 +382,9 @@ actor LlamaCppRuntime {
         break
       }
 
-      generatedBytes.append(contentsOf: try tokenToBytes(token, vocab: vocab))
+      let pieceBytes = try tokenToBytes(token, vocab: vocab)
+      generatedBytes.append(contentsOf: pieceBytes)
+      textHandler(String(decoding: pieceBytes, as: UTF8.self))
       if generatedCount + 1 < maximumOutputTokens {
         try process(
           [token],

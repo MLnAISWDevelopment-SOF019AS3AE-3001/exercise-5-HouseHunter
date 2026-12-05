@@ -10,6 +10,7 @@ import {
   VStack,
   useNativeState,
 } from "@expo/ui/swift-ui";
+import { Checkbox } from "@expo/ui";
 import * as SecureStore from "expo-secure-store";
 import { useFocusEffect } from "expo-router";
 import { useCallback, useEffect, useRef, useState } from "react";
@@ -30,6 +31,7 @@ import {
   PredictionError,
   validateAgentUrl,
 } from "../features/housing/prediction";
+import { REASONING_MODE_KEY } from "../features/ml/reasoning";
 import { APP_COLORS, PRIMARY_ACTION_COLOR } from "../theme/colors";
 
 const AGENT_URL_KEY = "agent-service-url";
@@ -51,6 +53,7 @@ export default function SettingsScreen() {
   const [dialog, setDialog] = useState<Dialog | null>(null);
   const [urlStatus, setUrlStatus] = useState<SaveStatus | null>(null);
   const [passwordStatus, setPasswordStatus] = useState<SaveStatus | null>(null);
+  const [reasoningEnabled, setReasoningEnabled] = useState(false);
   const agentUrl = useNativeState(DEFAULT_AGENT_URL);
   const coursePassword = useNativeState("");
   const savedAgentUrl = useRef(DEFAULT_AGENT_URL);
@@ -61,13 +64,16 @@ export default function SettingsScreen() {
     Promise.all([
       SecureStore.getItemAsync(AGENT_URL_KEY),
       SecureStore.getItemAsync(COURSE_PASSWORD_KEY),
+      SecureStore.getItemAsync(REASONING_MODE_KEY),
     ])
-      .then(([savedUrl, savedPassword]) => {
+      .then(([savedUrl, savedPassword, savedReasoning]) => {
         if (!active) return;
         const initialUrl = savedUrl ?? DEFAULT_AGENT_URL;
         const initialPassword = savedPassword ?? "";
+        const initialReasoning = savedReasoning === "true";
         agentUrl.set(initialUrl);
         coursePassword.set(initialPassword);
+        setReasoningEnabled(initialReasoning);
         savedAgentUrl.current = initialUrl;
         savedCoursePassword.current = initialPassword;
       })
@@ -141,6 +147,21 @@ export default function SettingsScreen() {
     }
   }, [coursePassword, loading]);
 
+  const applyReasoningMode = useCallback(async (enabled: boolean) => {
+    setReasoningEnabled(enabled);
+    try {
+      await SecureStore.setItemAsync(REASONING_MODE_KEY, String(enabled));
+    } catch (error) {
+      console.error("Couldn't save the reasoning mode.", error);
+      setReasoningEnabled(!enabled);
+      setDialog({
+        title: "Couldn't save reasoning mode",
+        message:
+          "We couldn't save your preference. Please try again.",
+      });
+    }
+  }, []);
+
   useFocusEffect(
     useCallback(
       () => () => {
@@ -177,7 +198,7 @@ export default function SettingsScreen() {
               <ProgressView />
               <Text
                 modifiers={[
-                  font({ size: 15, weight: "medium" }),
+                  font({ textStyle: "subheadline", weight: "medium" }),
                   foregroundStyle(APP_COLORS.text),
                 ]}
               >
@@ -223,7 +244,7 @@ export default function SettingsScreen() {
                 <VStack alignment="leading" spacing={7}>
                   <Text
                     modifiers={[
-                      font({ size: 14, weight: "semibold" }),
+                      font({ textStyle: "subheadline", weight: "semibold" }),
                       foregroundStyle(APP_COLORS.heading),
                     ]}
                   >
@@ -241,7 +262,7 @@ export default function SettingsScreen() {
                       keyboardType("url"),
                       textInputAutocapitalization("never"),
                       autocorrectionDisabled(),
-                      font({ size: 16 }),
+                      font({ textStyle: "body" }),
                       foregroundStyle(APP_COLORS.heading),
                       frame({ maxWidth: Infinity }),
                     ]}
@@ -249,7 +270,7 @@ export default function SettingsScreen() {
                   {urlStatus ? (
                     <Text
                       modifiers={[
-                        font({ size: 12, weight: "medium" }),
+                        font({ textStyle: "caption", weight: "medium" }),
                         foregroundStyle(
                           urlStatus.isError
                             ? APP_COLORS.error
@@ -270,7 +291,7 @@ export default function SettingsScreen() {
                 <VStack alignment="leading" spacing={7}>
                   <Text
                     modifiers={[
-                      font({ size: 14, weight: "semibold" }),
+                      font({ textStyle: "subheadline", weight: "semibold" }),
                       foregroundStyle(APP_COLORS.heading),
                     ]}
                   >
@@ -287,7 +308,7 @@ export default function SettingsScreen() {
                       textFieldStyle("roundedBorder"),
                       textInputAutocapitalization("never"),
                       autocorrectionDisabled(),
-                      font({ size: 16 }),
+                      font({ textStyle: "body" }),
                       foregroundStyle(APP_COLORS.heading),
                       frame({ maxWidth: Infinity }),
                     ]}
@@ -295,7 +316,7 @@ export default function SettingsScreen() {
                   {passwordStatus ? (
                     <Text
                       modifiers={[
-                        font({ size: 12, weight: "medium" }),
+                        font({ textStyle: "caption", weight: "medium" }),
                         foregroundStyle(
                           passwordStatus.isError
                             ? APP_COLORS.error
@@ -313,9 +334,32 @@ export default function SettingsScreen() {
                   ) : null}
                 </VStack>
 
+                <VStack alignment="leading" spacing={7}>
+                  <Checkbox
+                    value={reasoningEnabled}
+                    onValueChange={(enabled) => {
+                      void applyReasoningMode(enabled);
+                    }}
+                    label="Reasoning mode"
+                    disabled={loading}
+                    modifiers={[
+                      accessibilityLabel("Reasoning mode"),
+                    ]}
+                  />
+                  <Text
+                    modifiers={[
+                      font({ textStyle: "footnote" }),
+                      foregroundStyle(APP_COLORS.muted),
+                    ]}
+                  >
+                    Ask the local iPhone model to reason before responding.
+                    This setting applies only to this mobile app.
+                  </Text>
+                </VStack>
+
                 <Text
                   modifiers={[
-                    font({ size: 13 }),
+                    font({ textStyle: "footnote" }),
                     foregroundStyle(APP_COLORS.muted),
                   ]}
                 >
@@ -324,7 +368,7 @@ export default function SettingsScreen() {
                 </Text>
                 <Text
                   modifiers={[
-                    font({ size: 12 }),
+                    font({ textStyle: "caption" }),
                     foregroundStyle(APP_COLORS.muted),
                     accessibilityLabel("Automatic save information"),
                   ]}
