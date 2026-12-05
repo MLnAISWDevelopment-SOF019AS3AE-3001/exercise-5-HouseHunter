@@ -1,13 +1,13 @@
 import { initLlama, LlamaContext } from "llama.rn";
 import { useFocusEffect } from "expo-router";
 import { useCallback, useEffect, useRef, useState } from "react";
-import { ActivityIndicator, KeyboardAvoidingView, Platform, ScrollView, ScrollViewInstance, Text, View } from "react-native";
+import { ActivityIndicator, KeyboardAvoidingView, Platform, Pressable, ScrollView, ScrollViewInstance, StyleSheet, Text, TextInput, View } from "react-native";
 import { agentTurn, ChatMessage, instructions, predictionTool, unguardedInstructions } from "../agent";
 import { streamFollowup } from "../followup";
 import { getModelPath } from "../model";
 import { predict } from "../prediction";
 import { loadGuardrailsWarnings, loadResponseGuardrails, loadSettings, saveGuardrailsWarnings } from "../settings";
-import { Action, ErrorText, Field, GuardrailsWarning, messageOf, Screen, styles } from "../ui";
+import { colors, ErrorText, GuardrailsWarning, messageOf, Screen, styles } from "../ui";
 
 type DisplayMessage = ChatMessage & { guardrailsOff?: boolean };
 
@@ -143,24 +143,47 @@ export default function Chat() {
   }
 
   return <Screen><KeyboardAvoidingView behavior={Platform.OS === "ios" ? "padding" : undefined} style={{ flex: 1 }}>
-    <ScrollView ref={scroll} onContentSizeChange={() => { if (busy) scroll.current?.scrollToEnd({ animated: false }); }} contentContainerStyle={styles.page} keyboardShouldPersistTaps="handled">
-      <Text style={styles.subtitle}>Chat runs locally. Price estimates require the configured online prediction service. The model was trained on 2015–2025 data and may not recognize every postal code.</Text>
-      {messages.map((message, index) => <View key={index} style={[styles.card, message.role === "user" && { backgroundColor: "#d4eee5", marginLeft: 30 }]}>
+    <ScrollView ref={scroll} style={chatStyles.messages} onContentSizeChange={() => { if (busy) scroll.current?.scrollToEnd({ animated: false }); }} contentContainerStyle={chatStyles.messageList} keyboardShouldPersistTaps="handled">
+      <Text style={styles.subtitle}>Chat is local; estimates need the online service. Training data covers 2015–2025 and may not include every postal code.</Text>
+      {messages.map((message, index) => <View key={index} style={[chatStyles.message, message.role === "user" && chatStyles.userMessage]}>
         <Text style={styles.label}>{message.role === "user" ? "You" : message.guardrailsOff ? "Housing agent · Guardrails off" : "Housing agent"}</Text>
         <Text style={styles.subtitle} selectable>{message.content}</Text>
       </View>)}
-      {!!draft && <View style={styles.card}>
+      {!!draft && <View style={chatStyles.message}>
         <Text style={styles.label}>{draftGuardrails ? "Housing agent" : "Housing agent · Guardrails off"}</Text>
         <Text style={styles.subtitle} selectable>{draft}</Text>
       </View>}
-      {busy && <><ActivityIndicator /><Text style={styles.subtitle}>Working on your request...</Text><Action title="Cancel" secondary onPress={cancel} /></>}
+      {busy && <View style={chatStyles.progress}>
+        <ActivityIndicator />
+        <Text style={[styles.subtitle, { flex: 1 }]}>Working on your request...</Text>
+        <Pressable accessibilityRole="button" onPress={cancel} style={chatStyles.cancel}><Text style={styles.label}>Cancel</Text></Pressable>
+      </View>}
       <ErrorText message={error} />
     </ScrollView>
-    <View style={styles.page}>
+    <View style={chatStyles.composer}>
       {guardrails === false && showWarnings && <GuardrailsWarning onDismiss={dismissWarning} disabled={savingWarning} />}
       <ErrorText message={warningError} />
-      <Field label="Message" value={text} onChangeText={setText} placeholder="Ask about a Helsinki price estimate" multiline maxLength={4000} editable={!busy} />
-      <Action title="Send" onPress={send} disabled={busy || !text.trim()} />
+      <View style={chatStyles.inputRow}>
+        <TextInput accessibilityLabel="Message" value={text} onChangeText={setText} placeholder="Ask about a Helsinki price estimate" placeholderTextColor={colors.muted} multiline maxLength={4000} editable={!busy} style={chatStyles.input} />
+        <Pressable accessibilityRole="button" accessibilityLabel="Send message" accessibilityState={{ disabled: busy || !text.trim() }} disabled={busy || !text.trim()} onPress={send} style={[chatStyles.send, (busy || !text.trim()) && { opacity: 0.5 }]}>
+          <View style={chatStyles.sendIcon}><Text accessible={false} style={chatStyles.sendArrow}>↑</Text></View>
+        </Pressable>
+      </View>
     </View>
   </KeyboardAvoidingView></Screen>;
 }
+
+const chatStyles = StyleSheet.create({
+  messages: { flex: 1 },
+  messageList: { paddingHorizontal: 12, paddingVertical: 8, gap: 8 },
+  message: { backgroundColor: colors.white, borderRadius: 14, padding: 12, gap: 4 },
+  userMessage: { backgroundColor: "#d4eee5", marginLeft: 30 },
+  progress: { flexDirection: "row", alignItems: "center", gap: 8 },
+  cancel: { minHeight: 44, justifyContent: "center", paddingHorizontal: 10 },
+  composer: { paddingHorizontal: 12, paddingVertical: 8, gap: 8 },
+  inputRow: { flexDirection: "row", alignItems: "flex-end", borderWidth: 1, borderColor: colors.border, borderRadius: 12, backgroundColor: colors.white },
+  input: { flex: 1, minHeight: 44, maxHeight: 112, paddingHorizontal: 10, paddingVertical: 8, fontSize: 16, color: colors.ink },
+  send: { width: 44, height: 44, justifyContent: "center", alignItems: "center" },
+  sendIcon: { width: 32, height: 32, borderRadius: 16, backgroundColor: colors.accent, alignItems: "center", justifyContent: "center" },
+  sendArrow: { color: colors.white, fontSize: 23, fontWeight: "700" },
+});
