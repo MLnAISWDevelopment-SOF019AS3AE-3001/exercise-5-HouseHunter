@@ -15,6 +15,7 @@ import {
   type ScrollViewInstance,
 } from "react-native";
 import { useSafeAreaInsets } from "react-native-safe-area-context";
+import type { LocalModelInfo } from "../../modules/househunter-mlx/src";
 import {
   EMPTY_HOUSING_INTENT,
   buildIntentPrompt,
@@ -59,6 +60,8 @@ export default function HomeScreen() {
   const [coursePassword, setCoursePassword] = useState("");
   const [accessLoaded, setAccessLoaded] = useState(false);
   const [accessError, setAccessError] = useState<string | null>(null);
+  const [modelInfo, setModelInfo] = useState<LocalModelInfo | null>(null);
+  const [modelInfoError, setModelInfoError] = useState<string | null>(null);
   const [keyboardVisible, setKeyboardVisible] = useState(false);
   const scrollRef = useRef<ScrollViewInstance | null>(null);
   const insets = useSafeAreaInsets();
@@ -73,6 +76,27 @@ export default function HomeScreen() {
     return () => {
       showSubscription.remove();
       hideSubscription.remove();
+    };
+  }, []);
+
+  useEffect(() => {
+    let active = true;
+    localInference
+      .getModelInfo()
+      .then((info) => {
+        if (active) setModelInfo(info);
+      })
+      .catch((error: unknown) => {
+        if (active) {
+          setModelInfoError(
+            error instanceof Error
+              ? error.message
+              : "The local model information could not be loaded.",
+          );
+        }
+      });
+    return () => {
+      active = false;
     };
   }, []);
 
@@ -220,14 +244,23 @@ export default function HomeScreen() {
           <Text style={styles.modelTitle}>Private, on-device assistant</Text>
         </View>
         <Text style={styles.modelDescription}>
-          Gemma 4 E2B · MLX · 4-bit · 3.6 GB first download
+          {modelInfo
+            ? `${modelInfo.name} · ${modelInfo.backend} · ${modelInfo.quantization} · ${modelInfo.downloadSize} first download`
+            : "Preparing local model information…"}
         </Text>
         <Text style={styles.modelFootnote}>
           Your chat stays on this iPhone. Only validated estimate fields go to
           the secured prediction service.
         </Text>
-        <Text style={styles.readyText}>Gemma 4 is ready on this device.</Text>
+        <Text style={styles.readyText}>
+          {modelInfo?.name ?? "The local model"} is ready on this device.
+        </Text>
       </View>
+      {modelInfoError ? (
+        <Text accessibilityRole="alert" style={styles.error}>
+          {modelInfoError}
+        </Text>
+      ) : null}
       {accessError ? (
         <Text accessibilityRole="alert" style={styles.error}>
           {accessError}

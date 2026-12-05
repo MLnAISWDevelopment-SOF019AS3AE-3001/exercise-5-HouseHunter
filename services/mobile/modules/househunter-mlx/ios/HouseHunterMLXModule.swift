@@ -24,7 +24,6 @@ private struct HuggingFaceModelDownloader: Downloader {
 
     let directory = try Gemma4ModelStorage.directory()
     if !useLatest && Gemma4ModelStorage.isComplete(directory) {
-      try Self.ensureInferenceSupported()
       let progress = Progress(totalUnitCount: 1)
       progress.completedUnitCount = 1
       progressHandler(progress)
@@ -119,21 +118,7 @@ private struct HuggingFaceModelDownloader: Downloader {
       )
     }
 
-    try Self.ensureInferenceSupported()
     return directory
-  }
-
-  private static func ensureInferenceSupported() throws {
-    #if targetEnvironment(simulator)
-      throw NSError(
-        domain: "HouseHunterMLX",
-        code: 7,
-        userInfo: [
-          NSLocalizedDescriptionKey:
-            "Gemma 4 MLX inference requires a physical iOS device; the iOS Simulator's Metal backend is unsupported."
-        ]
-      )
-    #endif
   }
 
   private static func matches(_ path: String, patterns: [String]) -> Bool {
@@ -323,24 +308,55 @@ private actor Gemma4Runtime {
 }
 
 // Progress callbacks only use Expo's thread-safe event dispatcher.
-public class HouseHunterMLXModule: Module, @unchecked Sendable {
+public class HouseHunterLocalLLMModule: Module, @unchecked Sendable {
   public func definition() -> ModuleDefinition {
-    Name("HouseHunterMLX")
+    Name("HouseHunterLocalLLM")
 
     Events("onDownloadProgress")
 
+    AsyncFunction("getModelInfo") { () -> [String: String] in
+      #if targetEnvironment(simulator)
+        return [
+          "name": "Gemma 4 E2B-it",
+          "backend": "llama.cpp CPU",
+          "quantization": "Q4_0 GGUF",
+          "downloadSize": "2.8 GB",
+        ]
+      #else
+        return [
+          "name": "Gemma 4 E2B-it",
+          "backend": "MLX",
+          "quantization": "4-bit",
+          "downloadSize": "3.6 GB",
+        ]
+      #endif
+    }
+
     AsyncFunction("loadModel") { () async throws -> Bool in
-      try await Gemma4Runtime.shared.loadModel { fractionCompleted in
-        self.sendEvent(
-          "onDownloadProgress",
-          ["fractionCompleted": fractionCompleted]
-        )
-      }
+      #if targetEnvironment(simulator)
+        try await LlamaCppRuntime.shared.loadModel { fractionCompleted in
+          self.sendEvent(
+            "onDownloadProgress",
+            ["fractionCompleted": fractionCompleted]
+          )
+        }
+      #else
+        try await Gemma4Runtime.shared.loadModel { fractionCompleted in
+          self.sendEvent(
+            "onDownloadProgress",
+            ["fractionCompleted": fractionCompleted]
+          )
+        }
+      #endif
       return true
     }
 
     AsyncFunction("generate") { (prompt: String) async throws -> String in
-      try await Gemma4Runtime.shared.generate(prompt: prompt)
+      #if targetEnvironment(simulator)
+        try await LlamaCppRuntime.shared.generate(prompt: prompt)
+      #else
+        try await Gemma4Runtime.shared.generate(prompt: prompt)
+      #endif
     }
   }
 

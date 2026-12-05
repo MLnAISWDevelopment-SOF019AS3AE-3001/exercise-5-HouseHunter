@@ -1,8 +1,8 @@
 import { requireNativeModule } from "expo";
 
-import type { HouseHunterMLXModule } from "../../../modules/househunter-mlx/src";
+import type { HouseHunterLocalLLMModule } from "../../../modules/househunter-mlx/src";
 
-export type LocalInferenceEngine = HouseHunterMLXModule;
+export type LocalInferenceEngine = HouseHunterLocalLLMModule;
 
 export const localInference: LocalInferenceEngine =
-  requireNativeModule<HouseHunterMLXModule>("HouseHunterMLX");
+  requireNativeModule<HouseHunterLocalLLMModule>("HouseHunterLocalLLM");

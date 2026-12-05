@@ -7,7 +7,15 @@ export type ModelDownloadProgressEvent = {
   fractionCompleted: number;
 };
 
-export interface HouseHunterMLXModule {
+export type LocalModelInfo = {
+  name: string;
+  backend: string;
+  quantization: string;
+  downloadSize: string;
+};
+
+export interface HouseHunterLocalLLMModule {
+  getModelInfo(): Promise<LocalModelInfo>;
   loadModel(): Promise<boolean>;
   generate(prompt: string): Promise<string>;
   addListener(
@@ -17,7 +25,7 @@ export interface HouseHunterMLXModule {
 }
 
 const nativeModule =
-  requireNativeModule<HouseHunterMLXModule>("HouseHunterMLX");
+  requireNativeModule<HouseHunterLocalLLMModule>("HouseHunterLocalLLM");
 
 export const loadModel = (): Promise<boolean> => nativeModule.loadModel();
 export const generate = (prompt: string): Promise<string> =>

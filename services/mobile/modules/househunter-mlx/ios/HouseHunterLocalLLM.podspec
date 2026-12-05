@@ -1,8 +1,8 @@
 Pod::Spec.new do |s|
-  s.name           = 'HouseHunterMLX'
+  s.name           = 'HouseHunterLocalLLM'
   s.version        = '1.0.0'
   s.summary        = 'On-device Gemma 4 inference for HEL Housing Hunter.'
-  s.description    = 'A small Expo native module backed by MLX Swift LM.'
+  s.description    = 'An Expo native module backed by MLX on iPhone and llama.cpp in Simulator.'
   s.license        = { :type => 'MIT' }
   s.author         = 'HEL Housing Hunter'
   s.homepage       = 'https://github.com/MLnAISWDevelopment-SOF019AS3AE-3001/exercise-5-HouseHunter'
@@ -12,6 +12,10 @@ Pod::Spec.new do |s|
   s.static_framework = true
   s.source_files   = '*.swift'
   s.dependency 'ExpoModulesCore'
+  s.user_target_xcconfig = {
+    'FRAMEWORK_SEARCH_PATHS[sdk=iphonesimulator*]' => '$(inherited) "$(BUILT_PRODUCTS_DIR)"',
+    'OTHER_LDFLAGS[sdk=iphonesimulator*]' => '$(inherited) -framework llama'
+  }
 
   spm_dependency(
     s,
@@ -30,5 +34,11 @@ Pod::Spec.new do |s|
     url: 'https://github.com/huggingface/swift-transformers',
     requirement: { kind: 'upToNextMajorVersion', minimumVersion: '1.3.0' },
     products: ['Tokenizers']
+  )
+  spm_dependency(
+    s,
+    url: File.expand_path('LlamaCppPackage', __dir__),
+    requirement: { kind: 'upToNextMajorVersion', minimumVersion: '1.0.0' },
+    products: ['llama']
   )
 end

@@ -4,6 +4,7 @@ import type { ReactNode } from "react";
 import { StyleSheet, Text, View } from "react-native";
 import { useSafeAreaInsets } from "react-native-safe-area-context";
 import { localInference } from "./engine";
+import type { LocalModelInfo } from "../../../modules/househunter-mlx/src";
 
 type Props = {
   children: ReactNode;
@@ -15,6 +16,7 @@ export function ModelStartupGate({ children }: Props) {
   const [phase, setPhase] = useState<StartupPhase>("downloading");
   const [progress, setProgress] = useState(0);
   const [errorText, setErrorText] = useState<string | null>(null);
+  const [modelInfo, setModelInfo] = useState<LocalModelInfo | null>(null);
   const isMounted = useRef(false);
   const isLoading = useRef(false);
   const insets = useSafeAreaInsets();
@@ -27,6 +29,8 @@ export function ModelStartupGate({ children }: Props) {
     setPhase("downloading");
 
     try {
+      const info = await localInference.getModelInfo();
+      if (isMounted.current) setModelInfo(info);
       await localInference.loadModel();
       if (isMounted.current) {
         setProgress(1);
@@ -37,7 +41,7 @@ export function ModelStartupGate({ children }: Props) {
         setErrorText(
           error instanceof Error
             ? error.message
-            : "The Gemma 4 model could not be downloaded.",
+            : "The local model could not be prepared.",
         );
         setPhase("error");
       }
@@ -85,8 +89,10 @@ export function ModelStartupGate({ children }: Props) {
         <Text style={styles.eyebrow}>HEL HOUSING HUNTER</Text>
         <Text style={styles.title}>Preparing your private assistant</Text>
         <Text style={styles.description}>
-          Gemma 4 runs on this iPhone. The chat and settings will be available
-          once the model is ready.
+          {modelInfo
+            ? `${modelInfo.name} runs locally with ${modelInfo.backend} (${modelInfo.quantization}).`
+            : "The assistant runs locally on this device."}{" "}
+          Chat and settings will be available once the model is ready.
         </Text>
 
         {phase === "error" ? (
@@ -102,9 +108,8 @@ export function ModelStartupGate({ children }: Props) {
           <>
             <View style={styles.progressLabel}>
               <Text style={styles.status}>
-                {phase === "loading"
-                  ? "Loading Gemma 4…"
-                  : "Downloading Gemma 4…"}
+                {phase === "loading" ? "Loading" : "Downloading"}{" "}
+                {modelInfo?.name ?? "local model"}…
               </Text>
               <Text style={styles.percentage}>{percentage}%</Text>
             </View>
@@ -119,8 +124,8 @@ export function ModelStartupGate({ children }: Props) {
               />
             </View>
             <Text style={styles.hint}>
-              First download is about 3.6 GB. Keep the app open and connected to
-              Wi-Fi while it completes.
+              First download is about {modelInfo?.downloadSize ?? "several GB"}.
+              Keep the app open and connected to Wi-Fi while it completes.
             </Text>
           </>
         )}

@@ -13,7 +13,15 @@ than repeating it during the same task.
 
 ## Learnings
 
-MLX inference currently cannot be validated in the iOS Simulator: its Metal
-backend can abort during device discovery or heap allocation. Validate inference
-on a physical iOS device and surface this simulator limitation explicitly
-instead of trying to force the simulator GPU path.
+Use MLX for inference on physical iPhones. In the iOS Simulator, route inference
+to llama.cpp with GPU offload disabled; MLX's Metal backend can abort during
+device discovery or heap allocation there. The Simulator uses a separate GGUF
+download/cache from the physical-device MLX safetensors model, and its pinned
+llama.cpp XCFramework already includes device and Simulator slices. Do not
+rebuild that dependency for JavaScript-only changes.
+
+When a CocoaPods static Expo module consumes a dynamic SPM binary product, the
+module may compile against the product without propagating its link or embed
+steps to the app. Check the Mach-O linkage and app link command; add explicit
+host-app linking/embedding for the needed SDK rather than switching all React
+Native pods to dynamic frameworks.
