@@ -11,7 +11,8 @@ export function buildLocalReasoningPrompt(
 Reason carefully about the user's explicit details and current values before
 returning the result. Begin with a brief section labeled "REASONING:" and then
 return a section labeled "JSON:" containing exactly the JSON object required
-above. Do not add any text after the JSON object.`;
+above, including the visible conversational "answer". Do not add any text
+after the JSON object.`;
 }
 
 export type LocalReasoningResponse = {

@@ -1,6 +1,7 @@
 import { describe, expect, test } from "bun:test";
 import {
   PredictionError,
+  requestAgentConversation,
   requestHousingPrediction,
   validateAgentUrl,
 } from "./prediction";
@@ -74,4 +75,35 @@ describe("requestHousingPrediction", () => {
       "starts with https://",
     );
   });
+});
+
+test("requests and reads the MCP-backed agent conversation", async () => {
+  let requestUrl = "";
+  let requestInit: RequestInit | undefined;
+  const fetcher: typeof fetch = async (input, init) => {
+    requestUrl = String(input);
+    requestInit = init;
+    return new Response(
+      'event: delta\ndata: {"text":"The estimated monthly payment is 1055.67 EUR."}\n\n' +
+        'event: done\ndata: {"answer":"The estimated monthly payment is 1055.67 EUR.","trace":[]}\n\n',
+      {
+        status: 200,
+        headers: { "content-type": "text/event-stream" },
+      },
+    );
+  };
+
+  const answer = await requestAgentConversation(
+    "https://agent.example.org",
+    "course-password",
+    "Calculate an indicative mortgage payment.",
+    fetcher,
+  );
+
+  expect(requestUrl).toBe("https://agent.example.org/chat/query");
+  expect(requestInit?.headers).toEqual({
+    "content-type": "application/json",
+    "x-course-password": "course-password",
+  });
+  expect(answer).toBe("The estimated monthly payment is 1055.67 EUR.");
 });

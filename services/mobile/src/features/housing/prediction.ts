@@ -19,6 +19,87 @@ export class PredictionError extends Error {
   }
 }
 
+export async function requestAgentConversation(
+  agentUrl: string,
+  coursePassword: string,
+  question: string,
+  fetcher: typeof fetch = fetch,
+): Promise<string> {
+  const baseUrl = validateAgentUrl(agentUrl);
+  if (!coursePassword.trim()) {
+    throw new PredictionError(
+      "Add your course access password in Settings before using the agent.",
+    );
+  }
+
+  let response: Response;
+  try {
+    response = await fetcher(`${baseUrl}/chat/query`, {
+      method: "POST",
+      headers: {
+        "content-type": "application/json",
+        "x-course-password": coursePassword,
+      },
+      body: JSON.stringify({
+        question,
+        mode: "estimate",
+        thinking_mode: false,
+      }),
+    });
+  } catch {
+    throw new PredictionError(
+      "We couldn't connect to the agent. Check your internet connection and service address, then try again.",
+    );
+  }
+
+  if (!response.ok) {
+    throw new PredictionError(
+      "The agent is temporarily unavailable. Please try again later.",
+    );
+  }
+  if (!response.body) {
+    throw new PredictionError("The agent returned an empty response.");
+  }
+
+  const text = await response.text();
+  let answer = "";
+  let errorMessage: string | null = null;
+  for (const frame of text.split(/\r?\n\r?\n/)) {
+    let event = "message";
+    let data = "";
+    for (const line of frame.split(/\r?\n/)) {
+      if (!line) continue;
+      const separator = line.indexOf(":");
+      const field = separator < 0 ? line : line.slice(0, separator);
+      const value =
+        separator < 0 ? "" : line.slice(separator + 1).replace(/^ /, "");
+      if (field === "event") event = value;
+      if (field === "data") data += value;
+    }
+    if (!data) continue;
+    let payload: Record<string, unknown>;
+    try {
+      payload = JSON.parse(data) as Record<string, unknown>;
+    } catch {
+      continue;
+    }
+    if (event === "delta" && typeof payload.text === "string") {
+      answer += payload.text;
+    }
+    if (event === "done" && typeof payload.answer === "string") {
+      answer = payload.answer;
+    }
+    if (event === "error" && typeof payload.message === "string") {
+      errorMessage = payload.message;
+    }
+  }
+  if (errorMessage) throw new PredictionError(errorMessage);
+  if (!answer.trim()) {
+    throw new PredictionError("The agent did not return an answer.");
+  }
+  return answer.trim();
+}
+
 function isHousingType(value: unknown): value is HousingType {
   return (
     typeof value === "string" &&
