@@ -51,7 +51,7 @@ test("the next assistant prompt asks only for the first missing field", () => {
       housingType: null,
       invalidFields: [],
     }),
-  ).toContain("housing type");
+  ).toContain("kind of home");
 });
 
 test("a later turn can fill a missing value without losing captured values", () => {
@@ -99,5 +99,5 @@ test("an explicitly unsupported year clears an earlier year instead of predictin
     },
   );
   expect(updated.year).toBeNull();
-  expect(getMissingHousingPrompt(updated)).toContain("outside the supported range");
+  expect(getMissingHousingPrompt(updated)).toContain("2015 to 2025");
 });

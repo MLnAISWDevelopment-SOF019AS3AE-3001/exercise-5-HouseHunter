@@ -31,10 +31,12 @@ export function validateAgentUrl(value: string): string {
   try {
     url = new URL(value.trim());
   } catch {
-    throw new PredictionError("Enter a valid HTTPS agent service URL.");
+    throw new PredictionError("Enter the full service website address.");
   }
   if (url.protocol !== "https:") {
-    throw new PredictionError("The agent service URL must use HTTPS.");
+    throw new PredictionError(
+      "Use the secure website address that starts with https://.",
+    );
   }
   return url.toString().replace(/\/+$/, "");
 }
@@ -52,13 +54,15 @@ export async function requestHousingPrediction(
     intent.invalidFields.length > 0
   ) {
     throw new PredictionError(
-      "Complete all housing fields before requesting an estimate.",
+      "Please provide the year, Helsinki postal code, and home type before requesting an estimate.",
     );
   }
 
   const baseUrl = validateAgentUrl(agentUrl);
   if (!coursePassword.trim()) {
-    throw new PredictionError("Enter the course access password in settings.");
+    throw new PredictionError(
+      "Add your course access password in Settings before requesting an estimate.",
+    );
   }
 
   let response: Response;
@@ -77,25 +81,21 @@ export async function requestHousingPrediction(
     });
   } catch {
     throw new PredictionError(
-      "Could not reach the prediction service. Check your connection and service URL.",
+      "We couldn't connect to the estimate service. Check your internet connection and service address, then try again.",
     );
   }
 
   if (!response.ok) {
-    let detail: unknown;
-    try {
-      const body: unknown = await response.json();
-      detail =
-        typeof body === "object" && body !== null && "detail" in body
-          ? body.detail
-          : null;
-    } catch {
-      detail = null;
-    }
+    const message =
+      response.status === 401 || response.status === 403
+        ? "Your course password wasn't accepted. Check it in Settings and try again."
+        : response.status === 429
+          ? "The estimate service is busy right now. Please try again in a moment."
+          : response.status >= 500
+            ? "The estimate service is temporarily unavailable. Please try again later."
+            : "We couldn't complete the estimate. Please check the home details and try again.";
     throw new PredictionError(
-      typeof detail === "string"
-        ? detail
-        : `The prediction service returned HTTP ${response.status}.`,
+      message,
     );
   }
 
@@ -103,7 +103,9 @@ export async function requestHousingPrediction(
   try {
     result = await response.json();
   } catch {
-    throw new PredictionError("The prediction service returned invalid JSON.");
+    throw new PredictionError(
+      "We couldn't read the estimate just now. Please try again.",
+    );
   }
   if (
     typeof result !== "object" ||
@@ -124,7 +126,7 @@ export async function requestHousingPrediction(
     !new RegExp(`^${intent.postalCode}(?:\\s|$)`).test(result.Postinumero.trim())
   ) {
     throw new PredictionError(
-      "The prediction service returned an invalid estimate.",
+      "We couldn't read the estimate just now. Please try again.",
     );
   }
   return {

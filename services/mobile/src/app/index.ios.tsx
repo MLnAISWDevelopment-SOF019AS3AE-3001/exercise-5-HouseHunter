@@ -1,0 +1,493 @@
+import {
+  Button,
+  Host,
+  HStack,
+  Image,
+  ScrollView,
+  Spacer,
+  Text,
+  TextField,
+  VStack,
+  useNativeState,
+} from "@expo/ui/swift-ui";
+import { router, useFocusEffect } from "expo-router";
+import * as SecureStore from "expo-secure-store";
+import { useCallback, useEffect, useRef, useState } from "react";
+import { useWindowDimensions } from "react-native";
+import {
+  accessibilityLabel,
+  accessibilityHidden,
+  background,
+  buttonBorderShape,
+  buttonStyle,
+  disabled,
+  font,
+  foregroundStyle,
+  frame,
+  id as scrollTargetId,
+  lineSpacing,
+  onSubmit,
+  padding,
+  scrollDismissesKeyboard,
+  scrollPosition,
+  scrollTargetLayout,
+  shapes,
+  textFieldStyle,
+  tint,
+} from "@expo/ui/swift-ui/modifiers";
+import type { HousingIntent } from "../features/housing/intent";
+import {
+  EMPTY_HOUSING_INTENT,
+  buildIntentPrompt,
+  getMissingHousingPrompt,
+  mergeHousingIntent,
+  parseModelIntent,
+} from "../features/housing/intent";
+import {
+  requestHousingPrediction,
+  PredictionError,
+  type HousingPrediction,
+} from "../features/housing/prediction";
+import { localInference } from "../features/ml/engine";
+import { APP_COLORS, PRIMARY_ACTION_COLOR } from "../theme/colors";
+
+const AGENT_URL_KEY = "agent-service-url";
+const COURSE_PASSWORD_KEY = "course-access-password";
+
+type Message = {
+  id: string;
+  role: "user" | "assistant";
+  text: string;
+  prediction?: HousingPrediction;
+};
+
+function messageId(): string {
+  return `${Date.now().toString(36)}-${Math.random().toString(36).slice(2)}`;
+}
+
+function MessageBubble({
+  message,
+  rowWidth,
+}: {
+  message: Message;
+  rowWidth: number;
+}) {
+  const isUser = message.role === "user";
+  const foreground = isUser ? "#FFFFFF" : APP_COLORS.heading;
+
+  return (
+    <HStack
+      spacing={0}
+      modifiers={[
+        padding({ horizontal: 16 }),
+        frame({ width: rowWidth }),
+        scrollTargetId(message.id),
+      ]}
+    >
+      <HStack spacing={0} modifiers={[frame({ maxWidth: Infinity })]}>
+        {isUser ? <Spacer minLength={0} /> : null}
+        <VStack
+          alignment="leading"
+          spacing={8}
+          modifiers={[
+            padding({ all: 14 }),
+            background(
+              isUser ? APP_COLORS.userBubble : APP_COLORS.surface,
+              shapes.roundedRectangle({ cornerRadius: 18 }),
+            ),
+          ]}
+        >
+          <Text
+            modifiers={[
+              font({ size: 15, weight: "regular" }),
+              foregroundStyle(foreground),
+              lineSpacing(3),
+            ]}
+          >
+            {message.text}
+          </Text>
+          {message.prediction ? (
+            <VStack
+              alignment="leading"
+              spacing={5}
+              modifiers={[
+                padding({ all: 12 }),
+                background(
+                  isUser
+                    ? APP_COLORS.userBubbleAccent
+                    : APP_COLORS.surfaceAccent,
+                  shapes.roundedRectangle({ cornerRadius: 12 }),
+                ),
+              ]}
+            >
+              <Text
+                modifiers={[
+                  font({ size: 10, weight: "bold" }),
+                  foregroundStyle(isUser ? APP_COLORS.onBlue : APP_COLORS.muted),
+                ]}
+              >
+                PREDICTED PRICE PER M²
+              </Text>
+              <Text
+                modifiers={[
+                  font({ size: 23, weight: "bold" }),
+                  foregroundStyle(foreground),
+                ]}
+              >
+                {message.prediction.predicted_price_eur_m2.toLocaleString(
+                  "en-FI",
+                  {
+                    minimumFractionDigits: 2,
+                    maximumFractionDigits: 2,
+                  },
+                )}{" "}
+                EUR/m²
+              </Text>
+              <Text
+                modifiers={[
+                  font({ size: 13 }),
+                  foregroundStyle(isUser ? APP_COLORS.onBlue : APP_COLORS.text),
+                ]}
+              >
+                {message.prediction.Postinumero.trim()} ·{" "}
+                {message.prediction.Talotyyppi} · {message.prediction.Vuosi}
+              </Text>
+              <Text
+                modifiers={[
+                  font({ size: 11 }),
+                  foregroundStyle(isUser ? APP_COLORS.onBlue : APP_COLORS.muted),
+                ]}
+              >
+                Estimate only; not a total property price.
+              </Text>
+            </VStack>
+          ) : null}
+        </VStack>
+        {!isUser ? <Spacer minLength={0} /> : null}
+      </HStack>
+    </HStack>
+  );
+}
+
+export default function HomeScreen() {
+  const { width: screenWidth } = useWindowDimensions();
+  const [messages, setMessages] = useState<Message[]>([
+    {
+      id: "welcome",
+      role: "assistant",
+      text: "Tell me about a home in Helsinki, and I’ll help estimate its price per square metre. I’ll ask for the year, postal code, and home type.",
+    },
+  ]);
+  const [input, setInput] = useState("");
+  const [intent, setIntent] = useState<HousingIntent>(EMPTY_HOUSING_INTENT);
+  const [isSending, setIsSending] = useState(false);
+  const [agentUrl, setAgentUrl] = useState("");
+  const [coursePassword, setCoursePassword] = useState("");
+  const [accessLoaded, setAccessLoaded] = useState(false);
+  const [accessError, setAccessError] = useState<string | null>(null);
+  const composerText = useNativeState("");
+  const visibleMessageId = useNativeState<string | null>(null);
+  const hasMountedMessages = useRef(false);
+
+  useFocusEffect(
+    useCallback(() => {
+      let active = true;
+      setAccessLoaded(false);
+      setAccessError(null);
+      Promise.all([
+        SecureStore.getItemAsync(AGENT_URL_KEY),
+        SecureStore.getItemAsync(COURSE_PASSWORD_KEY),
+      ])
+        .then(([savedUrl, savedPassword]) => {
+          if (!active) return;
+          setAgentUrl(savedUrl ?? process.env.EXPO_PUBLIC_AGENT_URL ?? "");
+          setCoursePassword(savedPassword ?? "");
+        })
+        .catch((error: unknown) => {
+          if (active) {
+            console.error("Couldn't load saved service details.", error);
+            setAccessError(
+              "We couldn't load your saved details. Please check Settings and try again.",
+            );
+          }
+        })
+        .finally(() => {
+          if (active) setAccessLoaded(true);
+        });
+      return () => {
+        active = false;
+      };
+    }, []),
+  );
+
+  useEffect(() => {
+    if (!hasMountedMessages.current) {
+      hasMountedMessages.current = true;
+      return;
+    }
+    const target = isSending
+      ? "thinking"
+      : (messages[messages.length - 1]?.id ?? null);
+    if (target) visibleMessageId.set(target);
+  }, [isSending, messages, visibleMessageId]);
+
+  async function sendMessage() {
+    const userMessage = input.trim();
+    if (!userMessage || isSending) return;
+    setInput("");
+    composerText.set("");
+    setMessages((current) => [
+      ...current,
+      { id: messageId(), role: "user", text: userMessage },
+    ]);
+
+    setIsSending(true);
+    try {
+      let raw: string;
+      try {
+        raw = await localInference.generate(
+          buildIntentPrompt(userMessage, intent),
+        );
+      } catch (error) {
+        console.error("Assistant couldn't process the message.", error);
+        setMessages((current) => [
+          ...current,
+          {
+            id: messageId(),
+            role: "assistant",
+            text: "I couldn't understand your request just now. Please try again.",
+          },
+        ]);
+        return;
+      }
+      const extracted = parseModelIntent(raw);
+      if (!extracted) {
+        setMessages((current) => [
+          ...current,
+          {
+            id: messageId(),
+            role: "assistant",
+            text: "I couldn't understand that. Please try asking in a different way.",
+          },
+        ]);
+        return;
+      }
+      if (!extracted.inScope) {
+        setIntent(EMPTY_HOUSING_INTENT);
+        setMessages((current) => [
+          ...current,
+          {
+            id: messageId(),
+            role: "assistant",
+            text: "I can help estimate home prices in Helsinki per square metre. Please tell me the year, postal code, and home type.",
+          },
+        ]);
+        return;
+      }
+
+      const nextIntent = mergeHousingIntent(intent, extracted);
+      setIntent(nextIntent);
+      const missingPrompt = getMissingHousingPrompt(nextIntent);
+      if (missingPrompt) {
+        setMessages((current) => [
+          ...current,
+          { id: messageId(), role: "assistant", text: missingPrompt },
+        ]);
+        return;
+      }
+
+      if (!accessLoaded || !agentUrl || !coursePassword) {
+        setMessages((current) => [
+          ...current,
+          {
+            id: messageId(),
+            role: "assistant",
+            text: "To get an estimate, first add your service details in Settings. I’ll take you there now.",
+          },
+        ]);
+        router.push("/settings");
+        return;
+      }
+
+      const result = await requestHousingPrediction(
+        agentUrl,
+        coursePassword,
+        nextIntent,
+      );
+      setMessages((current) => [
+        ...current,
+        {
+          id: messageId(),
+          role: "assistant",
+          text: "Here’s an estimated price per square metre for the home you described.",
+          prediction: result,
+        },
+      ]);
+      setIntent(EMPTY_HOUSING_INTENT);
+    } catch (error) {
+      setMessages((current) => [
+        ...current,
+        {
+          id: messageId(),
+          role: "assistant",
+          text:
+            error instanceof PredictionError
+              ? error.message
+              : "We couldn't get an estimate right now. Please try again.",
+        },
+      ]);
+      if (!(error instanceof PredictionError)) {
+        console.error("Housing estimate request failed.", error);
+      }
+    } finally {
+      setIsSending(false);
+    }
+  }
+
+  return (
+    <Host
+      style={{ flex: 1 }}
+      colorScheme="light"
+      seedColor={PRIMARY_ACTION_COLOR}
+    >
+      <VStack
+        spacing={0}
+        modifiers={[
+          frame({ maxWidth: Infinity, maxHeight: Infinity }),
+          background(APP_COLORS.background),
+        ]}
+      >
+        <VStack
+          alignment="leading"
+          spacing={4}
+          modifiers={[
+            padding({ top: 14, horizontal: 20, bottom: 14 }),
+            frame({ maxWidth: Infinity, alignment: "leading" }),
+          ]}
+        >
+          <Text
+            modifiers={[
+              font({ size: 11, weight: "bold", smallCaps: true }),
+              foregroundStyle(APP_COLORS.eyebrow),
+            ]}
+          >
+            HEL HOUSING HUNTER
+          </Text>
+          <Text
+            modifiers={[
+              font({ textStyle: "title2", weight: "bold" }),
+              foregroundStyle(APP_COLORS.heading),
+            ]}
+          >
+            Estimate with confidence
+          </Text>
+        </VStack>
+
+        {accessError ? (
+          <Text
+            modifiers={[
+              padding({ horizontal: 18, bottom: 8 }),
+              font({ size: 13, weight: "medium" }),
+              foregroundStyle(APP_COLORS.error),
+              accessibilityLabel("Saved settings error"),
+            ]}
+          >
+            {accessError}
+          </Text>
+        ) : null}
+
+        <ScrollView
+          modifiers={[
+            frame({ maxWidth: Infinity, maxHeight: Infinity }),
+            scrollPosition(visibleMessageId, { anchor: "bottom" }),
+            scrollDismissesKeyboard("interactively"),
+          ]}
+          showsIndicators={false}
+        >
+          <VStack
+            alignment="leading"
+            spacing={12}
+            modifiers={[
+              padding({ vertical: 12 }),
+              frame({ maxWidth: Infinity }),
+              scrollTargetLayout(),
+            ]}
+          >
+            {messages.map((message) => (
+              <MessageBubble
+                key={message.id}
+                message={message}
+                rowWidth={screenWidth}
+              />
+            ))}
+            {isSending ? (
+              <Text
+                modifiers={[
+                  padding({ horizontal: 30, vertical: 6 }),
+                  font({ size: 13, weight: "regular" }),
+                  foregroundStyle(APP_COLORS.muted),
+                  frame({ maxWidth: Infinity, alignment: "leading" }),
+                  scrollTargetId("thinking"),
+                ]}
+              >
+                Thinking locally…
+              </Text>
+            ) : null}
+          </VStack>
+        </ScrollView>
+
+        <VStack
+          spacing={6}
+          modifiers={[
+            padding({
+              horizontal: 12,
+              top: 10,
+              bottom: 4,
+            }),
+            background(APP_COLORS.surface),
+            frame({ maxWidth: Infinity }),
+          ]}
+        >
+          <HStack spacing={10} modifiers={[frame({ maxWidth: Infinity })]}>
+            <TextField
+              text={composerText}
+              onTextChange={setInput}
+              placeholder="e.g. 2025, 00100, kerrostalo yksiöt"
+              modifiers={[
+                accessibilityLabel("Housing estimate message"),
+                textFieldStyle("roundedBorder"),
+                font({ size: 16 }),
+                foregroundStyle(APP_COLORS.heading),
+                frame({ maxWidth: Infinity }),
+                onSubmit(() => {
+                  void sendMessage();
+                }),
+              ]}
+            />
+            <Button
+              onPress={() => void sendMessage()}
+              modifiers={[
+                accessibilityLabel("Send message"),
+                buttonStyle("borderedProminent"),
+                buttonBorderShape("capsule"),
+                tint(PRIMARY_ACTION_COLOR),
+                disabled(isSending || !input.trim()),
+              ]}
+            >
+              <Image systemName="arrow.up" />
+            </Button>
+          </HStack>
+          <Text
+            modifiers={[
+              font({ size: 11 }),
+              foregroundStyle(APP_COLORS.muted),
+              frame({ maxWidth: Infinity, alignment: "center" }),
+            ]}
+          >
+            Estimates are for guidance only and may not reflect a final sale price.
+          </Text>
+        </VStack>
+      </VStack>
+    </Host>
+  );
+}

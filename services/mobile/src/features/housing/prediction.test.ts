@@ -52,7 +52,7 @@ describe("requestHousingPrediction", () => {
     expect(result.predicted_price_eur_m2).toBe(8123.45);
   });
 
-  test("surfaces rejected access credentials", async () => {
+  test("gives helpful guidance when access credentials are rejected", async () => {
     const fetcher: typeof fetch = async () =>
       Response.json({ detail: "Course password required." }, { status: 401 });
 
@@ -63,13 +63,15 @@ describe("requestHousingPrediction", () => {
         intent,
         fetcher,
       ),
-    ).rejects.toThrow("Course password required.");
+    ).rejects.toThrow(
+      "Your course password wasn't accepted. Check it in Settings and try again.",
+    );
   });
 
   test("rejects malformed or insecure agent URLs", () => {
     expect(() => validateAgentUrl("not a url")).toThrow(PredictionError);
     expect(() => validateAgentUrl("http://agent.example.org")).toThrow(
-      "must use HTTPS",
+      "starts with https://",
     );
   });
 });

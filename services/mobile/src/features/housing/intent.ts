@@ -107,20 +107,22 @@ export function mergeHousingIntent(
 
 export function getMissingHousingPrompt(intent: HousingIntent): string | null {
   if (intent.invalidFields.includes("year")) {
-    return "That year is outside the supported range. Choose 2015–2025.";
+    return "I can estimate years from 2015 to 2025. Which year should I use?";
   }
-  if (intent.year === null) return "Which year should I use? Choose 2015–2025.";
+  if (intent.year === null) {
+    return "What year are you interested in? I can estimate 2015–2025.";
+  }
   if (intent.invalidFields.includes("postalCode")) {
-    return "Please enter a 5-digit Helsinki postal code.";
+    return "That postal code doesn't look right. Please enter a 5-digit Helsinki postal code.";
   }
   if (intent.postalCode === null) {
-    return "What Helsinki postal code should I use? Please enter a 5-digit code.";
+    return "What is the Helsinki postal code? Please enter the 5-digit code.";
   }
   if (intent.invalidFields.includes("housingType")) {
-    return `That housing type is not supported. Choose one: ${SUPPORTED_HOUSING_TYPES.join(", ")}.`;
+    return `I can't estimate that home type yet. Choose one: ${SUPPORTED_HOUSING_TYPES.join(", ")}.`;
   }
   if (intent.housingType === null) {
-    return `Which housing type? Choose one: ${SUPPORTED_HOUSING_TYPES.join(", ")}.`;
+    return `What kind of home are you interested in? Choose one: ${SUPPORTED_HOUSING_TYPES.join(", ")}.`;
   }
   return null;
 }

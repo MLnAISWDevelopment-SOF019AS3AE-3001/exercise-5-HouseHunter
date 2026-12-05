@@ -1,4 +1,4 @@
-import { NativeTabs } from "expo-router/native-tabs";
+import { Stack } from "expo-router";
 import { StatusBar } from "expo-status-bar";
 import { SafeAreaProvider } from "react-native-safe-area-context";
 import { ModelStartupGate } from "../features/ml/ModelStartupGate";
@@ -8,20 +8,7 @@ export default function RootLayout() {
     <SafeAreaProvider>
       <StatusBar style="dark" />
       <ModelStartupGate>
-        <NativeTabs>
-          <NativeTabs.Trigger name="index">
-            <NativeTabs.Trigger.Label>Estimate</NativeTabs.Trigger.Label>
-            <NativeTabs.Trigger.Icon
-              sf={{ default: "house", selected: "house.fill" }}
-            />
-          </NativeTabs.Trigger>
-          <NativeTabs.Trigger name="settings">
-            <NativeTabs.Trigger.Label>Settings</NativeTabs.Trigger.Label>
-            <NativeTabs.Trigger.Icon
-              sf={{ default: "gearshape", selected: "gearshape.fill" }}
-            />
-          </NativeTabs.Trigger>
-        </NativeTabs>
+        <Stack screenOptions={{ headerShown: false }} />
       </ModelStartupGate>
     </SafeAreaProvider>
   );
