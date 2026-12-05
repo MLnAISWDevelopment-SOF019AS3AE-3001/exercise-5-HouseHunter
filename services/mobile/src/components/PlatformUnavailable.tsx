@@ -1,12 +1,14 @@
-import { Text, View } from "react-native";
-import { APP_COLORS } from "../theme/colors";
+import { Text, useColorScheme, View } from "react-native";
+import { getAppColors } from "../theme/colors";
 
 export function PlatformUnavailable() {
+  const colors = getAppColors(useColorScheme());
+
   return (
     <View
       style={{
         alignItems: "center",
-        backgroundColor: APP_COLORS.background,
+        backgroundColor: colors.background,
         flex: 1,
         justifyContent: "center",
         padding: 28,
@@ -14,7 +16,7 @@ export function PlatformUnavailable() {
     >
       <Text
         style={{
-          color: APP_COLORS.heading,
+          color: colors.heading,
           fontSize: 24,
           fontWeight: "700",
           marginBottom: 10,
@@ -24,7 +26,7 @@ export function PlatformUnavailable() {
       </Text>
       <Text
         style={{
-          color: APP_COLORS.text,
+          color: colors.text,
           fontSize: 16,
           lineHeight: 23,
           textAlign: "center",

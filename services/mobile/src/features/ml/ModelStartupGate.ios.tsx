@@ -9,6 +9,7 @@ import {
   VStack,
 } from "@expo/ui/swift-ui";
 import { useCallback, useEffect, useRef, useState } from "react";
+import { useColorScheme } from "react-native";
 import type { ReactNode } from "react";
 import {
   accessibilityLabel,
@@ -24,7 +25,9 @@ import {
 } from "@expo/ui/swift-ui/modifiers";
 import { localInference } from "./engine";
 import type { LocalModelInfo } from "../../../modules/househunter-mlx/src";
-import { APP_COLORS, PRIMARY_ACTION_COLOR } from "../../theme/colors";
+import {
+  getAppColors,
+} from "../../theme/colors";
 
 type Props = {
   children: ReactNode;
@@ -33,6 +36,8 @@ type Props = {
 type StartupPhase = "downloading" | "loading" | "ready" | "error";
 
 export function ModelStartupGate({ children }: Props) {
+  const colorScheme = useColorScheme();
+  const colors = getAppColors(colorScheme);
   const [phase, setPhase] = useState<StartupPhase>("downloading");
   const [progress, setProgress] = useState(0);
   const [errorText, setErrorText] = useState<string | null>(null);
@@ -79,7 +84,9 @@ export function ModelStartupGate({ children }: Props) {
         setPhase(nextProgress >= 1 ? "loading" : "downloading");
       },
     );
-    void loadModel();
+    queueMicrotask(() => {
+      if (isMounted.current) void loadModel();
+    });
 
     return () => {
       isMounted.current = false;
@@ -94,8 +101,8 @@ export function ModelStartupGate({ children }: Props) {
   return (
     <Host
       style={{ flex: 1 }}
-      colorScheme="light"
-      seedColor={PRIMARY_ACTION_COLOR}
+      colorScheme={colorScheme === "dark" ? "dark" : "light"}
+      seedColor={colors.action}
     >
       <VStack
         alignment="center"
@@ -103,7 +110,7 @@ export function ModelStartupGate({ children }: Props) {
         modifiers={[
           padding({ all: 24 }),
           frame({ maxWidth: Infinity, maxHeight: Infinity }),
-          background(APP_COLORS.background),
+          background(colors.background),
         ]}
       >
         <Spacer minLength={16} />
@@ -113,7 +120,7 @@ export function ModelStartupGate({ children }: Props) {
           modifiers={[
             padding({ all: 24 }),
             background(
-              APP_COLORS.surface,
+              colors.surface,
               shapes.roundedRectangle({ cornerRadius: 24 }),
             ),
             frame({ maxWidth: 460 }),
@@ -122,7 +129,7 @@ export function ModelStartupGate({ children }: Props) {
           <Text
             modifiers={[
               font({ textStyle: "caption2", weight: "bold", smallCaps: true }),
-              foregroundStyle(APP_COLORS.eyebrow),
+              foregroundStyle(colors.eyebrow),
             ]}
           >
             HEL HOUSING HUNTER
@@ -130,7 +137,7 @@ export function ModelStartupGate({ children }: Props) {
           <Text
             modifiers={[
               font({ textStyle: "title", weight: "bold" }),
-              foregroundStyle(APP_COLORS.heading),
+              foregroundStyle(colors.heading),
             ]}
           >
             Getting your assistant ready
@@ -138,7 +145,7 @@ export function ModelStartupGate({ children }: Props) {
           <Text
             modifiers={[
               font({ textStyle: "body" }),
-              foregroundStyle(APP_COLORS.text),
+              foregroundStyle(colors.text),
             ]}
           >
             Your housing assistant will be ready soon. This may take a little
@@ -151,7 +158,7 @@ export function ModelStartupGate({ children }: Props) {
                 modifiers={[
                   accessibilityLabel("Assistant setup error"),
                   font({ textStyle: "subheadline", weight: "medium" }),
-                  foregroundStyle(APP_COLORS.error),
+                  foregroundStyle(colors.error),
                 ]}
               >
                 {errorText}
@@ -162,7 +169,7 @@ export function ModelStartupGate({ children }: Props) {
                   accessibilityLabel("Try again"),
                   buttonStyle("borderedProminent"),
                   buttonBorderShape("capsule"),
-                  tint(PRIMARY_ACTION_COLOR),
+                  tint(colors.action),
                 ]}
               >
                 <Image systemName="arrow.clockwise" />
@@ -178,7 +185,7 @@ export function ModelStartupGate({ children }: Props) {
                 <Text
                   modifiers={[
                     font({ textStyle: "subheadline", weight: "semibold" }),
-                    foregroundStyle(APP_COLORS.heading),
+                    foregroundStyle(colors.heading),
                   ]}
                 >
                   {phase === "loading"
@@ -189,7 +196,7 @@ export function ModelStartupGate({ children }: Props) {
                 <Text
                   modifiers={[
                     font({ textStyle: "subheadline", weight: "bold" }),
-                    foregroundStyle(PRIMARY_ACTION_COLOR),
+                    foregroundStyle(colors.action),
                   ]}
                 >
                   {percentage}%
@@ -202,13 +209,13 @@ export function ModelStartupGate({ children }: Props) {
                     `Assistant setup ${percentage}% complete`,
                   ),
                   frame({ maxWidth: Infinity }),
-                  tint(PRIMARY_ACTION_COLOR),
+                  tint(colors.action),
                 ]}
               />
               <Text
                 modifiers={[
                   font({ textStyle: "footnote" }),
-                  foregroundStyle(APP_COLORS.muted),
+                  foregroundStyle(colors.muted),
                 ]}
               >
                 {phase === "downloading"

@@ -14,10 +14,9 @@ import {
 import { router, useFocusEffect } from "expo-router";
 import * as SecureStore from "expo-secure-store";
 import { useCallback, useEffect, useRef, useState } from "react";
-import { useWindowDimensions } from "react-native";
+import { useColorScheme, useWindowDimensions } from "react-native";
 import {
   accessibilityLabel,
-  accessibilityHidden,
   background,
   buttonBorderShape,
   buttonStyle,
@@ -55,7 +54,9 @@ import {
   parseLocalReasoningResponse,
   REASONING_MODE_KEY,
 } from "../features/ml/reasoning";
-import { APP_COLORS, PRIMARY_ACTION_COLOR } from "../theme/colors";
+import {
+  getAppColors,
+} from "../theme/colors";
 
 const AGENT_URL_KEY = "agent-service-url";
 const COURSE_PASSWORD_KEY = "course-access-password";
@@ -82,8 +83,9 @@ function MessageBubble({
   message: Message;
   rowWidth: number;
 }) {
+  const colors = getAppColors(useColorScheme());
   const isUser = message.role === "user";
-  const foreground = isUser ? "#FFFFFF" : APP_COLORS.heading;
+  const foreground = isUser ? "#FFFFFF" : colors.heading;
   const maxTextWidth =
     rowWidth * MAX_BUBBLE_WIDTH_RATIO - BUBBLE_HORIZONTAL_PADDING;
   const constrainTextWidth = message.text.length > 28;
@@ -105,7 +107,7 @@ function MessageBubble({
           modifiers={[
             padding({ all: 14 }),
             background(
-              isUser ? APP_COLORS.userBubble : APP_COLORS.surface,
+              isUser ? colors.userBubble : colors.surface,
               shapes.roundedRectangle({ cornerRadius: 18 }),
             ),
           ]}
@@ -116,7 +118,7 @@ function MessageBubble({
               modifiers={[
                 frame({ maxWidth: maxTextWidth, alignment: "leading" }),
                 font({ textStyle: "caption", weight: "regular" }),
-                foregroundStyle(APP_COLORS.muted),
+                foregroundStyle(colors.muted),
               ]}
             >
               <DisclosureGroup.Label>
@@ -124,7 +126,7 @@ function MessageBubble({
                   modifiers={[
                     font({ textStyle: "caption", weight: "regular" }),
                     foregroundStyle(
-                      isUser ? APP_COLORS.onBlue : PRIMARY_ACTION_COLOR,
+                      isUser ? colors.onBlue : colors.action,
                     ),
                   ]}
                 >
@@ -134,7 +136,7 @@ function MessageBubble({
               <Text
                 modifiers={[
                   font({ textStyle: "caption" }),
-                  foregroundStyle(APP_COLORS.muted),
+                  foregroundStyle(colors.muted),
                   lineSpacing(2),
                   frame({ maxWidth: maxTextWidth, alignment: "leading" }),
                 ]}
@@ -163,8 +165,8 @@ function MessageBubble({
                 padding({ all: 12 }),
                 background(
                   isUser
-                    ? APP_COLORS.userBubbleAccent
-                    : APP_COLORS.surfaceAccent,
+                    ? colors.userBubbleAccent
+                    : colors.surfaceAccent,
                   shapes.roundedRectangle({ cornerRadius: 12 }),
                 ),
               ]}
@@ -172,7 +174,7 @@ function MessageBubble({
               <Text
                 modifiers={[
                   font({ textStyle: "caption2", weight: "bold" }),
-                  foregroundStyle(isUser ? APP_COLORS.onBlue : APP_COLORS.muted),
+                  foregroundStyle(isUser ? colors.onBlue : colors.muted),
                 ]}
               >
                 PREDICTED PRICE PER M²
@@ -195,7 +197,7 @@ function MessageBubble({
               <Text
                 modifiers={[
                   font({ textStyle: "footnote" }),
-                  foregroundStyle(isUser ? APP_COLORS.onBlue : APP_COLORS.text),
+                  foregroundStyle(isUser ? colors.onBlue : colors.text),
                 ]}
               >
                 {message.prediction.Postinumero.trim()} ·{" "}
@@ -204,7 +206,7 @@ function MessageBubble({
               <Text
                 modifiers={[
                   font({ textStyle: "caption2" }),
-                  foregroundStyle(isUser ? APP_COLORS.onBlue : APP_COLORS.muted),
+                  foregroundStyle(isUser ? colors.onBlue : colors.muted),
                 ]}
               >
                 Estimate only; not a total property price.
@@ -220,6 +222,8 @@ function MessageBubble({
 
 export default function HomeScreen() {
   const { width: screenWidth } = useWindowDimensions();
+  const colorScheme = useColorScheme();
+  const colors = getAppColors(colorScheme);
   const [messages, setMessages] = useState<Message[]>([
     {
       id: "welcome",
@@ -450,14 +454,14 @@ export default function HomeScreen() {
   return (
     <Host
       style={{ flex: 1 }}
-      colorScheme="light"
-      seedColor={PRIMARY_ACTION_COLOR}
+      colorScheme={colorScheme === "dark" ? "dark" : "light"}
+      seedColor={colors.action}
     >
       <VStack
         spacing={0}
         modifiers={[
           frame({ maxWidth: Infinity, maxHeight: Infinity }),
-          background(APP_COLORS.background),
+          background(colors.background),
         ]}
       >
         <VStack
@@ -471,7 +475,7 @@ export default function HomeScreen() {
           <Text
             modifiers={[
               font({ textStyle: "caption2", weight: "bold", smallCaps: true }),
-              foregroundStyle(APP_COLORS.eyebrow),
+              foregroundStyle(colors.eyebrow),
             ]}
           >
             HEL HOUSING HUNTER
@@ -479,7 +483,7 @@ export default function HomeScreen() {
           <Text
             modifiers={[
               font({ textStyle: "title2", weight: "bold" }),
-              foregroundStyle(APP_COLORS.heading),
+              foregroundStyle(colors.heading),
             ]}
           >
             Estimate with confidence
@@ -491,7 +495,7 @@ export default function HomeScreen() {
             modifiers={[
               padding({ horizontal: 18, bottom: 8 }),
               font({ textStyle: "footnote", weight: "medium" }),
-              foregroundStyle(APP_COLORS.error),
+              foregroundStyle(colors.error),
               accessibilityLabel("Saved settings error"),
             ]}
           >
@@ -528,7 +532,7 @@ export default function HomeScreen() {
                 modifiers={[
                   padding({ horizontal: 30, vertical: 6 }),
                   font({ textStyle: "footnote", weight: "regular" }),
-                  foregroundStyle(APP_COLORS.muted),
+                  foregroundStyle(colors.muted),
                   frame({ maxWidth: Infinity, alignment: "leading" }),
                   scrollTargetId("thinking"),
                 ]}
@@ -547,7 +551,7 @@ export default function HomeScreen() {
               top: 10,
               bottom: 4,
             }),
-            background(APP_COLORS.surface),
+            background(colors.surface),
             frame({ maxWidth: Infinity }),
           ]}
         >
@@ -560,7 +564,7 @@ export default function HomeScreen() {
                 accessibilityLabel("Housing estimate message"),
                 textFieldStyle("roundedBorder"),
                 font({ textStyle: "body" }),
-                foregroundStyle(APP_COLORS.heading),
+                foregroundStyle(colors.heading),
                 frame({ maxWidth: Infinity }),
                 onSubmit(() => {
                   void sendMessage();
@@ -573,7 +577,7 @@ export default function HomeScreen() {
                 accessibilityLabel("Send message"),
                 buttonStyle("borderedProminent"),
                 buttonBorderShape("capsule"),
-                tint(PRIMARY_ACTION_COLOR),
+                tint(colors.action),
                 disabled(isSending || !input.trim()),
               ]}
             >
@@ -583,7 +587,7 @@ export default function HomeScreen() {
           <Text
             modifiers={[
               font({ textStyle: "caption2" }),
-              foregroundStyle(APP_COLORS.muted),
+              foregroundStyle(colors.muted),
               frame({ maxWidth: Infinity, alignment: "center" }),
             ]}
           >

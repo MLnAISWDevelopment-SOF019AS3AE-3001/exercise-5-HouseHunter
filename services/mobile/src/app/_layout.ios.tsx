@@ -1,15 +1,19 @@
 import { NativeTabs } from "expo-router/native-tabs";
 import { StatusBar } from "expo-status-bar";
+import { useColorScheme } from "react-native";
 import { SafeAreaProvider } from "react-native-safe-area-context";
 import { ModelStartupGate } from "../features/ml/ModelStartupGate";
-import { PRIMARY_ACTION_COLOR } from "../theme/colors";
+import { getAppColors } from "../theme/colors";
 
 export default function RootLayout() {
+  const colorScheme = useColorScheme();
+  const tintColor = getAppColors(colorScheme).action;
+
   return (
     <SafeAreaProvider>
-      <StatusBar style="dark" />
+      <StatusBar style="auto" />
       <ModelStartupGate>
-        <NativeTabs tintColor={PRIMARY_ACTION_COLOR}>
+        <NativeTabs tintColor={tintColor}>
           <NativeTabs.Trigger name="index">
             <NativeTabs.Trigger.Label>Estimate</NativeTabs.Trigger.Label>
             <NativeTabs.Trigger.Icon

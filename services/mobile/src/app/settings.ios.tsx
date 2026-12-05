@@ -14,6 +14,7 @@ import { Checkbox } from "@expo/ui";
 import * as SecureStore from "expo-secure-store";
 import { useFocusEffect } from "expo-router";
 import { useCallback, useEffect, useRef, useState } from "react";
+import { useColorScheme } from "react-native";
 import {
   accessibilityLabel,
   background,
@@ -22,7 +23,6 @@ import {
   frame,
   keyboardType,
   padding,
-  shapes,
   textFieldStyle,
   textInputAutocapitalization,
   autocorrectionDisabled,
@@ -32,7 +32,7 @@ import {
   validateAgentUrl,
 } from "../features/housing/prediction";
 import { REASONING_MODE_KEY } from "../features/ml/reasoning";
-import { APP_COLORS, PRIMARY_ACTION_COLOR } from "../theme/colors";
+import { getAppColors } from "../theme/colors";
 
 const AGENT_URL_KEY = "agent-service-url";
 const COURSE_PASSWORD_KEY = "course-access-password";
@@ -49,6 +49,8 @@ type SaveStatus = {
 };
 
 export default function SettingsScreen() {
+  const colorScheme = useColorScheme();
+  const colors = getAppColors(colorScheme);
   const [loading, setLoading] = useState(true);
   const [dialog, setDialog] = useState<Dialog | null>(null);
   const [urlStatus, setUrlStatus] = useState<SaveStatus | null>(null);
@@ -175,8 +177,8 @@ export default function SettingsScreen() {
   return (
     <Host
       style={{ flex: 1 }}
-      colorScheme="light"
-      seedColor={PRIMARY_ACTION_COLOR}
+      colorScheme={colorScheme === "dark" ? "dark" : "light"}
+      seedColor={colors.action}
     >
       <Alert
         title={dialog?.title ?? ""}
@@ -192,14 +194,14 @@ export default function SettingsScreen() {
               spacing={12}
               modifiers={[
                 frame({ maxWidth: Infinity, maxHeight: Infinity }),
-                background(APP_COLORS.background),
+                background(colors.background),
               ]}
             >
               <ProgressView />
               <Text
                 modifiers={[
                   font({ textStyle: "subheadline", weight: "medium" }),
-                  foregroundStyle(APP_COLORS.text),
+                  foregroundStyle(colors.text),
                 ]}
               >
                 Loading saved access…
@@ -209,7 +211,7 @@ export default function SettingsScreen() {
             <ScrollView
               modifiers={[
                 frame({ maxWidth: Infinity, maxHeight: Infinity }),
-                background(APP_COLORS.background),
+                background(colors.background),
               ]}
               showsIndicators={false}
             >
@@ -225,7 +227,7 @@ export default function SettingsScreen() {
                 <Text
                   modifiers={[
                     font({ textStyle: "title2", weight: "bold" }),
-                    foregroundStyle(APP_COLORS.heading),
+                    foregroundStyle(colors.heading),
                   ]}
                 >
                   Get started with estimates
@@ -233,7 +235,7 @@ export default function SettingsScreen() {
                 <Text
                   modifiers={[
                     font({ textStyle: "body" }),
-                    foregroundStyle(APP_COLORS.text),
+                    foregroundStyle(colors.text),
                   ]}
                 >
                   Enter the website address and access password you received.
@@ -245,7 +247,7 @@ export default function SettingsScreen() {
                   <Text
                     modifiers={[
                       font({ textStyle: "subheadline", weight: "semibold" }),
-                      foregroundStyle(APP_COLORS.heading),
+                      foregroundStyle(colors.heading),
                     ]}
                   >
                     Service website address
@@ -263,7 +265,7 @@ export default function SettingsScreen() {
                       textInputAutocapitalization("never"),
                       autocorrectionDisabled(),
                       font({ textStyle: "body" }),
-                      foregroundStyle(APP_COLORS.heading),
+                      foregroundStyle(colors.heading),
                       frame({ maxWidth: Infinity }),
                     ]}
                   />
@@ -273,8 +275,8 @@ export default function SettingsScreen() {
                         font({ textStyle: "caption", weight: "medium" }),
                         foregroundStyle(
                           urlStatus.isError
-                            ? APP_COLORS.error
-                            : APP_COLORS.status,
+                            ? colors.error
+                            : colors.status,
                         ),
                         accessibilityLabel(
                           urlStatus.isError
@@ -292,7 +294,7 @@ export default function SettingsScreen() {
                   <Text
                     modifiers={[
                       font({ textStyle: "subheadline", weight: "semibold" }),
-                      foregroundStyle(APP_COLORS.heading),
+                      foregroundStyle(colors.heading),
                     ]}
                   >
                     Course access password
@@ -309,7 +311,7 @@ export default function SettingsScreen() {
                       textInputAutocapitalization("never"),
                       autocorrectionDisabled(),
                       font({ textStyle: "body" }),
-                      foregroundStyle(APP_COLORS.heading),
+                      foregroundStyle(colors.heading),
                       frame({ maxWidth: Infinity }),
                     ]}
                   />
@@ -319,8 +321,8 @@ export default function SettingsScreen() {
                         font({ textStyle: "caption", weight: "medium" }),
                         foregroundStyle(
                           passwordStatus.isError
-                            ? APP_COLORS.error
-                            : APP_COLORS.status,
+                            ? colors.error
+                            : colors.status,
                         ),
                         accessibilityLabel(
                           passwordStatus.isError
@@ -349,7 +351,7 @@ export default function SettingsScreen() {
                   <Text
                     modifiers={[
                       font({ textStyle: "footnote" }),
-                      foregroundStyle(APP_COLORS.muted),
+                      foregroundStyle(colors.muted),
                     ]}
                   >
                     Ask the local iPhone model to reason before responding.
@@ -360,7 +362,7 @@ export default function SettingsScreen() {
                 <Text
                   modifiers={[
                     font({ textStyle: "footnote" }),
-                    foregroundStyle(APP_COLORS.muted),
+                    foregroundStyle(colors.muted),
                   ]}
                 >
                   Your password is saved securely on this iPhone and used only
@@ -369,7 +371,7 @@ export default function SettingsScreen() {
                 <Text
                   modifiers={[
                     font({ textStyle: "caption" }),
-                    foregroundStyle(APP_COLORS.muted),
+                    foregroundStyle(colors.muted),
                     accessibilityLabel("Automatic save information"),
                   ]}
                 >

@@ -9,10 +9,11 @@
     ],
     "orientation": "portrait",
     "icon": "./assets/icon.png",
-    "userInterfaceStyle": "light",
+    "userInterfaceStyle": "automatic",
     "ios": {
       "bundleIdentifier": "fi.hel.housinghunter",
       "deploymentTarget": "17.0",
+      "userInterfaceStyle": "automatic",
       "supportsTablet": true
     },
     "plugins": [
