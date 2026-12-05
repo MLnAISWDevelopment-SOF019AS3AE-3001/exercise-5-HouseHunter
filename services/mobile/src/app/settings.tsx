@@ -126,6 +126,7 @@ export default function SettingsScreen() {
         <Text style={styles.label}>Response guardrails</Text>
       </Pressable>}
       <Text style={styles.subtitle}>This setting applies to all chats and is saved immediately.</Text>
+      <Text style={styles.subtitle}>Model reasoning is shown separately and is unverified even when response guardrails are on.</Text>
       {showWarnings === null ? <Text style={styles.subtitle}>Guardrails warnings setting is loading or unavailable.</Text> :
       <Pressable accessibilityRole="checkbox" accessibilityLabel="Show guardrails warnings" accessibilityState={{ checked: showWarnings, disabled: savingWarnings || busy }} disabled={savingWarnings || busy} onPress={() => setWarningPreference(!showWarnings)} style={[styles.row, { alignItems: "center" }, (savingWarnings || busy) && { opacity: 0.5 }]}>
         <View style={{ width: 22, height: 22, borderWidth: 1, borderColor: colors.accent, borderRadius: 4, alignItems: "center", justifyContent: "center", backgroundColor: showWarnings ? colors.accent : colors.white }}>
@@ -133,7 +134,7 @@ export default function SettingsScreen() {
         </View>
         <Text style={styles.label}>Show guardrails warnings</Text>
       </Pressable>}
-      <Text style={styles.subtitle}>Dismiss a warning or change this setting to hide or show warning banners in all chats and Settings. Guardrails-off response labels remain visible.</Text>
+      <Text style={styles.subtitle}>Dismiss a warning or change this setting to hide or show warning banners in all chats and Settings. Response warning icons remain visible.</Text>
       {guardrails === false && showWarnings && <GuardrailsWarning onDismiss={() => setWarningPreference(false)} disabled={savingWarnings || busy} />}
     </View>
     <View style={styles.card}>

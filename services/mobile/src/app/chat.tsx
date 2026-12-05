@@ -1,7 +1,7 @@
 import { initLlama, LlamaContext } from "llama.rn";
 import { useFocusEffect } from "expo-router";
 import { useCallback, useEffect, useRef, useState } from "react";
-import { ActivityIndicator, KeyboardAvoidingView, Platform, Pressable, ScrollView, ScrollViewInstance, StyleSheet, Text, TextInput, View } from "react-native";
+import { ActivityIndicator, Alert, KeyboardAvoidingView, Platform, Pressable, ScrollView, ScrollViewInstance, StyleSheet, Text, TextInput, View } from "react-native";
 import { agentTurn, ChatMessage, instructions, predictionTool, unguardedInstructions } from "../agent";
 import { streamFollowup } from "../followup";
 import { getModelPath } from "../model";
@@ -9,7 +9,33 @@ import { predict } from "../prediction";
 import { loadGuardrailsWarnings, loadResponseGuardrails, loadSettings, saveGuardrailsWarnings } from "../settings";
 import { colors, ErrorText, GuardrailsWarning, messageOf, Screen, styles } from "../ui";
 
-type DisplayMessage = ChatMessage & { guardrailsOff?: boolean };
+type DisplayMessage = ChatMessage & { guardrailsOff?: boolean; reasoning?: string };
+
+function WarningIcon({ title, message }: { title: string; message: string }) {
+  return <Pressable accessibilityRole="button" accessibilityLabel={`${title}. Show details`} onPress={() => Alert.alert(title, message)} style={chatStyles.warningButton}>
+    <View style={chatStyles.warningIcon}><Text accessible={false} style={chatStyles.warningMark}>!</Text></View>
+  </Pressable>;
+}
+
+function AgentLabel({ guardrailsOff }: { guardrailsOff?: boolean }) {
+  return <View style={chatStyles.heading}>
+    <Text style={styles.label}>Housing agent</Text>
+    {guardrailsOff && <WarningIcon title="Response guardrails off" message="Response guardrails were off for this message. Model text may invent prices or facts; tool input validation remains enabled." />}
+  </View>;
+}
+
+function Reasoning({ text }: { text: string }) {
+  const [expanded, setExpanded] = useState(true);
+  return <View style={chatStyles.reasoning}>
+    <View style={chatStyles.heading}>
+      <Pressable accessibilityRole="button" accessibilityLabel="Model reasoning, unverified" accessibilityState={{ expanded }} onPress={() => setExpanded(!expanded)} style={chatStyles.reasoningToggle}>
+        <Text style={styles.label}>Model reasoning {expanded ? "▾" : "▸"}</Text>
+      </Pressable>
+      <WarningIcon title="Unverified model reasoning" message="Model reasoning can invent prices or facts, even when response guardrails are on. It is not an API prediction." />
+    </View>
+    {expanded && <Text style={styles.subtitle} selectable>{text}</Text>}
+  </View>;
+}
 
 export default function Chat() {
   const [messages, setMessages] = useState<DisplayMessage[]>([]);
@@ -17,6 +43,7 @@ export default function Chat() {
   const [busy, setBusy] = useState(false);
   const [error, setError] = useState("");
   const [draft, setDraft] = useState("");
+  const [draftReasoning, setDraftReasoning] = useState("");
   const [guardrails, setGuardrails] = useState<boolean | null>(null);
   const [showWarnings, setShowWarnings] = useState<boolean | null>(null);
   const [savingWarning, setSavingWarning] = useState(false);
@@ -69,6 +96,7 @@ export default function Chat() {
     setBusy(true);
     setError("");
     setDraft("");
+    setDraftReasoning("");
     setText("");
     const next: DisplayMessage[] = [...messages, { role: "user", content: question }];
     setMessages(next);
@@ -93,14 +121,21 @@ export default function Chat() {
         context.current = instance;
       }
       const instance = context.current;
-      const answer = await agentTurn(next, (history, onContent) => instance.completion({
+      let reasoning = "";
+      const answer = await agentTurn(next, (history, onContent, onReasoning) => instance.completion({
         messages: [{ role: "system", content: turnGuardrails ? instructions : unguardedInstructions }, ...history.map(({ role, content }) => ({ role, content }))],
         tools: [predictionTool],
         tool_choice: "auto",
         jinja: true,
-        n_predict: 512,
+        enable_thinking: true,
+        reasoning_format: "auto",
+        thinking_budget_tokens: 512,
+        n_predict: 1024,
         temperature: 0.1,
-      }, onContent ? ({ content }) => { if (content !== undefined) onContent(content); } : undefined), (input) => predict({ url: settings.apiUrl, courseKey: settings.courseKey }, input, controller.signal), controller.signal,
+      }, ({ content, reasoning_content }) => {
+        if (content !== undefined) onContent?.(content);
+        if (reasoning_content !== undefined) onReasoning?.(reasoning_content);
+      }), (input) => predict({ url: settings.apiUrl, courseKey: settings.courseKey }, input, controller.signal), controller.signal,
       (history, choices, onText, signal) => streamFollowup(history, choices,
         (prompt, grammar, onToken) => instance.completion({
           prompt,
@@ -109,14 +144,18 @@ export default function Chat() {
           temperature: 0.1,
         }, ({ token }) => onToken(token)),
         onText, signal),
-      (partial) => { if (active.current && !controller.signal.aborted) setDraft(partial); }, turnGuardrails);
-      if (active.current) setMessages([...next, { role: "assistant", content: answer, guardrailsOff: !turnGuardrails }]);
+      (partial) => { if (active.current && !controller.signal.aborted) setDraft(partial); }, turnGuardrails,
+      (partial) => {
+        reasoning = partial;
+        if (active.current && !controller.signal.aborted) setDraftReasoning(partial);
+      });
+      if (active.current) setMessages([...next, { role: "assistant", content: answer, guardrailsOff: !turnGuardrails, reasoning }]);
     } catch (e) {
       if (active.current) setError(messageOf(e));
     } finally {
       current.current = null;
       lock.current = false;
-      if (active.current) { setDraft(""); setBusy(false); }
+      if (active.current) { setDraft(""); setDraftReasoning(""); setBusy(false); }
     }
   }
 
@@ -146,12 +185,14 @@ export default function Chat() {
     <ScrollView ref={scroll} style={chatStyles.messages} onContentSizeChange={() => { if (busy) scroll.current?.scrollToEnd({ animated: false }); }} contentContainerStyle={chatStyles.messageList} keyboardShouldPersistTaps="handled">
       <Text style={styles.subtitle}>Chat is local; estimates need the online service. Training data covers 2015–2025 and may not include every postal code.</Text>
       {messages.map((message, index) => <View key={index} style={[chatStyles.message, message.role === "user" && chatStyles.userMessage]}>
-        <Text style={styles.label}>{message.role === "user" ? "You" : message.guardrailsOff ? "Housing agent · Guardrails off" : "Housing agent"}</Text>
+        {message.role === "user" ? <Text style={styles.label}>You</Text> : <AgentLabel guardrailsOff={message.guardrailsOff} />}
+        {!!message.reasoning && <Reasoning text={message.reasoning} />}
         <Text style={styles.subtitle} selectable>{message.content}</Text>
       </View>)}
-      {!!draft && <View style={chatStyles.message}>
-        <Text style={styles.label}>{draftGuardrails ? "Housing agent" : "Housing agent · Guardrails off"}</Text>
-        <Text style={styles.subtitle} selectable>{draft}</Text>
+      {!!(draft || draftReasoning) && <View style={chatStyles.message}>
+        <AgentLabel guardrailsOff={!draftGuardrails} />
+        {!!draftReasoning && <Reasoning text={draftReasoning} />}
+        {!!draft && <Text style={styles.subtitle} selectable>{draft}</Text>}
       </View>}
       {busy && <View style={chatStyles.progress}>
         <ActivityIndicator />
@@ -177,6 +218,12 @@ const chatStyles = StyleSheet.create({
   messages: { flex: 1 },
   messageList: { paddingHorizontal: 12, paddingVertical: 8, gap: 8 },
   message: { backgroundColor: colors.white, borderRadius: 14, padding: 12, gap: 4 },
+  heading: { flexDirection: "row", alignItems: "center" },
+  warningButton: { width: 44, height: 44, justifyContent: "center", alignItems: "center" },
+  warningIcon: { width: 18, height: 18, borderRadius: 9, backgroundColor: colors.danger, justifyContent: "center", alignItems: "center" },
+  warningMark: { color: colors.white, fontSize: 13, fontWeight: "700" },
+  reasoning: { backgroundColor: "#ecf2f4", borderRadius: 10, paddingHorizontal: 10, paddingVertical: 4 },
+  reasoningToggle: { minHeight: 44, justifyContent: "center", flexShrink: 1 },
   userMessage: { backgroundColor: "#d4eee5", marginLeft: 30 },
   progress: { flexDirection: "row", alignItems: "center", gap: 8 },
   cancel: { minHeight: 44, justifyContent: "center", paddingHorizontal: 10 },
