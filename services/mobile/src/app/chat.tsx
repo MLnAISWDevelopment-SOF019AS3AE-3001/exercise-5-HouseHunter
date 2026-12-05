@@ -6,8 +6,8 @@ import { agentTurn, ChatMessage, instructions, predictionTool, unguardedInstruct
 import { streamFollowup } from "../followup";
 import { getModelPath } from "../model";
 import { predict } from "../prediction";
-import { loadResponseGuardrails, loadSettings } from "../settings";
-import { Action, ErrorText, Field, messageOf, Screen, styles } from "../ui";
+import { loadGuardrailsWarnings, loadResponseGuardrails, loadSettings, saveGuardrailsWarnings } from "../settings";
+import { Action, ErrorText, Field, GuardrailsWarning, messageOf, Screen, styles } from "../ui";
 
 type DisplayMessage = ChatMessage & { guardrailsOff?: boolean };
 
@@ -18,6 +18,9 @@ export default function Chat() {
   const [error, setError] = useState("");
   const [draft, setDraft] = useState("");
   const [guardrails, setGuardrails] = useState<boolean | null>(null);
+  const [showWarnings, setShowWarnings] = useState<boolean | null>(null);
+  const [savingWarning, setSavingWarning] = useState(false);
+  const [warningError, setWarningError] = useState("");
   const [draftGuardrails, setDraftGuardrails] = useState(true);
   const context = useRef<LlamaContext | null>(null);
   const current = useRef<AbortController | null>(null);
@@ -25,6 +28,8 @@ export default function Chat() {
   const active = useRef(true);
   const lock = useRef(false);
   const guardrailRead = useRef(0);
+  const warningRead = useRef(0);
+  const warningSaveLock = useRef(false);
 
   useFocusEffect(useCallback(() => {
     const request = ++guardrailRead.current;
@@ -34,6 +39,16 @@ export default function Chat() {
       if (request === guardrailRead.current) { setGuardrails(null); setError(messageOf(e)); }
     });
     return () => { if (request === guardrailRead.current) guardrailRead.current++; };
+  }, []));
+
+  useFocusEffect(useCallback(() => {
+    const request = ++warningRead.current;
+    loadGuardrailsWarnings().then((value) => {
+      if (request === warningRead.current) { setShowWarnings(value); setWarningError(""); }
+    }).catch((e: unknown) => {
+      if (request === warningRead.current) { setShowWarnings(null); setWarningError(messageOf(e)); }
+    });
+    return () => { if (request === warningRead.current) warningRead.current++; };
   }, []));
 
   useEffect(() => {
@@ -110,6 +125,23 @@ export default function Chat() {
     if (context.current) void context.current.stopCompletion().catch((e: unknown) => setError(messageOf(e)));
   }
 
+  async function dismissWarning() {
+    if (warningSaveLock.current) return;
+    warningSaveLock.current = true;
+    setSavingWarning(true);
+    setWarningError("");
+    try {
+      await saveGuardrailsWarnings(false);
+      warningRead.current++;
+      if (active.current) setShowWarnings(false);
+    } catch (e) {
+      if (active.current) setWarningError(messageOf(e));
+    } finally {
+      warningSaveLock.current = false;
+      if (active.current) setSavingWarning(false);
+    }
+  }
+
   return <Screen><KeyboardAvoidingView behavior={Platform.OS === "ios" ? "padding" : undefined} style={{ flex: 1 }}>
     <ScrollView ref={scroll} onContentSizeChange={() => { if (busy) scroll.current?.scrollToEnd({ animated: false }); }} contentContainerStyle={styles.page} keyboardShouldPersistTaps="handled">
       <Text style={styles.subtitle}>Chat runs locally. Price estimates require the configured online prediction service. The model was trained on 2015–2025 data and may not recognize every postal code.</Text>
@@ -125,7 +157,8 @@ export default function Chat() {
       <ErrorText message={error} />
     </ScrollView>
     <View style={styles.page}>
-      {guardrails === false && <Text style={styles.error}>Unverified model responses may invent prices or facts. Tool input validation remains enabled.</Text>}
+      {guardrails === false && showWarnings && <GuardrailsWarning onDismiss={dismissWarning} disabled={savingWarning} />}
+      <ErrorText message={warningError} />
       <Field label="Message" value={text} onChangeText={setText} placeholder="Ask about a Helsinki price estimate" multiline maxLength={4000} editable={!busy} />
       <Action title="Send" onPress={send} disabled={busy || !text.trim()} />
     </View>

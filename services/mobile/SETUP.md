@@ -62,7 +62,11 @@ release candidate; verify compatibility when upgrading Expo or the model.
    **Response guardrails** to stream the model's unverified text and compare its replies.
    In that mode the model may invent prices or facts; do not treat its answers
    as verified estimates. The choice is saved immediately and applies to all
-   chats, including after restarting the app.
+   chats, including after restarting the app. Warning banners are shown by
+   default; dismiss one to hide them, or use **Show guardrails warnings** in
+   Settings to show them again. This preference is saved immediately and
+   persists across app restarts. Guardrails-off response labels remain visible
+   even when warning banners are hidden.
    In both modes the app validates tool arguments against the conversation and
    displays the actual API result when a tool call succeeds. Authentication,
    input validation and API error handling are not disabled by the checkbox.

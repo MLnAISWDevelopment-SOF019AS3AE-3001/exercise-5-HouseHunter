@@ -1,8 +1,9 @@
-import { useEffect, useRef, useState } from "react";
+import { useFocusEffect } from "expo-router";
+import { useCallback, useEffect, useRef, useState } from "react";
 import { Pressable, ScrollView, Text, View } from "react-native";
 import { deleteModel, downloadModel, getModelPath } from "../model";
-import { loadResponseGuardrails, loadSettings, saveResponseGuardrails, saveSettings, Settings } from "../settings";
-import { Action, colors, ErrorText, Field, messageOf, Screen, styles } from "../ui";
+import { loadGuardrailsWarnings, loadResponseGuardrails, loadSettings, saveGuardrailsWarnings, saveResponseGuardrails, saveSettings, Settings } from "../settings";
+import { Action, colors, ErrorText, Field, GuardrailsWarning, messageOf, Screen, styles } from "../ui";
 
 export default function SettingsScreen() {
   const [settings, setSettings] = useState<Settings>({ apiUrl: "", courseKey: "" });
@@ -13,7 +14,11 @@ export default function SettingsScreen() {
   const [downloaded, setDownloaded] = useState(false);
   const [guardrails, setGuardrails] = useState<boolean | null>(null);
   const [savingGuardrails, setSavingGuardrails] = useState(false);
+  const [showWarnings, setShowWarnings] = useState<boolean | null>(null);
+  const [savingWarnings, setSavingWarnings] = useState(false);
   const guardrailSaveLock = useRef(false);
+  const warningSaveLock = useRef(false);
+  const warningRead = useRef(0);
 
   useEffect(() => {
     let active = true;
@@ -27,6 +32,16 @@ export default function SettingsScreen() {
     }).catch((e: unknown) => { if (active) setError(messageOf(e)); });
     return () => { active = false; };
   }, []);
+
+  useFocusEffect(useCallback(() => {
+    const request = ++warningRead.current;
+    loadGuardrailsWarnings().then((value) => {
+      if (request === warningRead.current) setShowWarnings(value);
+    }).catch((e: unknown) => {
+      if (request === warningRead.current) { setShowWarnings(null); setError(messageOf(e)); }
+    });
+    return () => { if (request === warningRead.current) warningRead.current++; };
+  }, []));
 
   async function save() {
     setError("");
@@ -79,6 +94,21 @@ export default function SettingsScreen() {
     finally { guardrailSaveLock.current = false; setSavingGuardrails(false); }
   }
 
+  async function setWarningPreference(enabled: boolean) {
+    if (showWarnings === null || warningSaveLock.current || busy) return;
+    warningSaveLock.current = true;
+    setSavingWarnings(true);
+    setError("");
+    setNotice("");
+    try {
+      await saveGuardrailsWarnings(enabled);
+      warningRead.current++;
+      setShowWarnings(enabled);
+      setNotice("Guardrails warnings setting saved.");
+    } catch (e) { setError(messageOf(e)); }
+    finally { warningSaveLock.current = false; setSavingWarnings(false); }
+  }
+
   return <Screen><ScrollView keyboardShouldPersistTaps="handled" contentContainerStyle={styles.page}>
     <View style={styles.card}>
       <Text style={styles.label}>Prediction service</Text>
@@ -96,7 +126,15 @@ export default function SettingsScreen() {
         <Text style={styles.label}>Response guardrails</Text>
       </Pressable>}
       <Text style={styles.subtitle}>This setting applies to all chats and is saved immediately.</Text>
-      {guardrails === false && <Text style={styles.error}>Unverified model responses may invent prices or facts. Tool input validation remains enabled.</Text>}
+      {showWarnings === null ? <Text style={styles.subtitle}>Guardrails warnings setting is loading or unavailable.</Text> :
+      <Pressable accessibilityRole="checkbox" accessibilityLabel="Show guardrails warnings" accessibilityState={{ checked: showWarnings, disabled: savingWarnings || busy }} disabled={savingWarnings || busy} onPress={() => setWarningPreference(!showWarnings)} style={[styles.row, { alignItems: "center" }, (savingWarnings || busy) && { opacity: 0.5 }]}>
+        <View style={{ width: 22, height: 22, borderWidth: 1, borderColor: colors.accent, borderRadius: 4, alignItems: "center", justifyContent: "center", backgroundColor: showWarnings ? colors.accent : colors.white }}>
+          {showWarnings && <Text style={{ color: colors.white, fontWeight: "700" }}>✓</Text>}
+        </View>
+        <Text style={styles.label}>Show guardrails warnings</Text>
+      </Pressable>}
+      <Text style={styles.subtitle}>Dismiss a warning or change this setting to hide or show warning banners in all chats and Settings. Guardrails-off response labels remain visible.</Text>
+      {guardrails === false && showWarnings && <GuardrailsWarning onDismiss={() => setWarningPreference(false)} disabled={savingWarnings || busy} />}
     </View>
     <View style={styles.card}>
       <Text style={styles.label}>On-device model</Text>
