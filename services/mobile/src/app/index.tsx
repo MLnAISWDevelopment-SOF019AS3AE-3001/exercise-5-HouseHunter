@@ -13,6 +13,7 @@ import {
   View,
   type ScrollViewInstance,
 } from "react-native";
+import { useSafeAreaInsets } from "react-native-safe-area-context";
 import {
   EMPTY_HOUSING_INTENT,
   buildIntentPrompt,
@@ -61,6 +62,7 @@ export default function HomeScreen() {
   const [accessLoaded, setAccessLoaded] = useState(false);
   const [errorText, setErrorText] = useState<string | null>(null);
   const scrollRef = useRef<ScrollViewInstance | null>(null);
+  const insets = useSafeAreaInsets();
 
   useEffect(() => {
     let active = true;
@@ -221,7 +223,15 @@ export default function HomeScreen() {
   return (
     <KeyboardAvoidingView
       behavior={Platform.OS === "ios" ? "padding" : undefined}
-      style={styles.screen}
+      style={[
+        styles.screen,
+        {
+          paddingTop: insets.top + 14,
+          paddingBottom: insets.bottom,
+          paddingLeft: insets.left,
+          paddingRight: insets.right,
+        },
+      ]}
     >
       <View style={styles.header}>
         <View>
@@ -338,7 +348,7 @@ export default function HomeScreen() {
 }
 
 const styles = StyleSheet.create({
-  screen: { backgroundColor: "#f7f8f5", flex: 1, paddingTop: 14 },
+  screen: { backgroundColor: "#f7f8f5", flex: 1 },
   header: {
     alignItems: "center",
     flexDirection: "row",
