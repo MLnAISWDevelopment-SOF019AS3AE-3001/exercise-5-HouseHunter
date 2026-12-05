@@ -1,15 +1,62 @@
 import { initLlama, LlamaContext } from "llama.rn";
 import { useFocusEffect } from "expo-router";
 import { useCallback, useEffect, useRef, useState } from "react";
-import { ActivityIndicator, Alert, KeyboardAvoidingView, Platform, Pressable, ScrollView, ScrollViewInstance, StyleSheet, Text, TextInput, View } from "react-native";
+import { ActivityIndicator, Alert, KeyboardAvoidingView, Linking, Platform, Pressable, ScrollView, ScrollViewInstance, StyleSheet, Text, TextInput, TurboModuleRegistry, View } from "react-native";
+import { EnrichedMarkdownText, MarkdownStyle } from "react-native-enriched-markdown";
 import { agentTurn, ChatMessage, instructions, predictionTool, unguardedInstructions } from "../agent";
 import { streamFollowup } from "../followup";
+import { releaseContext, stopCompletion } from "../llama-lifecycle";
+import { validateMarkdownLink } from "../markdown-link";
 import { getModelPath } from "../model";
 import { predict } from "../prediction";
 import { loadGuardrailsWarnings, loadResponseGuardrails, loadSettings, saveGuardrailsWarnings } from "../settings";
 import { colors, ErrorText, GuardrailsWarning, messageOf, Screen, styles } from "../ui";
 
 type DisplayMessage = ChatMessage & { guardrailsOff?: boolean; reasoning?: string };
+
+const markdownAvailable = Platform.OS === "web" || TurboModuleRegistry.get("EnrichedMarkdownParser") !== null;
+
+const markdownStyle: MarkdownStyle = {
+  paragraph: { color: colors.muted, fontSize: 15, lineHeight: 22 },
+  list: { color: colors.muted, fontSize: 15, lineHeight: 22 },
+  blockquote: { color: colors.muted, fontSize: 15, lineHeight: 22, borderColor: colors.border },
+  h1: { color: colors.ink }, h2: { color: colors.ink }, h3: { color: colors.ink },
+  h4: { color: colors.ink }, h5: { color: colors.ink }, h6: { color: colors.ink },
+  link: { color: colors.accent, underline: true },
+  code: { color: colors.ink, backgroundColor: colors.background },
+  codeBlock: { color: colors.ink, backgroundColor: colors.background },
+  table: { color: colors.muted, borderColor: colors.border },
+};
+
+function openMarkdownLink(value: string) {
+  let url: string;
+  try {
+    url = validateMarkdownLink(value);
+  } catch (error) {
+    Alert.alert("Cannot open link", messageOf(error));
+    return;
+  }
+  Alert.alert("Open external link?", url, [
+    { text: "Cancel", style: "cancel" },
+    { text: "Open", onPress: () => { void Linking.openURL(url).catch((error: unknown) => Alert.alert("Cannot open link", messageOf(error))); } },
+  ]);
+}
+
+function MarkdownMessage({ text, streaming = false }: { text: string; streaming?: boolean }) {
+  if (!markdownAvailable) return <Text style={styles.subtitle} selectable>{text}</Text>;
+  return <EnrichedMarkdownText
+    markdown={text}
+    flavor="github"
+    markdownStyle={markdownStyle}
+    md4cFlags={{ hardSoftBreaks: true, latexMath: false }}
+    streamingAnimation={streaming}
+    selectable
+    enableLinkPreview={false}
+    enableTaskListItemToggle={false}
+    onLinkPress={({ url }) => openMarkdownLink(url)}
+    resolveImageSource={() => ({ uri: "" })}
+  />;
+}
 
 function WarningIcon({ title, message }: { title: string; message: string }) {
   return <Pressable accessibilityRole="button" accessibilityLabel={`${title}. Show details`} onPress={() => Alert.alert(title, message)} style={chatStyles.warningButton}>
@@ -24,7 +71,7 @@ function AgentLabel({ guardrailsOff }: { guardrailsOff?: boolean }) {
   </View>;
 }
 
-function Reasoning({ text }: { text: string }) {
+function Reasoning({ text, streaming = false }: { text: string; streaming?: boolean }) {
   const [expanded, setExpanded] = useState(true);
   return <View style={chatStyles.reasoning}>
     <View style={chatStyles.heading}>
@@ -33,7 +80,7 @@ function Reasoning({ text }: { text: string }) {
       </Pressable>
       <WarningIcon title="Unverified model reasoning" message="Model reasoning can invent prices or facts, even when response guardrails are on. It is not an API prediction." />
     </View>
-    {expanded && <Text style={styles.subtitle} selectable>{text}</Text>}
+    {expanded && <MarkdownMessage text={text} streaming={streaming} />}
   </View>;
 }
 
@@ -85,7 +132,7 @@ export default function Chat() {
       current.current?.abort();
       const instance = context.current;
       context.current = null;
-      if (instance) void instance.stopCompletion().then(() => instance.release()).catch(console.error);
+      if (instance) void releaseContext(instance).catch(console.error);
     };
   }, []);
 
@@ -161,7 +208,7 @@ export default function Chat() {
 
   function cancel() {
     current.current?.abort();
-    if (context.current) void context.current.stopCompletion().catch((e: unknown) => setError(messageOf(e)));
+    if (context.current) void stopCompletion(context.current).catch((e: unknown) => setError(messageOf(e)));
   }
 
   async function dismissWarning() {
@@ -184,15 +231,16 @@ export default function Chat() {
   return <Screen><KeyboardAvoidingView behavior={Platform.OS === "ios" ? "padding" : undefined} style={{ flex: 1 }}>
     <ScrollView ref={scroll} style={chatStyles.messages} onContentSizeChange={() => { if (busy) scroll.current?.scrollToEnd({ animated: false }); }} contentContainerStyle={chatStyles.messageList} keyboardShouldPersistTaps="handled">
       <Text style={styles.subtitle}>Chat is local; estimates need the online service. Training data covers 2015–2025 and may not include every postal code.</Text>
+      {!markdownAvailable && <ErrorText message="Markdown is unavailable in this development build. Rebuild and install the app to enable it." />}
       {messages.map((message, index) => <View key={index} style={[chatStyles.message, message.role === "user" && chatStyles.userMessage]}>
         {message.role === "user" ? <Text style={styles.label}>You</Text> : <AgentLabel guardrailsOff={message.guardrailsOff} />}
         {!!message.reasoning && <Reasoning text={message.reasoning} />}
-        <Text style={styles.subtitle} selectable>{message.content}</Text>
+        {message.role === "user" ? <Text style={styles.subtitle} selectable>{message.content}</Text> : <MarkdownMessage text={message.content} />}
       </View>)}
       {!!(draft || draftReasoning) && <View style={chatStyles.message}>
         <AgentLabel guardrailsOff={!draftGuardrails} />
-        {!!draftReasoning && <Reasoning text={draftReasoning} />}
-        {!!draft && <Text style={styles.subtitle} selectable>{draft}</Text>}
+        {!!draftReasoning && <Reasoning text={draftReasoning} streaming />}
+        {!!draft && <MarkdownMessage text={draft} streaming />}
       </View>}
       {busy && <View style={chatStyles.progress}>
         <ActivityIndicator />

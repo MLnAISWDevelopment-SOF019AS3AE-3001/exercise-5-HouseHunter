@@ -24,6 +24,7 @@
     "llama.rn": "0.13.0-rc.13",
     "react": "19.3.0",
     "react-native": "0.88.1",
+    "react-native-enriched-markdown": "1.2.0",
     "react-native-safe-area-context": "~5.11.1",
     "react-native-screens": "~4.30.1"
   },
@@ -34,5 +35,10 @@
     "eslint-config-expo": "~58.0.4",
     "typescript": "~6.0.3"
   },
-  "trustedDependencies": ["llama.rn"]
+  "trustedDependencies": ["llama.rn"],
+  "enriched-markdown": {
+    "enableCodeHighlight": false,
+    "enableMath": false,
+    "enableVideo": false
+  }
 }

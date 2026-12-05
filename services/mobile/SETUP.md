@@ -34,6 +34,9 @@ The app requires a native development build; it cannot run in Expo Go because
 `llama.rn` contains native code. Bun's `trustedDependencies` runs the
 `llama.rn` native artifact installer. The pinned inference package is a
 release candidate; verify compatibility when upgrading Expo or the model.
+Rebuild the development app after adding or updating the native Markdown
+renderer; a Metro reload alone cannot install native modules. An older build
+shows assistant messages as plain text and displays a rebuild warning.
 
 ## Configure and use
 
@@ -76,6 +79,10 @@ release candidate; verify compatibility when upgrading Expo or the model.
    input validation and API error handling are not disabled by the checkbox.
    Reasoning is shown only when the model produces it, and, like the rest of
    the conversation, is kept in memory only for the current screen session.
+   Assistant responses and reasoning support Markdown, including during
+   streaming. External links require confirmation, and generated remote
+   images are not loaded automatically. Syntax highlighting and LaTeX math
+   rendering are disabled; code remains visible as plain code.
 
 The model was trained using 2015–2025 Helsinki data. The API does not reject
 unknown postal codes or out-of-training years; results in those cases may be
