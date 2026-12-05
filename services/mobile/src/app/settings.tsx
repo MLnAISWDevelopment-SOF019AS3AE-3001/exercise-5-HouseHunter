@@ -1,11 +1,11 @@
 import { useEffect, useState } from "react";
-import { ActivityIndicator, ScrollView, Text, View } from "react-native";
+import { ScrollView, Text, View } from "react-native";
 import { deleteModel, downloadModel, getModelPath } from "../model";
-import { DEFAULT_MODEL_URL, loadSettings, saveSettings, Settings } from "../settings";
+import { loadSettings, saveSettings, Settings } from "../settings";
 import { Action, ErrorText, Field, messageOf, Screen, styles } from "../ui";
 
 export default function SettingsScreen() {
-  const [settings, setSettings] = useState<Settings>({ apiUrl: "", courseKey: "", modelUrl: DEFAULT_MODEL_URL });
+  const [settings, setSettings] = useState<Settings>({ apiUrl: "", courseKey: "" });
   const [error, setError] = useState("");
   const [notice, setNotice] = useState("");
   const [busy, setBusy] = useState(false);
@@ -15,8 +15,9 @@ export default function SettingsScreen() {
   useEffect(() => {
     let active = true;
     loadSettings().then(async (value) => {
-      const path = await getModelPath(value.modelUrl);
-      if (active) { setSettings(value); setDownloaded(!!path); }
+      if (active) setSettings(value);
+      const path = await getModelPath();
+      if (active) setDownloaded(!!path);
     }).catch((e: unknown) => { if (active) setError(messageOf(e)); });
     return () => { active = false; };
   }, []);
@@ -27,7 +28,6 @@ export default function SettingsScreen() {
     try {
       const value = await saveSettings(settings);
       setSettings(value);
-      setDownloaded(!!(await getModelPath(value.modelUrl)));
       setNotice("Settings saved.");
     } catch (e) { setError(messageOf(e)); }
   }
@@ -41,7 +41,7 @@ export default function SettingsScreen() {
       const value = await saveSettings(settings);
       setSettings(value);
       setDownloaded(false);
-      await downloadModel(value.modelUrl, setProgress);
+      await downloadModel(setProgress);
       setDownloaded(true);
       setNotice("Model downloaded. You can now use local chat.");
     } catch (e) { setError(messageOf(e)); }
@@ -67,12 +67,11 @@ export default function SettingsScreen() {
     </View>
     <View style={styles.card}>
       <Text style={styles.label}>On-device model</Text>
-      <Text style={styles.subtitle}>Default: Gemma 4 E2B Q4, about 3.35 GB. Download over Wi-Fi and allow additional memory. Downloading replaces the existing model. A different HTTPS URL must point to a compatible, publicly downloadable tool-capable GGUF model.</Text>
-      <Field label="Model download URL" autoCapitalize="none" autoCorrect={false} keyboardType="url" value={settings.modelUrl} onChangeText={(modelUrl) => { setSettings({ ...settings, modelUrl }); setDownloaded(false); }} editable={!busy} />
+      <Text style={styles.subtitle}>Download over Wi-Fi and allow additional storage and memory. Downloading replaces the existing model.</Text>
       <Text style={styles.subtitle}>{downloaded ? "Selected model downloaded." : "Selected model is not downloaded."}</Text>
-      <Action title={busy ? "Downloading..." : downloaded ? "Download again" : "Download model"} disabled={busy} onPress={download} secondary />
+      <Action title={busy ? "Downloading..." : downloaded ? "Download again" : "Download model"} disabled={busy} loading={busy} onPress={download} secondary />
       <Action title="Remove downloaded model" disabled={busy} onPress={remove} secondary />
-      {busy && <><ActivityIndicator /><Text style={styles.subtitle}>{progress === null ? "Preparing download..." : `${Math.round(progress * 100)}% downloaded`}</Text></>}
+      {busy && <Text style={styles.subtitle}>{progress === null ? "Preparing download..." : `${Math.round(progress * 100)}% downloaded`}</Text>}
     </View>
     <Action title="Save settings" disabled={busy} onPress={save} />
     <ErrorText message={error} />

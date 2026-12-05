@@ -41,7 +41,7 @@ export default function Chat() {
     current.current = controller;
     try {
       const settings = await loadSettings();
-      const path = await getModelPath(settings.modelUrl);
+      const path = await getModelPath();
       if (!path) throw new Error("Download the selected model in Settings before using local chat.");
       if (controller.signal.aborted) throw new Error("Chat cancelled.");
       if (!context.current) {
