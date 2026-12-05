@@ -1,9 +1,10 @@
 import { Button, Host } from "@expo/ui/swift-ui";
-import { Link, router } from "expo-router";
+import { router } from "expo-router";
 import * as SecureStore from "expo-secure-store";
 import { useEffect, useRef, useState } from "react";
 import {
   ActivityIndicator,
+  Keyboard,
   KeyboardAvoidingView,
   Platform,
   ScrollView,
@@ -31,6 +32,7 @@ import { localInference } from "../features/ml/engine";
 const MODEL_READY_KEY = "gemma4-model-ready";
 const AGENT_URL_KEY = "agent-service-url";
 const COURSE_PASSWORD_KEY = "course-access-password";
+const NATIVE_TAB_BAR_CLEARANCE = 4;
 
 type Message = {
   id: string;
@@ -61,8 +63,22 @@ export default function HomeScreen() {
   const [coursePassword, setCoursePassword] = useState("");
   const [accessLoaded, setAccessLoaded] = useState(false);
   const [errorText, setErrorText] = useState<string | null>(null);
+  const [keyboardVisible, setKeyboardVisible] = useState(false);
   const scrollRef = useRef<ScrollViewInstance | null>(null);
   const insets = useSafeAreaInsets();
+
+  useEffect(() => {
+    const showSubscription = Keyboard.addListener("keyboardDidShow", () =>
+      setKeyboardVisible(true),
+    );
+    const hideSubscription = Keyboard.addListener("keyboardDidHide", () =>
+      setKeyboardVisible(false),
+    );
+    return () => {
+      showSubscription.remove();
+      hideSubscription.remove();
+    };
+  }, []);
 
   useEffect(() => {
     let active = true;
@@ -238,9 +254,6 @@ export default function HomeScreen() {
           <Text style={styles.eyebrow}>HEL HOUSING HUNTER</Text>
           <Text style={styles.title}>Estimate with confidence</Text>
         </View>
-        <Link href="/settings" style={styles.settingsLink}>
-          Settings
-        </Link>
       </View>
 
       <View style={styles.modelCard}>
@@ -322,27 +335,39 @@ export default function HomeScreen() {
         ) : null}
       </ScrollView>
 
-      <View style={styles.composer}>
-        <TextInput
-          editable={!isSending}
-          onChangeText={setInput}
-          onSubmitEditing={sendMessage}
-          placeholder="e.g. 2025, 00100, kerrostalo yksiöt"
-          placeholderTextColor="#809088"
-          returnKeyType="send"
-          style={styles.textInput}
-          value={input}
-        />
-        <Host matchContents>
-          <Button
-            label={isSending ? "Sending…" : "Send"}
-            onPress={sendMessage}
+      <View
+        style={[
+          styles.composerArea,
+          styles.composerDock,
+          {
+            bottom:
+              insets.bottom +
+              (keyboardVisible ? 0 : NATIVE_TAB_BAR_CLEARANCE),
+          },
+        ]}
+      >
+        <View style={styles.composer}>
+          <TextInput
+            editable={!isSending}
+            onChangeText={setInput}
+            onSubmitEditing={sendMessage}
+            placeholder="e.g. 2025, 00100, kerrostalo yksiöt"
+            placeholderTextColor="#809088"
+            returnKeyType="send"
+            style={styles.textInput}
+            value={input}
           />
-        </Host>
+          <Host matchContents>
+            <Button
+              label={isSending ? "Sending…" : "Send"}
+              onPress={sendMessage}
+            />
+          </Host>
+        </View>
+        <Text style={styles.footer}>
+          Prediction results come from the deployed housing model.
+        </Text>
       </View>
-      <Text style={styles.footer}>
-        Prediction results come from the deployed housing model.
-      </Text>
     </KeyboardAvoidingView>
   );
 }
@@ -363,7 +388,6 @@ const styles = StyleSheet.create({
     letterSpacing: 1.5,
   },
   title: { color: "#173a30", fontSize: 22, fontWeight: "700", marginTop: 4 },
-  settingsLink: { color: "#246b52", fontSize: 14, fontWeight: "700" },
   modelCard: {
     backgroundColor: "#eaf1eb",
     borderColor: "#d7e3d8",
@@ -392,7 +416,12 @@ const styles = StyleSheet.create({
     marginTop: 12,
   },
   error: { color: "#a3332c", fontSize: 12, marginTop: 8 },
-  messageList: { gap: 10, paddingHorizontal: 16, paddingVertical: 8 },
+  messageList: {
+    gap: 10,
+    paddingBottom: 160,
+    paddingHorizontal: 16,
+    paddingVertical: 8,
+  },
   message: { borderRadius: 16, maxWidth: "88%", padding: 13 },
   userMessage: { alignSelf: "flex-end", backgroundColor: "#dcebe0" },
   assistantMessage: {
@@ -403,6 +432,8 @@ const styles = StyleSheet.create({
   },
   messageText: { color: "#25372e", fontSize: 14, lineHeight: 20 },
   thinking: { alignItems: "center", flexDirection: "row", gap: 8 },
+  composerArea: { flexShrink: 0 },
+  composerDock: { left: 0, position: "absolute", right: 0 },
   resultCard: {
     backgroundColor: "#f1f7f1",
     borderRadius: 12,

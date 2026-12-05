@@ -58,7 +58,7 @@ export default function SettingsScreen() {
       await SecureStore.setItemAsync(AGENT_URL_KEY, normalizedUrl);
       await SecureStore.setItemAsync(COURSE_PASSWORD_KEY, coursePassword);
       Alert.alert("Saved", "The password is stored securely on this device.");
-      router.back();
+      router.replace("/");
     } catch (error) {
       Alert.alert(
         "Could not save access",
