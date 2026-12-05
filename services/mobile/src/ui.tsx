@@ -1,5 +1,5 @@
 import { PropsWithChildren } from "react";
-import { Pressable, StyleSheet, Text, TextInput, TextInputProps, View } from "react-native";
+import { ActivityIndicator, Pressable, StyleSheet, Text, TextInput, TextInputProps, View } from "react-native";
 import { SafeAreaView } from "react-native-safe-area-context";
 
 export const colors = {
@@ -38,10 +38,13 @@ export function Field({ label, ...props }: TextInputProps & { label: string }) {
   return <View style={{ gap: 6 }}><Text style={styles.label}>{label}</Text><TextInput accessibilityLabel={label} placeholderTextColor={colors.muted} style={styles.input} {...props} /></View>;
 }
 
-export function Action({ title, onPress, disabled, secondary }: { title: string; onPress: () => void; disabled?: boolean; secondary?: boolean }) {
+export function Action({ title, onPress, disabled, secondary, loading }: { title: string; onPress: () => void; disabled?: boolean; secondary?: boolean; loading?: boolean }) {
   return (
-    <Pressable accessibilityRole="button" disabled={disabled} onPress={onPress} style={[styles.button, secondary && styles.secondary, disabled && { opacity: 0.5 }]}>
-      <Text style={[styles.buttonText, secondary && styles.secondaryText]}>{title}</Text>
+    <Pressable accessibilityRole="button" accessibilityState={{ disabled, busy: loading }} disabled={disabled} onPress={onPress} style={[styles.button, secondary && styles.secondary, disabled && { opacity: 0.5 }]}>
+      <View style={{ flexDirection: "row", alignItems: "center", gap: 8 }}>
+        {loading && <ActivityIndicator color={secondary ? colors.ink : colors.white} />}
+        <Text style={[styles.buttonText, secondary && styles.secondaryText]}>{title}</Text>
+      </View>
     </Pressable>
   );
 }

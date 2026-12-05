@@ -11,9 +11,18 @@ Install Bun, a compatible Node.js version, Xcode, the iOS simulator and
 CocoaPods. From this directory:
 
 ```sh
+cp .env.example .env
 bun install
 bun run ios
 ```
+
+The `.env` file configures `EXPO_PUBLIC_MODEL_URL` and
+`EXPO_PUBLIC_MODEL_SIZE_BYTES` for the whole app. Set both to the URL and
+exact file size of the intended publicly downloadable tool-capable GGUF
+model before building. Missing or invalid values are reported in the app.
+These variables are embedded in the app bundle and are **public**, so never
+put credentials or other secrets in them. Restart Metro and reload the app
+after changing them; create a new production bundle for a release.
 
 In another terminal, if Metro is not already running:
 
@@ -35,16 +44,18 @@ release candidate; verify compatibility when upgrading Expo or the model.
    must have `COURSE_KEY` configured to enforce its key check.
 2. The guided form works without an LLM download. Enter a year, five-digit
    postal code and one of the four housing types to request an estimate.
-3. For local chat, download the selected model in Settings. The default is
+3. For local chat, download the project-configured model in Settings. The example is
    [Google Gemma 4 E2B Q4 GGUF](https://huggingface.co/google/gemma-4-E2B-it-qat-q4_0-gguf),
    an ungated approximately 3.35 GB file. Review its model card and license,
    download on Wi-Fi, and allow additional disk space and memory for inference.
    The simulator and some devices may not have sufficient resources.
-4. To change the model, enter an HTTPS URL for a publicly downloadable,
-   compatible, tool-capable GGUF file and download it. Alternate models are not
-   guaranteed to work. Downloading replaces the old model; use Remove to
-   reclaim its storage. The default file's expected size is checked; alternate
-   downloads are not cryptographically verified, so use a trusted source.
+4. The model URL cannot be changed in the app. Project maintainers can change
+   the environment configuration and rebuild; alternate models are not
+   guaranteed to work. The app recognizes a previously downloaded model only
+   when its source URL and size match the configured values. Downloading
+   replaces the old model; use Remove to reclaim its storage. The file's size
+   is checked, but its contents are not cryptographically verified, so configure
+   a trusted source.
 5. In chat, provide the year, postal code and exact displayed Finnish housing
    type. The local model decides whether to invoke the prediction function.
    The app verifies that its arguments appeared in the conversation and

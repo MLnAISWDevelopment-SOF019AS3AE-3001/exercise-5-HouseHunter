@@ -1,9 +1,8 @@
 import * as FileSystem from "expo-file-system/legacy";
 import * as SecureStore from "expo-secure-store";
-import { DEFAULT_MODEL_URL } from "./settings";
+import { getModelConfig } from "./model-config";
 
 const MODEL_SOURCE = "househunter.modelSource";
-const MODEL_SIZE = 3349516256;
 let downloadInProgress = false;
 
 function modelPath(): string {
@@ -11,20 +10,20 @@ function modelPath(): string {
   return `${FileSystem.documentDirectory}housing-model.gguf`;
 }
 
-export async function getModelPath(source: string): Promise<string | null> {
+export async function getModelPath(): Promise<string | null> {
+  const { url, size } = getModelConfig();
   const saved = await SecureStore.getItemAsync(MODEL_SOURCE);
-  if (saved !== source) return null;
+  if (saved !== url) return null;
   const info = await FileSystem.getInfoAsync(modelPath());
-  if (!info.exists || info.isDirectory || info.size === 0) return null;
-  if (source === DEFAULT_MODEL_URL && info.size !== MODEL_SIZE) return null;
+  if (!info.exists || info.isDirectory || info.size !== size) return null;
   return info.uri;
 }
 
 export async function downloadModel(
-  source: string,
   onProgress: (progress: number | null) => void,
 ): Promise<void> {
   if (downloadInProgress) throw new Error("A model download is already in progress.");
+  const { url, size } = getModelConfig();
   const path = modelPath();
   const partial = `${path}.partial`;
   downloadInProgress = true;
@@ -32,17 +31,17 @@ export async function downloadModel(
     await SecureStore.deleteItemAsync(MODEL_SOURCE);
     await FileSystem.deleteAsync(path, { idempotent: true });
     await FileSystem.deleteAsync(partial, { idempotent: true });
-    const task = FileSystem.createDownloadResumable(source, partial, {}, ({ totalBytesWritten, totalBytesExpectedToWrite }) => {
+    const task = FileSystem.createDownloadResumable(url, partial, {}, ({ totalBytesWritten, totalBytesExpectedToWrite }) => {
       onProgress(totalBytesExpectedToWrite > 0 ? totalBytesWritten / totalBytesExpectedToWrite : null);
     });
     const result = await task.downloadAsync();
     if (!result || result.status !== 200) throw new Error(`Model download failed${result ? ` (HTTP ${result.status})` : ""}.`);
     const info = await FileSystem.getInfoAsync(partial);
-    if (!info.exists || info.isDirectory || info.size === 0 || (source === DEFAULT_MODEL_URL && info.size !== MODEL_SIZE)) {
+    if (!info.exists || info.isDirectory || info.size !== size) {
       throw new Error("Model download is incomplete.");
     }
     await FileSystem.moveAsync({ from: partial, to: path });
-    await SecureStore.setItemAsync(MODEL_SOURCE, source);
+    await SecureStore.setItemAsync(MODEL_SOURCE, url);
   } catch (error) {
     await FileSystem.deleteAsync(partial, { idempotent: true });
     throw error;
