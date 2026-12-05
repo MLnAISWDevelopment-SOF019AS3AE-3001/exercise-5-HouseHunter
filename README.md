@@ -141,3 +141,9 @@ The cluster must also be able to fetch the commit-pinned CSV from GitHub.
 MLflow must proxy artifact downloads through port 5000 for the Actions runner
 to retrieve the model. The pipeline pods use cluster-internal service URLs;
 they cannot use the runner's SSH-forwarded localhost ports.
+
+## Mobile app
+
+The iOS-first mobile app offers guided estimates and an on-device chat agent
+that calls the prediction API. See [mobile setup](./services/mobile/SETUP.md)
+for the development build, model download and connection settings.

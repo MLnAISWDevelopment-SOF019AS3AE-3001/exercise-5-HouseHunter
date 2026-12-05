@@ -1,0 +1,68 @@
+# HEL Housing Hunter mobile
+
+The iOS-first Expo development build provides a guided price estimate and a
+local chat agent. Chat inference runs on the device; both paths call the
+existing FastAPI `/predict` endpoint over HTTPS. This app does not use MCP.
+Android is not validated yet.
+
+## Run on iOS
+
+Install Bun, a compatible Node.js version, Xcode, the iOS simulator and
+CocoaPods. From this directory:
+
+```sh
+bun install
+bun run ios
+```
+
+In another terminal, if Metro is not already running:
+
+```sh
+bun run start
+```
+
+The app requires a native development build; it cannot run in Expo Go because
+`llama.rn` contains native code. Bun's `trustedDependencies` runs the
+`llama.rn` native artifact installer. The pinned inference package is a
+release candidate; verify compatibility when upgrading Expo or the model.
+
+## Configure and use
+
+1. In Settings, enter the HTTPS **base URL** of a trusted deployed prediction
+   service, without `/predict`, and the course key. Save the settings. The key
+   is stored in iOS Keychain, not in the app bundle. A shared key is accessible
+   to an authorized app user and is not per-user authentication. The server
+   must have `COURSE_KEY` configured to enforce its key check.
+2. The guided form works without an LLM download. Enter a year, five-digit
+   postal code and one of the four housing types to request an estimate.
+3. For local chat, download the selected model in Settings. The default is
+   [Google Gemma 4 E2B Q4 GGUF](https://huggingface.co/google/gemma-4-E2B-it-qat-q4_0-gguf),
+   an ungated approximately 3.35 GB file. Review its model card and license,
+   download on Wi-Fi, and allow additional disk space and memory for inference.
+   The simulator and some devices may not have sufficient resources.
+4. To change the model, enter an HTTPS URL for a publicly downloadable,
+   compatible, tool-capable GGUF file and download it. Alternate models are not
+   guaranteed to work. Downloading replaces the old model; use Remove to
+   reclaim its storage. The default file's expected size is checked; alternate
+   downloads are not cryptographically verified, so use a trusted source.
+5. In chat, provide the year, postal code and exact displayed Finnish housing
+   type. The local model decides whether to invoke the prediction function.
+   The app verifies that its arguments appeared in the conversation and
+   displays the actual API result; it never uses model-generated prices.
+   When no function is called, the app requests missing inputs or asks the user
+   to retry if all inputs appear to be present.
+   Conversation is kept in memory only for the current screen session.
+
+The model was trained using 2015–2025 Helsinki data. The API does not reject
+unknown postal codes or out-of-training years; results in those cases may be
+unreliable. Estimates are EUR/m², not total prices or property valuations.
+Availability of the remote service and network is required for every estimate.
+
+## Checks
+
+```sh
+bun test
+bun run typecheck
+bun run lint
+bun expo install --check
+```
