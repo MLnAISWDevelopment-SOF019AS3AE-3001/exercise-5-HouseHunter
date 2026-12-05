@@ -3,6 +3,7 @@ import { validateUrl } from "./prediction";
 
 export type Settings = { apiUrl: string; courseKey: string };
 const KEY = "househunter.settings";
+const GUARDRAILS_KEY = "househunter.responseGuardrails";
 const defaults: Settings = { apiUrl: "", courseKey: "" };
 
 export async function loadSettings(): Promise<Settings> {
@@ -23,4 +24,15 @@ export async function saveSettings(settings: Settings): Promise<Settings> {
   const value = { apiUrl, courseKey: settings.courseKey.trim() };
   await SecureStore.setItemAsync(KEY, JSON.stringify(value));
   return value;
+}
+
+export async function loadResponseGuardrails(): Promise<boolean> {
+  const saved = await SecureStore.getItemAsync(GUARDRAILS_KEY);
+  if (saved === null || saved === "true") return true;
+  if (saved === "false") return false;
+  throw new Error("Saved response guardrails setting is invalid.");
+}
+
+export async function saveResponseGuardrails(enabled: boolean): Promise<void> {
+  await SecureStore.setItemAsync(GUARDRAILS_KEY, String(enabled));
 }

@@ -1,8 +1,8 @@
-import { useEffect, useState } from "react";
-import { ScrollView, Text, View } from "react-native";
+import { useEffect, useRef, useState } from "react";
+import { Pressable, ScrollView, Text, View } from "react-native";
 import { deleteModel, downloadModel, getModelPath } from "../model";
-import { loadSettings, saveSettings, Settings } from "../settings";
-import { Action, ErrorText, Field, messageOf, Screen, styles } from "../ui";
+import { loadResponseGuardrails, loadSettings, saveResponseGuardrails, saveSettings, Settings } from "../settings";
+import { Action, colors, ErrorText, Field, messageOf, Screen, styles } from "../ui";
 
 export default function SettingsScreen() {
   const [settings, setSettings] = useState<Settings>({ apiUrl: "", courseKey: "" });
@@ -11,6 +11,9 @@ export default function SettingsScreen() {
   const [busy, setBusy] = useState(false);
   const [progress, setProgress] = useState<number | null>(null);
   const [downloaded, setDownloaded] = useState(false);
+  const [guardrails, setGuardrails] = useState<boolean | null>(null);
+  const [savingGuardrails, setSavingGuardrails] = useState(false);
+  const guardrailSaveLock = useRef(false);
 
   useEffect(() => {
     let active = true;
@@ -18,6 +21,9 @@ export default function SettingsScreen() {
       if (active) setSettings(value);
       const path = await getModelPath();
       if (active) setDownloaded(!!path);
+    }).catch((e: unknown) => { if (active) setError(messageOf(e)); });
+    loadResponseGuardrails().then((value) => {
+      if (active) setGuardrails(value);
     }).catch((e: unknown) => { if (active) setError(messageOf(e)); });
     return () => { active = false; };
   }, []);
@@ -58,12 +64,39 @@ export default function SettingsScreen() {
     } catch (e) { setError(messageOf(e)); }
   }
 
+  async function toggleGuardrails() {
+    if (guardrails === null || guardrailSaveLock.current || busy) return;
+    guardrailSaveLock.current = true;
+    setSavingGuardrails(true);
+    setError("");
+    setNotice("");
+    try {
+      const next = !guardrails;
+      await saveResponseGuardrails(next);
+      setGuardrails(next);
+      setNotice("Response guardrails setting saved.");
+    } catch (e) { setError(messageOf(e)); }
+    finally { guardrailSaveLock.current = false; setSavingGuardrails(false); }
+  }
+
   return <Screen><ScrollView keyboardShouldPersistTaps="handled" contentContainerStyle={styles.page}>
     <View style={styles.card}>
       <Text style={styles.label}>Prediction service</Text>
       <Text style={styles.subtitle}>Use the HTTPS base URL of your trusted deployed FastAPI service. The shared course key is stored in iOS Keychain.</Text>
       <Field label="API base URL" autoCapitalize="none" autoCorrect={false} keyboardType="url" value={settings.apiUrl} onChangeText={(apiUrl) => setSettings({ ...settings, apiUrl })} placeholder="https://example.com" editable={!busy} />
       <Field label="Course key" autoCapitalize="none" autoCorrect={false} secureTextEntry value={settings.courseKey} onChangeText={(courseKey) => setSettings({ ...settings, courseKey })} editable={!busy} />
+    </View>
+    <View style={styles.card}>
+      <Text style={styles.label}>Agent responses</Text>
+      {guardrails === null ? <Text style={styles.subtitle}>Response guardrails setting is loading or unavailable.</Text> :
+      <Pressable accessibilityRole="checkbox" accessibilityLabel="Response guardrails" accessibilityState={{ checked: guardrails, disabled: savingGuardrails || busy }} disabled={savingGuardrails || busy} onPress={toggleGuardrails} style={[styles.row, { alignItems: "center" }, (savingGuardrails || busy) && { opacity: 0.5 }]}>
+        <View style={{ width: 22, height: 22, borderWidth: 1, borderColor: colors.accent, borderRadius: 4, alignItems: "center", justifyContent: "center", backgroundColor: guardrails ? colors.accent : colors.white }}>
+          {guardrails && <Text style={{ color: colors.white, fontWeight: "700" }}>✓</Text>}
+        </View>
+        <Text style={styles.label}>Response guardrails</Text>
+      </Pressable>}
+      <Text style={styles.subtitle}>This setting applies to all chats and is saved immediately.</Text>
+      {guardrails === false && <Text style={styles.error}>Unverified model responses may invent prices or facts. Tool input validation remains enabled.</Text>}
     </View>
     <View style={styles.card}>
       <Text style={styles.label}>On-device model</Text>
