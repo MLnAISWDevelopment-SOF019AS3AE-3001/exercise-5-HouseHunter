@@ -53,6 +53,10 @@ import { APP_COLORS, PRIMARY_ACTION_COLOR } from "../theme/colors";
 
 const AGENT_URL_KEY = "agent-service-url";
 const COURSE_PASSWORD_KEY = "course-access-password";
+const MESSAGE_FONT_SIZE = 15;
+const MAX_BUBBLE_WIDTH_RATIO = 0.8;
+const BUBBLE_HORIZONTAL_PADDING = 28;
+const ESTIMATED_GLYPH_WIDTH = MESSAGE_FONT_SIZE * 0.5;
 
 type Message = {
   id: string;
@@ -74,6 +78,11 @@ function MessageBubble({
 }) {
   const isUser = message.role === "user";
   const foreground = isUser ? "#FFFFFF" : APP_COLORS.heading;
+  const maxTextWidth =
+    rowWidth * MAX_BUBBLE_WIDTH_RATIO - BUBBLE_HORIZONTAL_PADDING;
+  // Use an estimated width to avoid stretching short-message bubbles.
+  const constrainTextWidth =
+    message.text.length * ESTIMATED_GLYPH_WIDTH > maxTextWidth;
 
   return (
     <HStack
@@ -99,9 +108,12 @@ function MessageBubble({
         >
           <Text
             modifiers={[
-              font({ size: 15, weight: "regular" }),
+              font({ size: MESSAGE_FONT_SIZE, weight: "regular" }),
               foregroundStyle(foreground),
               lineSpacing(3),
+              ...(constrainTextWidth
+                ? [frame({ maxWidth: maxTextWidth, alignment: "leading" })]
+                : []),
             ]}
           >
             {message.text}
