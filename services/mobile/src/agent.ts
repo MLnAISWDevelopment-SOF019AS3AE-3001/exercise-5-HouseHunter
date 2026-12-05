@@ -2,8 +2,9 @@ import { formatPrediction, housingTypes, PredictionInput, validateInput } from "
 
 export type ChatMessage = { role: "user" | "assistant"; content: string };
 export type ToolCall = { function: { name: string; arguments: string } };
-export type AgentCompletion = { tool_calls: ToolCall[]; interrupted: boolean; truncated: boolean };
-export type Complete = (messages: ChatMessage[]) => Promise<AgentCompletion>;
+export type AgentCompletion = { tool_calls: ToolCall[]; interrupted: boolean; truncated: boolean; content?: string };
+export type Complete = (messages: ChatMessage[], onContent?: (content: string) => void) => Promise<AgentCompletion>;
+export type StreamFollowup = (messages: ChatMessage[], choices: string[], onText: (text: string) => void, signal: AbortSignal) => Promise<string>;
 
 export const predictionTool = {
   type: "function",
@@ -29,27 +30,52 @@ Supported housing types: Kerrostalo yksiöt, Kerrostalo kaksiot, Kerrostalo kolm
 Never infer missing inputs. If all three are known, call predict_housing_price with those exact values.
 Never invent a housing price. Other real-estate topics and mortgage calculations are unsupported.`;
 
+export const unguardedInstructions = "You are a Helsinki housing assistant. Use the housing price prediction tool when appropriate.";
+
 export async function agentTurn(
   messages: ChatMessage[],
   complete: Complete,
   runPrediction: (input: PredictionInput) => Promise<Parameters<typeof formatPrediction>[0]>,
   signal: AbortSignal,
+  streamFollowup: StreamFollowup,
+  onText: (text: string) => void,
+  guardrails = true,
 ): Promise<string> {
-  const result = await complete(messages.slice(-12));
+  if (signal.aborted) throw new Error("Chat cancelled.");
+  let acceptingContent = true;
+  let result: AgentCompletion;
+  try {
+    result = await complete(messages.slice(-12), guardrails ? undefined : (content) => {
+      if (acceptingContent && !signal.aborted) onText(content);
+    });
+  } finally {
+    acceptingContent = false;
+  }
   if (signal.aborted || result.interrupted) throw new Error("Chat cancelled.");
   if (result.truncated) throw new Error("The model response was incomplete. Please try again.");
   const calls = result.tool_calls ?? [];
   if (!calls.length) {
+    if (!guardrails) {
+      if (!result.content?.trim()) throw new Error("The model returned an empty response. Please try again.");
+      return result.content;
+    }
     const userText = messages.filter((message) => message.role === "user").map((message) => message.content).join("\n").toLocaleLowerCase();
     const missing: string[] = [];
     if (!/(^|\D)(19\d{2}|20\d{2}|2100)(?!\d)/.test(userText)) missing.push("year");
     if (!/(^|\D)\d{5}(?!\d)/.test(userText)) missing.push("five-digit Helsinki postal code");
     if (!housingTypes.some((type) => userText.includes(type.toLocaleLowerCase()))) missing.push("housing type");
-    if (!missing.length) {
-      return "The local model did not request an estimate. Please try again or use the guided form.";
-    }
-    return `Please provide: ${missing.join(", ")}.${missing.includes("housing type") ? " Choose Kerrostalo yksiöt, Kerrostalo kaksiot, Kerrostalo kolmiot+, or Rivitalot yhteensä." : ""}`;
+    const choices = missing.length
+      ? [
+          `Please provide: ${missing.join(", ")}.${missing.includes("housing type") ? " Choose Kerrostalo yksiöt, Kerrostalo kaksiot, Kerrostalo kolmiot+, or Rivitalot yhteensä." : ""}`,
+          `To estimate the price, I still need: ${missing.join(", ")}.${missing.includes("housing type") ? " Supported types: Kerrostalo yksiöt, Kerrostalo kaksiot, Kerrostalo kolmiot+, and Rivitalot yhteensä." : ""}`,
+        ]
+      : [
+          "The local model did not request an estimate. Please try again or use the guided form.",
+          "I can only provide an estimate from the prediction service. Please try again or use the guided form.",
+        ];
+    return streamFollowup(messages.slice(-12), choices, onText, signal);
   }
+  if (!guardrails) onText("");
   if (calls.length !== 1 || calls[0].function.name !== "predict_housing_price") {
     throw new Error("The model requested an unsupported action.");
   }
