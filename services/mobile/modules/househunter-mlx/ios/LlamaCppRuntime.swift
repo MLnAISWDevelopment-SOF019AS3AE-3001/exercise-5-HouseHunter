@@ -398,6 +398,17 @@ actor LlamaCppRuntime {
     return String(decoding: generatedBytes, as: UTF8.self)
   }
 
+  func generate(prompt: String) throws -> String {
+    try generate(prompt: prompt) { _ in }
+  }
+
+  func stream(
+    prompt: String,
+    textHandler: @escaping @Sendable (String) -> Void
+  ) throws -> String {
+    try generate(prompt: prompt, textHandler: textHandler)
+  }
+
   private func loadModelInternal(
     progressHandler: @escaping @Sendable (Double) -> Void
   ) async throws {

@@ -22,6 +22,7 @@ export interface HouseHunterLocalLLMModule {
   getModelInfo(): Promise<LocalModelInfo>;
   loadModel(): Promise<boolean>;
   generate(prompt: string): Promise<string>;
+  stream(prompt: string): Promise<string>;
   addListener(
     eventName: "onDownloadProgress",
     listener: (event: ModelDownloadProgressEvent) => void,
@@ -38,3 +39,5 @@ const nativeModule =
 export const loadModel = (): Promise<boolean> => nativeModule.loadModel();
 export const generate = (prompt: string): Promise<string> =>
   nativeModule.generate(prompt);
+export const stream = (prompt: string): Promise<string> =>
+  nativeModule.stream(prompt);

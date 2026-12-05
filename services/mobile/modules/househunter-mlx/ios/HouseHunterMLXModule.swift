@@ -313,6 +313,17 @@ private actor Gemma4Runtime {
     }
     return generated
   }
+
+  func generate(prompt: String) async throws -> String {
+    try await generate(prompt: prompt) { _ in }
+  }
+
+  func stream(
+    prompt: String,
+    textHandler: @escaping @Sendable (String) -> Void
+  ) async throws -> String {
+    try await generate(prompt: prompt, textHandler: textHandler)
+  }
 }
 
 // Progress callbacks only use Expo's thread-safe event dispatcher.
@@ -361,11 +372,19 @@ public class HouseHunterLocalLLMModule: Module, @unchecked Sendable {
 
     AsyncFunction("generate") { (prompt: String) async throws -> String in
       #if targetEnvironment(simulator)
-        try await LlamaCppRuntime.shared.generate(prompt: prompt) { text in
+        try await LlamaCppRuntime.shared.generate(prompt: prompt)
+      #else
+        try await Gemma4Runtime.shared.generate(prompt: prompt)
+      #endif
+    }
+
+    AsyncFunction("stream") { (prompt: String) async throws -> String in
+      #if targetEnvironment(simulator)
+        try await LlamaCppRuntime.shared.stream(prompt: prompt) { text in
           self.sendEvent("onGenerationText", ["text": text])
         }
       #else
-        try await Gemma4Runtime.shared.generate(prompt: prompt) { text in
+        try await Gemma4Runtime.shared.stream(prompt: prompt) { text in
           self.sendEvent("onGenerationText", ["text": text])
         }
       #endif

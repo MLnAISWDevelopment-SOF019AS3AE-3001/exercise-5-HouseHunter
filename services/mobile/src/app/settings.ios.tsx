@@ -10,7 +10,6 @@ import {
   VStack,
   useNativeState,
 } from "@expo/ui/swift-ui";
-import { Checkbox } from "@expo/ui";
 import * as SecureStore from "expo-secure-store";
 import { useFocusEffect } from "expo-router";
 import { useCallback, useEffect, useRef, useState } from "react";
@@ -27,11 +26,6 @@ import {
   textInputAutocapitalization,
   autocorrectionDisabled,
 } from "@expo/ui/swift-ui/modifiers";
-import {
-  PredictionError,
-  validateAgentUrl,
-} from "../features/housing/prediction";
-import { REASONING_MODE_KEY } from "../features/ml/reasoning";
 import { getAppColors } from "../theme/colors";
 
 const AGENT_URL_KEY = "agent-service-url";
@@ -48,6 +42,21 @@ type SaveStatus = {
   isError: boolean;
 };
 
+function validateAgentUrl(value: string): string {
+  let url: URL;
+  try {
+    url = new URL(value.trim());
+  } catch {
+    throw new Error("Enter the full service website address.");
+  }
+  if (url.protocol !== "https:") {
+    throw new Error(
+      "Use the secure website address that starts with https://.",
+    );
+  }
+  return url.toString().replace(/\/+$/, "");
+}
+
 export default function SettingsScreen() {
   const colorScheme = useColorScheme();
   const colors = getAppColors(colorScheme);
@@ -55,7 +64,6 @@ export default function SettingsScreen() {
   const [dialog, setDialog] = useState<Dialog | null>(null);
   const [urlStatus, setUrlStatus] = useState<SaveStatus | null>(null);
   const [passwordStatus, setPasswordStatus] = useState<SaveStatus | null>(null);
-  const [reasoningEnabled, setReasoningEnabled] = useState(false);
   const agentUrl = useNativeState(DEFAULT_AGENT_URL);
   const coursePassword = useNativeState("");
   const savedAgentUrl = useRef(DEFAULT_AGENT_URL);
@@ -66,16 +74,13 @@ export default function SettingsScreen() {
     Promise.all([
       SecureStore.getItemAsync(AGENT_URL_KEY),
       SecureStore.getItemAsync(COURSE_PASSWORD_KEY),
-      SecureStore.getItemAsync(REASONING_MODE_KEY),
     ])
-      .then(([savedUrl, savedPassword, savedReasoning]) => {
+      .then(([savedUrl, savedPassword]) => {
         if (!active) return;
         const initialUrl = savedUrl ?? DEFAULT_AGENT_URL;
         const initialPassword = savedPassword ?? "";
-        const initialReasoning = savedReasoning === "true";
         agentUrl.set(initialUrl);
         coursePassword.set(initialPassword);
-        setReasoningEnabled(initialReasoning);
         savedAgentUrl.current = initialUrl;
         savedCoursePassword.current = initialPassword;
       })
@@ -109,12 +114,10 @@ export default function SettingsScreen() {
       savedAgentUrl.current = normalizedUrl;
       setUrlStatus({ message: "Service address saved.", isError: false });
     } catch (error) {
-      if (!(error instanceof PredictionError)) {
-        console.error("Couldn't save the service address.", error);
-      }
+      console.error("Couldn't save the service address.", error);
       setUrlStatus({
         message:
-          error instanceof PredictionError
+          error instanceof Error
             ? error.message
             : "We couldn't save that address. Please try again.",
         isError: true,
@@ -149,20 +152,6 @@ export default function SettingsScreen() {
     }
   }, [coursePassword, loading]);
 
-  const applyReasoningMode = useCallback(async (enabled: boolean) => {
-    setReasoningEnabled(enabled);
-    try {
-      await SecureStore.setItemAsync(REASONING_MODE_KEY, String(enabled));
-    } catch (error) {
-      console.error("Couldn't save the reasoning mode.", error);
-      setReasoningEnabled(!enabled);
-      setDialog({
-        title: "Couldn't save reasoning mode",
-        message:
-          "We couldn't save your preference. Please try again.",
-      });
-    }
-  }, []);
 
   useFocusEffect(
     useCallback(
@@ -334,29 +323,6 @@ export default function SettingsScreen() {
                       {passwordStatus.message}
                     </Text>
                   ) : null}
-                </VStack>
-
-                <VStack alignment="leading" spacing={7}>
-                  <Checkbox
-                    value={reasoningEnabled}
-                    onValueChange={(enabled) => {
-                      void applyReasoningMode(enabled);
-                    }}
-                    label="Reasoning mode"
-                    disabled={loading}
-                    modifiers={[
-                      accessibilityLabel("Reasoning mode"),
-                    ]}
-                  />
-                  <Text
-                    modifiers={[
-                      font({ textStyle: "footnote" }),
-                      foregroundStyle(colors.muted),
-                    ]}
-                  >
-                    Ask the local iPhone model to reason before responding.
-                    This setting applies only to this mobile app.
-                  </Text>
                 </VStack>
 
                 <Text

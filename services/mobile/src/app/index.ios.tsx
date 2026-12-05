@@ -1,6 +1,5 @@
 import {
   Button,
-  DisclosureGroup,
   Host,
   HStack,
   Image,
@@ -35,28 +34,9 @@ import {
   textFieldStyle,
   tint,
 } from "@expo/ui/swift-ui/modifiers";
-import type { HousingIntent } from "../features/housing/intent";
-import {
-  EMPTY_HOUSING_INTENT,
-  EMPTY_MORTGAGE_INTENT,
-  buildConversationPrompt,
-  getMissingHousingPrompt,
-  mergeHousingIntent,
-  mergeMortgageIntent,
-  parseModelConversation,
-} from "../features/housing/intent";
-import {
-  requestAgentConversation,
-  requestHousingPrediction,
-  PredictionError,
-  type HousingPrediction,
-} from "../features/housing/prediction";
-import { localInference } from "../features/ml/engine";
-import {
-  buildLocalReasoningPrompt,
-  parseLocalReasoningResponse,
-  REASONING_MODE_KEY,
-} from "../features/ml/reasoning";
+import { createLocalLanguageModel } from "../features/ml/localLanguageModel";
+import { stepCountIs, streamText, tool, type ModelMessage } from "ai";
+import { z } from "zod";
 import {
   getAppColors,
 } from "../theme/colors";
@@ -70,10 +50,34 @@ type Message = {
   id: string;
   role: "user" | "assistant";
   text: string;
-  reasoning?: string;
   streaming?: boolean;
   prediction?: HousingPrediction;
 };
+
+type HousingPrediction = {
+  Vuosi: number;
+  Postinumero: string;
+  Talotyyppi:
+    | "Kerrostalo yksiöt"
+    | "Kerrostalo kaksiot"
+    | "Kerrostalo kolmiot+"
+    | "Rivitalot yhteensä";
+  predicted_price_eur_m2: number;
+  unit: "EUR/m2";
+};
+
+const HOUSE_HUNTER_SYSTEM_PROMPT = `You are a Helsinki housing-price assistant.
+
+Supported scope:
+- Help with Helsinki housing-price estimates per square metre.
+- Before predicting, collect a year from 2015 through 2025, a 5-digit Helsinki postal code, and exactly one supported housing type: Kerrostalo yksiöt, Kerrostalo kaksiot, Kerrostalo kolmiot+, or Rivitalot yhteensä.
+- Use predict_housing_price only after every housing value is known.
+- Never infer or invent missing values. Ask only for the next missing value.
+- Report only price/tool results.
+- Politely decline unsupported requests, including historical comparisons, current listings, neighborhood facts, and personalized financial advice.
+- Do not claim that a tool was used unless the tool was offered and the result was returned.
+
+Use tools when the required values are complete. Otherwise answer conversationally and ask for the next missing value.`;
 
 function messageId(): string {
   return `${Date.now().toString(36)}-${Math.random().toString(36).slice(2)}`;
@@ -115,39 +119,6 @@ function MessageBubble({
             ),
           ]}
         >
-          {message.reasoning ? (
-            <DisclosureGroup
-              isExpanded={message.streaming || undefined}
-              modifiers={[
-                frame({ maxWidth: maxTextWidth, alignment: "leading" }),
-                font({ textStyle: "caption", weight: "regular" }),
-                foregroundStyle(colors.muted),
-              ]}
-            >
-              <DisclosureGroup.Label>
-                <Text
-                  modifiers={[
-                    font({ textStyle: "caption", weight: "regular" }),
-                    foregroundStyle(
-                      isUser ? colors.onBlue : colors.action,
-                    ),
-                  ]}
-                >
-                  Reasoning
-                </Text>
-              </DisclosureGroup.Label>
-              <Text
-                modifiers={[
-                  font({ textStyle: "caption" }),
-                  foregroundStyle(colors.muted),
-                  lineSpacing(2),
-                  frame({ maxWidth: maxTextWidth, alignment: "leading" }),
-                ]}
-              >
-                {message.reasoning}
-              </Text>
-            </DisclosureGroup>
-          ) : null}
           <Text
             modifiers={[
               font({ textStyle: "body", weight: "regular" }),
@@ -235,16 +206,11 @@ export default function HomeScreen() {
     },
   ]);
   const [input, setInput] = useState("");
-  const [intent, setIntent] = useState<HousingIntent>(EMPTY_HOUSING_INTENT);
-  const [mortgageIntent, setMortgageIntent] = useState(
-    EMPTY_MORTGAGE_INTENT,
-  );
   const [isSending, setIsSending] = useState(false);
   const [agentUrl, setAgentUrl] = useState("");
   const [coursePassword, setCoursePassword] = useState("");
   const [accessLoaded, setAccessLoaded] = useState(false);
   const [accessError, setAccessError] = useState<string | null>(null);
-  const [reasoningEnabled, setReasoningEnabled] = useState(false);
   const composerText = useNativeState("");
   const visibleMessageId = useNativeState<string | null>(null);
   const hasMountedMessages = useRef(false);
@@ -257,13 +223,11 @@ export default function HomeScreen() {
       Promise.all([
         SecureStore.getItemAsync(AGENT_URL_KEY),
         SecureStore.getItemAsync(COURSE_PASSWORD_KEY),
-        SecureStore.getItemAsync(REASONING_MODE_KEY),
       ])
-        .then(([savedUrl, savedPassword, savedReasoning]) => {
+        .then(([savedUrl, savedPassword]) => {
           if (!active) return;
           setAgentUrl(savedUrl ?? process.env.EXPO_PUBLIC_AGENT_URL ?? "");
           setCoursePassword(savedPassword ?? "");
-          setReasoningEnabled(savedReasoning === "true");
         })
         .catch((error: unknown) => {
           if (active) {
@@ -302,181 +266,9 @@ export default function HomeScreen() {
       ...current,
       { id: messageId(), role: "user", text: userMessage },
     ]);
-
     setIsSending(true);
-    let streamedText = "";
     let streamedMessageId: string | null = null;
-    const generationSubscription = reasoningEnabled
-      ? localInference.addListener("onGenerationText", (event) => {
-          streamedText += event.text;
-          const streamedResponse =
-            parseLocalReasoningResponse(streamedText);
-          if (!streamedResponse.reasoning) return;
-          if (!streamedMessageId) {
-            streamedMessageId = messageId();
-            setMessages((current) => [
-              ...current,
-              {
-                id: streamedMessageId!,
-                role: "assistant",
-                text: "Working through the details…",
-                reasoning: streamedResponse.reasoning ?? undefined,
-                streaming: true,
-              },
-            ]);
-            return;
-          }
-          setMessages((current) =>
-            current.map((message) =>
-              message.id === streamedMessageId
-                ? {
-                    ...message,
-                    reasoning: streamedResponse.reasoning ?? "",
-                  }
-                : message,
-            ),
-          );
-        })
-      : null;
     try {
-      let raw: string;
-      try {
-        raw = await localInference.generate(
-          buildLocalReasoningPrompt(
-            buildConversationPrompt(
-              userMessage,
-              intent,
-              [...messages, { role: "user", text: userMessage }],
-            ),
-            reasoningEnabled,
-          ),
-        );
-      } catch (error) {
-        console.error("Assistant couldn't process the message.", error);
-        setMessages((current) => [
-          ...current,
-          {
-            id: messageId(),
-            role: "assistant",
-            text: "I couldn't understand your request just now. Please try again.",
-          },
-        ]);
-        return;
-      }
-      const localResponse = parseLocalReasoningResponse(raw);
-      if (streamedMessageId) {
-        setMessages((current) =>
-          current.filter((message) => message.id !== streamedMessageId),
-        );
-      }
-      const extraction = parseModelConversation(localResponse.jsonText);
-      if (!extraction) {
-        setMessages((current) => [
-          ...current,
-          {
-            id: messageId(),
-            role: "assistant",
-            text: "I couldn't understand that. Please try asking in a different way.",
-          },
-        ]);
-        return;
-      }
-      const extracted = extraction.intent;
-      if (extraction.requestType === "mortgage") {
-        const nextMortgageIntent = mergeMortgageIntent(
-          mortgageIntent,
-          extraction.mortgage,
-        );
-        setMortgageIntent(nextMortgageIntent);
-        const missingMortgagePrompt =
-          nextMortgageIntent.purchasePrice === null
-            ? "What is the purchase price in euros?"
-            : nextMortgageIntent.downPayment === null
-              ? "What is the down payment in euros?"
-              : nextMortgageIntent.annualInterestRate === null
-                ? "What annual interest rate should I use, for example 4.5 percent?"
-                : nextMortgageIntent.termYears === null
-                  ? "What loan term should I use, in years?"
-                  : null;
-        if (missingMortgagePrompt) {
-          setMessages((current) => [
-            ...current,
-            {
-              id: messageId(),
-              role: "assistant",
-              text: extraction.answer ?? missingMortgagePrompt,
-              reasoning: localResponse.reasoning ?? undefined,
-            },
-          ]);
-          return;
-        }
-        if (!accessLoaded || !agentUrl || !coursePassword) {
-          setMessages((current) => [
-            ...current,
-            {
-              id: messageId(),
-              role: "assistant",
-              text: "To calculate the mortgage, first add your service details in Settings. I’ll take you there now.",
-            },
-          ]);
-          router.push("/settings");
-          return;
-        }
-        const mortgageQuestion =
-          `Calculate an indicative mortgage payment for purchase price ` +
-          `${nextMortgageIntent.purchasePrice} EUR, down payment ` +
-          `${nextMortgageIntent.downPayment} EUR, annual interest rate ` +
-          `${nextMortgageIntent.annualInterestRate} percent, and loan term ` +
-          `${nextMortgageIntent.termYears} years.`;
-        const answer = await requestAgentConversation(
-          agentUrl,
-          coursePassword,
-          mortgageQuestion,
-        );
-        setMessages((current) => [
-          ...current,
-          {
-            id: messageId(),
-            role: "assistant",
-            text: answer,
-            reasoning: localResponse.reasoning ?? undefined,
-          },
-        ]);
-        setMortgageIntent(EMPTY_MORTGAGE_INTENT);
-        return;
-      }
-      const nextIntent = mergeHousingIntent(intent, extracted);
-      if (!nextIntent.inScope) {
-        setIntent(EMPTY_HOUSING_INTENT);
-        setMessages((current) => [
-          ...current,
-          {
-            id: messageId(),
-            role: "assistant",
-            text:
-              extraction.answer ??
-              "I can help with Helsinki housing-price estimates per square metre, but not with that request.",
-            reasoning: localResponse.reasoning ?? undefined,
-          },
-        ]);
-        return;
-      }
-
-      setIntent(nextIntent);
-      const missingPrompt = getMissingHousingPrompt(nextIntent);
-      if (missingPrompt) {
-        setMessages((current) => [
-          ...current,
-          {
-            id: messageId(),
-            role: "assistant",
-            text: extraction.answer ?? missingPrompt,
-            reasoning: localResponse.reasoning ?? undefined,
-          },
-        ]);
-        return;
-      }
-
       if (!accessLoaded || !agentUrl || !coursePassword) {
         setMessages((current) => [
           ...current,
@@ -489,42 +281,114 @@ export default function HomeScreen() {
         router.push("/settings");
         return;
       }
-
-      const result = await requestHousingPrediction(
-        agentUrl,
-        coursePassword,
-        nextIntent,
-      );
-      setMessages((current) => [
-        ...current,
-        {
-          id: messageId(),
-          role: "assistant",
-          text:
-            extraction.answer ??
-            "Here’s an estimated price per square metre for the home you described.",
-          reasoning: localResponse.reasoning ?? undefined,
-          prediction: result,
+      const modelMessages: ModelMessage[] = [
+        ...messages
+          .filter((message) => message.text.trim())
+          .slice(-10)
+          .map((message) => ({
+            role: message.role,
+            content: message.text,
+          })),
+        { role: "user", content: userMessage },
+      ];
+      const tools = {
+        predict_housing_price: tool({
+          description: "Predict Helsinki housing price per square metre.",
+          inputSchema: z.object({
+            Vuosi: z.number().int().min(2015).max(2025),
+            Postinumero: z.string().regex(/^\d{5}$/),
+            Talotyyppi: z.enum([
+              "Kerrostalo yksiöt",
+              "Kerrostalo kaksiot",
+              "Kerrostalo kolmiot+",
+              "Rivitalot yhteensä",
+            ]),
+          }),
+          execute: async (input) => {
+            const response = await fetch(
+              `${agentUrl.replace(/\/+$/, "")}/chat/predict`,
+              {
+                method: "POST",
+                headers: {
+                  "content-type": "application/json",
+                  "x-course-password": coursePassword,
+                },
+                body: JSON.stringify(input),
+              },
+            );
+            if (!response.ok) {
+              throw new Error("The housing estimate could not be retrieved.");
+            }
+            return (await response.json()) as HousingPrediction;
+          },
+        }),
+      };
+      const result = streamText({
+        model: createLocalLanguageModel(),
+        system: HOUSE_HUNTER_SYSTEM_PROMPT,
+        messages: modelMessages,
+        tools,
+        stopWhen: stepCountIs(5),
+        onError: ({ error }) => {
+          console.error("AI SDK stream error", error);
         },
-      ]);
-      setIntent(EMPTY_HOUSING_INTENT);
+      });
+      for await (const part of result.fullStream) {
+        if (part.type === "text-delta") {
+          if (!streamedMessageId) {
+            streamedMessageId = messageId();
+            setMessages((current) => [
+              ...current,
+              {
+                id: streamedMessageId!,
+                role: "assistant",
+                text: part.text,
+                streaming: true,
+              },
+            ]);
+          } else {
+            setMessages((current) =>
+              current.map((message) =>
+                message.id === streamedMessageId
+                  ? { ...message, text: message.text + part.text }
+                  : message,
+              ),
+            );
+          }
+        } else if (
+          part.type === "tool-result" &&
+          part.toolName === "predict_housing_price"
+        ) {
+          const prediction = part.output as HousingPrediction;
+          setMessages((current) =>
+            current.map((message) =>
+              message.id === streamedMessageId
+                ? { ...message, prediction }
+                : message,
+            ),
+          );
+        }
+      }
+      if (streamedMessageId) {
+        setMessages((current) =>
+          current.map((message) =>
+            message.id === streamedMessageId
+              ? { ...message, streaming: false }
+              : message,
+          ),
+        );
+      }
     } catch (error) {
       setMessages((current) => [
         ...current,
         {
           id: messageId(),
           role: "assistant",
-          text:
-            error instanceof PredictionError
-              ? error.message
-              : "We couldn't get an estimate right now. Please try again.",
+          text: "We couldn't complete that request right now. Please try again.",
         },
       ]);
-      if (!(error instanceof PredictionError)) {
-        console.error("Housing estimate request failed.", error);
-      }
+      console.error("Local agent request failed.", error);
     } finally {
-      generationSubscription?.remove();
       setIsSending(false);
     }
   }
