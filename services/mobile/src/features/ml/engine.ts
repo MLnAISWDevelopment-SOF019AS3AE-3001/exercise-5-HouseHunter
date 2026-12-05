@@ -1,11 +1,8 @@
 import { requireNativeModule } from "expo";
 
-export interface LocalInferenceEngine {
-  loadModel(): Promise<boolean>;
-  generate(prompt: string): Promise<string>;
-}
+import type { HouseHunterMLXModule } from "../../../modules/househunter-mlx/src";
 
-type HouseHunterMLXModule = LocalInferenceEngine;
+export type LocalInferenceEngine = HouseHunterMLXModule;
 
 export const localInference: LocalInferenceEngine =
   requireNativeModule<HouseHunterMLXModule>("HouseHunterMLX");

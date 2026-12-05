@@ -29,7 +29,6 @@ import {
 } from "../features/housing/prediction";
 import { localInference } from "../features/ml/engine";
 
-const MODEL_READY_KEY = "gemma4-model-ready";
 const AGENT_URL_KEY = "agent-service-url";
 const COURSE_PASSWORD_KEY = "course-access-password";
 const NATIVE_TAB_BAR_CLEARANCE = 4;
@@ -55,14 +54,11 @@ export default function HomeScreen() {
   ]);
   const [input, setInput] = useState("");
   const [intent, setIntent] = useState<HousingIntent>(EMPTY_HOUSING_INTENT);
-  const [modelStatus, setModelStatus] = useState<
-    "checking" | "not-downloaded" | "downloaded" | "loading" | "ready" | "error"
-  >("checking");
   const [isSending, setIsSending] = useState(false);
   const [agentUrl, setAgentUrl] = useState("");
   const [coursePassword, setCoursePassword] = useState("");
   const [accessLoaded, setAccessLoaded] = useState(false);
-  const [errorText, setErrorText] = useState<string | null>(null);
+  const [accessError, setAccessError] = useState<string | null>(null);
   const [keyboardVisible, setKeyboardVisible] = useState(false);
   const scrollRef = useRef<ScrollViewInstance | null>(null);
   const insets = useSafeAreaInsets();
@@ -83,20 +79,17 @@ export default function HomeScreen() {
   useEffect(() => {
     let active = true;
     Promise.all([
-      SecureStore.getItemAsync(MODEL_READY_KEY),
       SecureStore.getItemAsync(AGENT_URL_KEY),
       SecureStore.getItemAsync(COURSE_PASSWORD_KEY),
     ])
-      .then(([savedModel, savedUrl, savedPassword]) => {
+      .then(([savedUrl, savedPassword]) => {
         if (!active) return;
-        setModelStatus(savedModel === "true" ? "downloaded" : "not-downloaded");
         setAgentUrl(savedUrl ?? process.env.EXPO_PUBLIC_AGENT_URL ?? "");
         setCoursePassword(savedPassword ?? "");
       })
       .catch((error: unknown) => {
         if (active) {
-          setModelStatus("error");
-          setErrorText(
+          setAccessError(
             error instanceof Error ? error.message : "Secure storage failed.",
           );
         }
@@ -109,44 +102,14 @@ export default function HomeScreen() {
     };
   }, []);
 
-  async function loadModel() {
-    setModelStatus("loading");
-    setErrorText(null);
-    try {
-      await localInference.loadModel();
-      await SecureStore.setItemAsync(MODEL_READY_KEY, "true");
-      setModelStatus("ready");
-    } catch (error) {
-      setModelStatus("error");
-      setErrorText(
-        error instanceof Error
-          ? error.message
-          : "The Gemma model could not be loaded.",
-      );
-    }
-  }
-
   async function sendMessage() {
     const userMessage = input.trim();
     if (!userMessage || isSending) return;
     setInput("");
-    setErrorText(null);
     setMessages((current) => [
       ...current,
       { id: messageId(), role: "user", text: userMessage },
     ]);
-
-    if (modelStatus !== "ready") {
-      setMessages((current) => [
-        ...current,
-        {
-          id: messageId(),
-          role: "assistant",
-          text: "Load the local Gemma model before starting a chat.",
-        },
-      ]);
-      return;
-    }
 
     setIsSending(true);
     try {
@@ -231,11 +194,6 @@ export default function HomeScreen() {
     }
   }
 
-  const modelButtonLabel =
-    modelStatus === "downloaded"
-      ? "Load saved Gemma 4 model"
-      : "Download & load Gemma 4";
-
   return (
     <KeyboardAvoidingView
       behavior={Platform.OS === "ios" ? "padding" : undefined}
@@ -268,21 +226,13 @@ export default function HomeScreen() {
           Your chat stays on this iPhone. Only validated estimate fields go to
           the secured prediction service.
         </Text>
-        {modelStatus === "checking" || modelStatus === "loading" ? (
-          <ActivityIndicator color="#246b52" style={styles.loader} />
-        ) : modelStatus === "ready" ? (
-          <Text style={styles.readyText}>Gemma 4 is ready on this device.</Text>
-        ) : (
-          <Host matchContents style={styles.buttonHost}>
-            <Button label={modelButtonLabel} onPress={loadModel} />
-          </Host>
-        )}
-        {modelStatus === "error" && errorText ? (
-          <Text accessibilityRole="alert" style={styles.error}>
-            {errorText}
-          </Text>
-        ) : null}
+        <Text style={styles.readyText}>Gemma 4 is ready on this device.</Text>
       </View>
+      {accessError ? (
+        <Text accessibilityRole="alert" style={styles.error}>
+          {accessError}
+        </Text>
+      ) : null}
 
       <ScrollView
         contentContainerStyle={styles.messageList}
@@ -407,15 +357,18 @@ const styles = StyleSheet.create({
     lineHeight: 17,
     marginTop: 6,
   },
-  buttonHost: { alignSelf: "flex-start", marginTop: 10 },
-  loader: { alignSelf: "flex-start", marginTop: 12 },
   readyText: {
     color: "#246b52",
     fontSize: 12,
     fontWeight: "700",
     marginTop: 12,
   },
-  error: { color: "#a3332c", fontSize: 12, marginTop: 8 },
+  error: {
+    color: "#a3332c",
+    fontSize: 12,
+    marginHorizontal: 16,
+    marginBottom: 8,
+  },
   messageList: {
     gap: 10,
     paddingBottom: 160,
