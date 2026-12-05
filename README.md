@@ -127,3 +127,28 @@ The cluster must also be able to fetch the commit-pinned CSV from GitHub.
 MLflow must proxy artifact downloads through port 5000 for the Actions runner
 to retrieve the model. The pipeline pods use cluster-internal service URLs;
 they cannot use the runner's SSH-forwarded localhost ports.
+
+## Mobile app
+
+The iOS-only Expo app is in [`services/mobile/`](./services/mobile/). It uses
+SwiftUI-backed controls from `@expo/ui` and runs the Gemma 4 E2B instruction
+model locally with MLX. The first model download is about 3.6 GB and requires
+an internet connection and sufficient device storage. A native development
+build is required; Expo Go does not include the local MLX module.
+
+To run it locally, install [Bun](https://bun.sh/) and Xcode, then:
+
+```sh
+cd services/mobile
+bun install
+cp .env.example .env
+```
+
+Set `EXPO_PUBLIC_AGENT_URL` in `.env` to the HTTPS URL of the deployed agent
+service, then run `bun run ios`. The app supports iOS 17 and later. On first
+launch, download and load Gemma 4 from the home screen. Configure the agent
+URL and course access password in Settings; the password is stored in iOS
+secure storage. The chat is processed on-device, and only validated year,
+Helsinki postal code, and housing type fields are sent to the password-gated
+`/chat/predict` endpoint. The endpoint must be deployed with `COURSE_PASSWORD`
+configured and connected to the housing prediction tool.

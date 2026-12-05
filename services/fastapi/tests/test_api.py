@@ -83,3 +83,22 @@ def test_predict_endpoint_rejects_missing_course_key(monkeypatch):
         )
 
     assert response.status_code == 401
+
+
+def test_prediction_rejects_unknown_postal_code():
+    model, postal_map = load_artifacts()
+
+    try:
+        predict_housing_price(
+            model,
+            postal_map,
+            {
+                "Vuosi": 2025,
+                "Postinumero": "99999",
+                "Talotyyppi": "Kerrostalo yksiöt",
+            },
+        )
+    except ValueError as exc:
+        assert "Unknown Helsinki postal code '99999'" in str(exc)
+    else:
+        raise AssertionError("An unknown Helsinki postal code should be rejected.")

@@ -4,6 +4,10 @@ import asyncio
 import json
 from types import SimpleNamespace
 
+from fastapi import FastAPI
+from fastapi.testclient import TestClient
+
+from api.routers import agent as agent_router
 from api.routers.agent import (
     MODES,
     AskRequest,
@@ -356,3 +360,76 @@ def test_stream_response_reports_provider_errors_as_sse():
     assert events == [
         'event: error\ndata: {"message": "provider unavailable"}\n\n'
     ]
+
+
+def test_mobile_prediction_endpoint_requires_course_password_and_calls_mcp(monkeypatch):
+    monkeypatch.setenv("COURSE_PASSWORD", "mobile-test-password")
+    app = FastAPI()
+    app.include_router(agent_router.router, prefix="/chat")
+
+    class PredictionSession:
+        async def call_tool(self, name, arguments):
+            assert name == "predict_housing_price"
+            assert arguments == {
+                "Vuosi": 2025,
+                "Postinumero": "00100",
+                "Talotyyppi": "Kerrostalo yksiöt",
+            }
+            return SimpleNamespace(
+                isError=False,
+                content=[
+                    SimpleNamespace(
+                        text='{"predicted_price_eur_m2": 8123.45, "unit": "EUR/m2"}'
+                    )
+                ],
+            )
+
+    async def open_session(_stack):
+        return PredictionSession()
+
+    monkeypatch.setattr(agent_router, "_open_housing_session", open_session)
+
+    with TestClient(app) as client:
+        unauthorized = client.post(
+            "/chat/predict",
+            json={
+                "Vuosi": 2025,
+                "Postinumero": "00100",
+                "Talotyyppi": "Kerrostalo yksiöt",
+            },
+        )
+        response = client.post(
+            "/chat/predict",
+            headers={"x-course-password": "mobile-test-password"},
+            json={
+                "Vuosi": 2025,
+                "Postinumero": "00100",
+                "Talotyyppi": "Kerrostalo yksiöt",
+            },
+        )
+
+    assert unauthorized.status_code == 401
+    assert response.status_code == 200
+    assert response.json() == {
+        "predicted_price_eur_m2": 8123.45,
+        "unit": "EUR/m2",
+    }
+
+
+def test_mobile_prediction_endpoint_rejects_unsupported_inputs(monkeypatch):
+    monkeypatch.setenv("COURSE_PASSWORD", "mobile-test-password")
+    app = FastAPI()
+    app.include_router(agent_router.router, prefix="/chat")
+
+    with TestClient(app) as client:
+        response = client.post(
+            "/chat/predict",
+            headers={"x-course-password": "mobile-test-password"},
+            json={
+                "Vuosi": 2026,
+                "Postinumero": "0010",
+                "Talotyyppi": "Detached homes",
+            },
+        )
+
+    assert response.status_code == 422

@@ -10,13 +10,13 @@ import logging
 import os
 from collections.abc import AsyncGenerator
 from contextlib import AsyncExitStack
-from typing import Any
+from typing import Any, Literal
 
 import hmac
 from fastapi import APIRouter, Depends, Header, HTTPException
 from fastapi.responses import StreamingResponse
 from openai import AsyncOpenAI
-from pydantic import BaseModel, Field
+from pydantic import BaseModel, ConfigDict, Field
 
 try:
     from utils.sse import sse_event
@@ -77,6 +77,19 @@ class AskRequest(BaseModel):
     question: str = Field(min_length=1, max_length=4000)
     mode: str
     thinking_mode: bool = False
+
+
+class HousingPredictionRequest(BaseModel):
+    model_config = ConfigDict(extra="forbid")
+
+    Vuosi: int = Field(ge=2015, le=2025)
+    Postinumero: str = Field(pattern=r"^\d{5}$")
+    Talotyyppi: Literal[
+        "Kerrostalo yksiöt",
+        "Kerrostalo kaksiot",
+        "Kerrostalo kolmiot+",
+        "Rivitalot yhteensä",
+    ]
 
 
 def tools_for(mode: str, housing_tools: list[dict[str, Any]]) -> list[dict[str, Any]]:
@@ -310,3 +323,30 @@ async def query(body: AskRequest) -> StreamingResponse:
         media_type="text/event-stream",
         headers={"Cache-Control": "no-cache", "X-Accel-Buffering": "no"},
     )
+
+
+@router.post("/predict")
+async def predict(body: HousingPredictionRequest) -> dict[str, Any]:
+    arguments = body.model_dump()
+    try:
+        async with AsyncExitStack() as stack:
+            session = await _open_housing_session(stack)
+            result = await session.call_tool("predict_housing_price", arguments)
+        if getattr(result, "isError", False) or getattr(result, "is_error", False):
+            raise HTTPException(
+                status_code=502,
+                detail="The housing prediction service could not return an estimate.",
+            )
+        response_text = _result_text(result)
+        prediction = json.loads(response_text)
+        if not isinstance(prediction, dict):
+            raise ValueError("Prediction result is not an object.")
+        return prediction
+    except HTTPException:
+        raise
+    except Exception as exc:
+        logger.exception("Housing prediction request failed")
+        raise HTTPException(
+            status_code=502,
+            detail="The housing prediction service is unavailable.",
+        ) from exc

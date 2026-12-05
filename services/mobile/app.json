@@ -1,0 +1,23 @@
+{
+  "expo": {
+    "name": "HEL Housing Hunter",
+    "slug": "hel-housing-hunter",
+    "version": "1.0.0",
+    "scheme": "helhousinghunter",
+    "platforms": [
+      "ios"
+    ],
+    "orientation": "portrait",
+    "icon": "./assets/icon.png",
+    "userInterfaceStyle": "light",
+    "ios": {
+      "bundleIdentifier": "fi.hel.housinghunter",
+      "deploymentTarget": "17.0",
+      "supportsTablet": true
+    },
+    "plugins": [
+      "expo-router",
+      "expo-secure-store"
+    ]
+  }
+}

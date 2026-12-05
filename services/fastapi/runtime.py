@@ -50,6 +50,8 @@ def predict_housing_price(model, postal_map: dict[str, str], payload: dict) -> d
     vuosi = int(payload["Vuosi"])
     pc_raw = str(payload["Postinumero"]).strip()
     code_5 = pc_raw[:5]
+    if postal_map and code_5 not in postal_map and pc_raw not in postal_map:
+        raise ValueError(f"Unknown Helsinki postal code '{code_5}'.")
     resolved_pc = postal_map.get(code_5, postal_map.get(pc_raw, pc_raw))
 
     talotyyppi = str(payload["Talotyyppi"]).strip()
