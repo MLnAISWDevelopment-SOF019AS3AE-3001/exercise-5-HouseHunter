@@ -1,14 +1,19 @@
 import { beforeEach, expect, mock, test } from "bun:test";
 
 const stored = new Map<string, string>();
+let failWrite = false;
 mock.module("expo-secure-store", () => ({
   getItemAsync: async (key: string) => stored.get(key) ?? null,
-  setItemAsync: async (key: string, value: string) => { stored.set(key, value); },
+  setItemAsync: async (key: string, value: string) => {
+    if (failWrite) throw new Error("Secure storage unavailable.");
+    stored.set(key, value);
+  },
 }));
 
-const { loadResponseGuardrails, loadSettings, saveResponseGuardrails, saveSettings } = await import("./settings");
+const { loadGuardrailsWarnings, loadResponseGuardrails, loadSettings, saveGuardrailsWarnings, saveResponseGuardrails, saveSettings } = await import("./settings");
 
 beforeEach(() => {
+  failWrite = false;
   stored.clear();
   stored.set("househunter.settings", JSON.stringify({
     apiUrl: "https://housing.example",
@@ -37,4 +42,27 @@ test("response guardrails default to enabled and persist independently of connec
 test("rejects an invalid saved response guardrails setting", async () => {
   stored.set("househunter.responseGuardrails", "invalid");
   await expect(loadResponseGuardrails()).rejects.toThrow("invalid");
+});
+
+test("guardrails warnings default to visible and persist independently of other settings", async () => {
+  expect(await loadGuardrailsWarnings()).toBe(true);
+  await saveGuardrailsWarnings(false);
+  await saveResponseGuardrails(false);
+  await saveSettings(await loadSettings());
+  expect(await loadGuardrailsWarnings()).toBe(false);
+  expect(await loadResponseGuardrails()).toBe(false);
+  await saveGuardrailsWarnings(true);
+  expect(await loadGuardrailsWarnings()).toBe(true);
+  expect(await loadResponseGuardrails()).toBe(false);
+});
+
+test("rejects an invalid saved guardrails warnings setting", async () => {
+  stored.set("househunter.showGuardrailsWarnings", "invalid");
+  await expect(loadGuardrailsWarnings()).rejects.toThrow("invalid");
+});
+
+test("a failed warning preference save surfaces the error without changing the saved value", async () => {
+  failWrite = true;
+  await expect(saveGuardrailsWarnings(false)).rejects.toThrow("Secure storage unavailable.");
+  expect(await loadGuardrailsWarnings()).toBe(true);
 });

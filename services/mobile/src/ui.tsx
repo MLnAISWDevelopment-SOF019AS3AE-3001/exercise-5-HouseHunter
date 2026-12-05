@@ -53,6 +53,15 @@ export function ErrorText({ message }: { message: string }) {
   return message ? <Text accessibilityRole="alert" style={styles.error}>{message}</Text> : null;
 }
 
+export function GuardrailsWarning({ onDismiss, disabled }: { onDismiss: () => void; disabled?: boolean }) {
+  return <View style={[styles.row, { alignItems: "center", flexWrap: "nowrap" }]}>
+    <Text style={[styles.error, { flex: 1 }]}>Unverified model responses may invent prices or facts. Tool input validation remains enabled.</Text>
+    <Pressable accessibilityRole="button" accessibilityLabel="Dismiss guardrails warning" accessibilityState={{ disabled }} disabled={disabled} onPress={onDismiss} style={{ padding: 8, opacity: disabled ? 0.5 : 1 }}>
+      <Text style={styles.label}>Dismiss</Text>
+    </Pressable>
+  </View>;
+}
+
 export function messageOf(error: unknown): string {
   return error instanceof Error ? error.message : "Something went wrong. Please try again.";
 }
