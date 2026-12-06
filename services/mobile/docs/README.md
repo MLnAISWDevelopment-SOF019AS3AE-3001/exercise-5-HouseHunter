@@ -9,8 +9,9 @@ so the app continues to use React state rather than a state-management package.
 ## Source layout
 
 - `src/app`: Expo Router screens and layout.
-- `src/chat`, `src/estimate`, `src/model`, `src/prediction`, and
-  `src/settings`: feature-specific classes and related tests.
+- `src/features/chat`, `src/features/estimate`, `src/features/model`,
+  `src/features/prediction`, and `src/features/settings`: feature-specific
+  classes and related tests.
 - `src/shared`: shared error and link classes; `src/components`: shared React
   components and styles; `src/tests`: cross-feature and screen tests.
 

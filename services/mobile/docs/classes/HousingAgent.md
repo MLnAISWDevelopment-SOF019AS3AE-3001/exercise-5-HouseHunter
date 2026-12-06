@@ -1,6 +1,6 @@
 # HousingAgent
 
-[Overview](../README.md) · [Source](../../src/chat/HousingAgent.ts) · [Tests](../../src/chat/HousingAgent.test.ts)
+[Overview](../README.md) · [Source](../../src/features/chat/HousingAgent.ts) · [Tests](../../src/features/chat/HousingAgent.test.ts)
 
 ## Description
 

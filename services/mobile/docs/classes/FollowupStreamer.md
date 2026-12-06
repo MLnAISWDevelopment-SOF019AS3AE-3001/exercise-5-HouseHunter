@@ -1,6 +1,6 @@
 # FollowupStreamer
 
-[Overview](../README.md) · [Source](../../src/chat/FollowupStreamer.ts) · [Tests](../../src/chat/FollowupStreamer.test.ts)
+[Overview](../README.md) · [Source](../../src/features/chat/FollowupStreamer.ts) · [Tests](../../src/features/chat/FollowupStreamer.test.ts)
 
 ## Description
 

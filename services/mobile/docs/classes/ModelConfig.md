@@ -1,6 +1,6 @@
 # ModelConfig
 
-[Overview](../README.md) · [Source](../../src/model/ModelConfig.ts) · [Tests](../../src/model/ModelConfig.test.ts)
+[Overview](../README.md) · [Source](../../src/features/model/ModelConfig.ts) · [Tests](../../src/features/model/ModelConfig.test.ts)
 
 ## Description
 

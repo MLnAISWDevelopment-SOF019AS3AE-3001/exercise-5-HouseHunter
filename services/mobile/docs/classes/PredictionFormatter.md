@@ -1,6 +1,6 @@
 # PredictionFormatter
 
-[Overview](../README.md) · [Source](../../src/prediction/PredictionFormatter.ts) · [Tests](../../src/prediction/prediction.test.ts)
+[Overview](../README.md) · [Source](../../src/features/prediction/PredictionFormatter.ts) · [Tests](../../src/features/prediction/prediction.test.ts)
 
 ## Description
 

@@ -3,11 +3,11 @@ import { initLlama } from "llama.rn";
 import { useCallback, useEffect, useRef, useState } from "react";
 import { ActivityIndicator, Alert, KeyboardAvoidingView, Linking, Platform, Pressable, ScrollView, ScrollViewInstance, StyleSheet, Text, TextInput, TurboModuleRegistry, View } from "react-native";
 import { EnrichedMarkdownText, MarkdownStyle } from "react-native-enriched-markdown";
-import { ChatMessage } from "../chat/HousingAgent";
-import ChatWorkflow from "../chat/ChatWorkflow";
+import { ChatMessage } from "../features/chat/HousingAgent";
+import ChatWorkflow from "../features/chat/ChatWorkflow";
 import MarkdownLinkOpener from "../shared/MarkdownLinkOpener";
-import { getModelPath } from "../model/ModelStore";
-import { loadGuardrailsWarnings, loadResponseGuardrails, loadSettings, saveGuardrailsWarnings } from "../settings/SettingsStore";
+import { getModelPath } from "../features/model/ModelStore";
+import { loadGuardrailsWarnings, loadResponseGuardrails, loadSettings, saveGuardrailsWarnings } from "../features/settings/SettingsStore";
 import { colors, ErrorText, GuardrailsWarning, messageOf, Screen, styles } from "../components/ui";
 
 type DisplayMessage = ChatMessage & { guardrailsOff?: boolean; reasoning?: string };

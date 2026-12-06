@@ -1,6 +1,6 @@
 # LlamaLifecycle
 
-[Overview](../README.md) · [Source](../../src/model/LlamaLifecycle.ts) · [Tests](../../src/model/LlamaLifecycle.test.ts)
+[Overview](../README.md) · [Source](../../src/features/model/LlamaLifecycle.ts) · [Tests](../../src/features/model/LlamaLifecycle.test.ts)
 
 ## Description
 

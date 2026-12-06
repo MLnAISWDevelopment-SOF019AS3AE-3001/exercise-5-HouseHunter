@@ -1,6 +1,6 @@
 # SettingsStore
 
-[Overview](../README.md) · [Source](../../src/settings/SettingsStore.ts) · [Tests](../../src/settings/SettingsStore.test.ts)
+[Overview](../README.md) · [Source](../../src/features/settings/SettingsStore.ts) · [Tests](../../src/features/settings/SettingsStore.test.ts)
 
 ## Description
 

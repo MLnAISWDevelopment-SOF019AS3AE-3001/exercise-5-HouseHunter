@@ -1,6 +1,6 @@
 # ModelStore
 
-[Overview](../README.md) · [Source](../../src/model/ModelStore.ts) · [Tests](../../src/model/ModelStore.test.ts)
+[Overview](../README.md) · [Source](../../src/features/model/ModelStore.ts) · [Tests](../../src/features/model/ModelStore.test.ts)
 
 ## Description
 

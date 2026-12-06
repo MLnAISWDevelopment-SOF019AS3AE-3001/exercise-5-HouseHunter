@@ -1,9 +1,9 @@
 import { useFocusEffect } from "expo-router";
 import { useCallback, useEffect, useRef, useState } from "react";
 import { Pressable, ScrollView, Text, View } from "react-native";
-import { deleteModel, downloadModel, getModelPath } from "../model/ModelStore";
-import { loadGuardrailsWarnings, loadResponseGuardrails, loadSettings, saveGuardrailsWarnings, saveResponseGuardrails, saveSettings, Settings } from "../settings/SettingsStore";
-import SettingsWorkflow from "../settings/SettingsWorkflow";
+import { deleteModel, downloadModel, getModelPath } from "../features/model/ModelStore";
+import { loadGuardrailsWarnings, loadResponseGuardrails, loadSettings, saveGuardrailsWarnings, saveResponseGuardrails, saveSettings, Settings } from "../features/settings/SettingsStore";
+import SettingsWorkflow from "../features/settings/SettingsWorkflow";
 import { Action, colors, ErrorText, Field, GuardrailsWarning, messageOf, Screen, styles } from "../components/ui";
 
 export default function SettingsScreen() {

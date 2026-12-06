@@ -1,6 +1,6 @@
 # PredictionClient
 
-[Overview](../README.md) · [Source](../../src/prediction/PredictionClient.ts) · [Tests](../../src/prediction/prediction.test.ts)
+[Overview](../README.md) · [Source](../../src/features/prediction/PredictionClient.ts) · [Tests](../../src/features/prediction/prediction.test.ts)
 
 ## Description
 

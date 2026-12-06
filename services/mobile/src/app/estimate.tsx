@@ -1,8 +1,8 @@
 import { useEffect, useRef, useState } from "react";
 import { ActivityIndicator, Pressable, ScrollView, Text, View } from "react-native";
-import { formatPrediction, housingTypes, HousingType, predict, Prediction } from "../prediction";
-import EstimateWorkflow from "../estimate/EstimateWorkflow";
-import { loadSettings } from "../settings/SettingsStore";
+import { formatPrediction, housingTypes, HousingType, predict, Prediction } from "../features/prediction";
+import EstimateWorkflow from "../features/estimate/EstimateWorkflow";
+import { loadSettings } from "../features/settings/SettingsStore";
 import { Action, ErrorText, Field, messageOf, Screen, styles } from "../components/ui";
 
 export default function Estimate() {

@@ -1,6 +1,6 @@
 # ChatWorkflow
 
-[Overview](../README.md) · [Source](../../src/chat/ChatWorkflow.ts) · [Tests](../../src/chat/ChatWorkflow.test.ts)
+[Overview](../README.md) · [Source](../../src/features/chat/ChatWorkflow.ts) · [Tests](../../src/features/chat/ChatWorkflow.test.ts)
 
 ## Description
 

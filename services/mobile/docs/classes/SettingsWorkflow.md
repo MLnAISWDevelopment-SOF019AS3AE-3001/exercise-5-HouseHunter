@@ -1,6 +1,6 @@
 # SettingsWorkflow
 
-[Overview](../README.md) · [Source](../../src/settings/SettingsWorkflow.ts) · [Tests](../../src/tests/screen-workflows.test.ts)
+[Overview](../README.md) · [Source](../../src/features/settings/SettingsWorkflow.ts) · [Tests](../../src/tests/screen-workflows.test.ts)
 
 ## Description
 

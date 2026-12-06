@@ -1,6 +1,6 @@
 import { expect, test } from "bun:test";
-import EstimateWorkflow from "../estimate/EstimateWorkflow";
-import SettingsWorkflow from "../settings/SettingsWorkflow";
+import EstimateWorkflow from "../features/estimate/EstimateWorkflow";
+import SettingsWorkflow from "../features/settings/SettingsWorkflow";
 
 const settings = { apiUrl: "https://housing.example", courseKey: "synthetic-key" };
 
