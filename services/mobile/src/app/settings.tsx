@@ -7,7 +7,7 @@ import SettingsWorkflow from "../features/settings/SettingsWorkflow";
 import { Action, colors, ErrorText, Field, GuardrailsWarning, messageOf, Screen, styles } from "../components/ui";
 
 export default function SettingsScreen() {
-  const [settings, setSettings] = useState<Settings>({ apiUrl: "", courseKey: "" });
+  const [settings, setSettings] = useState<Settings>({ apiUrl: "", courseKey: "", reasoningMaxLines: 5 });
   const [error, setError] = useState("");
   const [notice, setNotice] = useState("");
   const [busy, setBusy] = useState(false);
@@ -131,6 +131,8 @@ export default function SettingsScreen() {
       </Pressable>}
       <Text style={styles.subtitle}>This setting applies to all chats and is saved immediately.</Text>
       <Text style={styles.subtitle}>Model reasoning is shown separately and is unverified even when response guardrails are on.</Text>
+      <Field label="Reasoning maximum lines" keyboardType="number-pad" value={String(settings.reasoningMaxLines)} onChangeText={(value) => setSettings({ ...settings, reasoningMaxLines: Number(value) })} maxLength={2} editable={!busy} />
+      <Text style={styles.subtitle}>Expanded reasoning scrolls when it exceeds this height. Choose 1–10 lines.</Text>
       {showWarnings === null ? <Text style={styles.subtitle}>Guardrails warnings setting is loading or unavailable.</Text> :
       <Pressable accessibilityRole="checkbox" accessibilityLabel="Show guardrails warnings" accessibilityState={{ checked: showWarnings, disabled: savingWarnings || busy }} disabled={savingWarnings || busy} onPress={() => setWarningPreference(!showWarnings)} style={[styles.row, { alignItems: "center" }, (savingWarnings || busy) && { opacity: 0.5 }]}>
         <View style={{ width: 22, height: 22, borderWidth: 1, borderColor: colors.accent, borderRadius: 4, alignItems: "center", justifyContent: "center", backgroundColor: showWarnings ? colors.accent : colors.white }}>

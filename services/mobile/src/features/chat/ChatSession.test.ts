@@ -14,7 +14,7 @@ const result = {
   truncated: false, stopped_eos: false, stopped_word: "", stopped_limit: 0, stopping_word: "",
   context_full: false, interrupted: false, tokens_cached: 0, timings: timing,
 };
-const settings = { apiUrl: "https://housing.example", courseKey: "synthetic-key" };
+const settings = { apiUrl: "https://housing.example", courseKey: "synthetic-key", reasoningMaxLines: 5 };
 
 function deferred<T>() {
   let resolve!: (value: T) => void;

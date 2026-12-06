@@ -13,7 +13,7 @@ mock.module("react-native", () => ({
 }));
 mock.module("react-native-safe-area-context", () => ({ SafeAreaView: "SafeAreaView" }));
 mock.module("expo-secure-store", () => ({
-  getItemAsync: async () => JSON.stringify({ apiUrl: "https://housing.example", courseKey: "synthetic-key" }),
+  getItemAsync: async () => JSON.stringify({ apiUrl: "https://housing.example", courseKey: "synthetic-key", reasoningMaxLines: 5 }),
 }));
 
 const { default: Estimate } = await import("../app/estimate");

@@ -1,11 +1,14 @@
 import * as SecureStore from "expo-secure-store";
 import { validateUrl } from "../prediction/PredictionValidator";
 
-export type Settings = { apiUrl: string; courseKey: string };
+export type Settings = { apiUrl: string; courseKey: string; reasoningMaxLines: number };
 const KEY = "househunter.settings";
 const GUARDRAILS_KEY = "househunter.responseGuardrails";
 const GUARDRAILS_WARNINGS_KEY = "househunter.showGuardrailsWarnings";
-const defaults: Settings = { apiUrl: "", courseKey: "" };
+const DEFAULT_REASONING_MAX_LINES = 5;
+const MIN_REASONING_MAX_LINES = 1;
+const MAX_REASONING_MAX_LINES = 10;
+const defaults: Settings = { apiUrl: "", courseKey: "", reasoningMaxLines: DEFAULT_REASONING_MAX_LINES };
 
 export default class SettingsStore {
   constructor(
@@ -22,13 +25,21 @@ export default class SettingsStore {
     if (typeof value.apiUrl !== "string" || typeof value.courseKey !== "string") {
       throw new Error("Saved settings are invalid.");
     }
-    return { apiUrl: value.apiUrl, courseKey: value.courseKey };
+    const savedReasoningMaxLines = value.reasoningMaxLines;
+    const reasoningMaxLines = savedReasoningMaxLines === undefined ? DEFAULT_REASONING_MAX_LINES : savedReasoningMaxLines;
+    if (typeof reasoningMaxLines !== "number" || !Number.isInteger(reasoningMaxLines) || reasoningMaxLines < MIN_REASONING_MAX_LINES || reasoningMaxLines > MAX_REASONING_MAX_LINES) {
+      throw new Error("Saved reasoning height setting is invalid.");
+    }
+    return { apiUrl: value.apiUrl, courseKey: value.courseKey, reasoningMaxLines };
   }
 
   async saveSettings(settings: Settings): Promise<Settings> {
     const apiUrl = this.validate(settings.apiUrl);
     if (!settings.courseKey.trim()) throw new Error("Enter the course key.");
-    const value = { apiUrl, courseKey: settings.courseKey.trim() };
+    if (!Number.isInteger(settings.reasoningMaxLines) || settings.reasoningMaxLines < MIN_REASONING_MAX_LINES || settings.reasoningMaxLines > MAX_REASONING_MAX_LINES) {
+      throw new Error("Reasoning height must be between 1 and 10 lines.");
+    }
+    const value = { apiUrl, courseKey: settings.courseKey.trim(), reasoningMaxLines: settings.reasoningMaxLines };
     await this.storage.setItemAsync(KEY, JSON.stringify(value));
     return value;
   }

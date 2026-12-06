@@ -24,9 +24,22 @@ beforeEach(() => {
 
 test("legacy user-selected model URLs are ignored and removed on save", async () => {
   const settings = await new SettingsStore().loadSettings();
-  expect(settings).toEqual({ apiUrl: "https://housing.example", courseKey: "synthetic-key" });
+  expect(settings).toEqual({ apiUrl: "https://housing.example", courseKey: "synthetic-key", reasoningMaxLines: 5 });
   await saveSettings(settings);
   expect(JSON.parse(stored.get("househunter.settings")!)).toEqual(settings);
+});
+
+test("loads and persists a configured reasoning height", async () => {
+  const settings = { ...(await loadSettings()), reasoningMaxLines: 8 };
+  await saveSettings(settings);
+  expect(await loadSettings()).toEqual(settings);
+});
+
+test("rejects an invalid saved reasoning height", async () => {
+  stored.set("househunter.settings", JSON.stringify({
+    apiUrl: "https://housing.example", courseKey: "synthetic-key", reasoningMaxLines: 11,
+  }));
+  await expect(loadSettings()).rejects.toThrow("reasoning height");
 });
 
 test("response guardrails default to enabled and persist independently of connection settings", async () => {

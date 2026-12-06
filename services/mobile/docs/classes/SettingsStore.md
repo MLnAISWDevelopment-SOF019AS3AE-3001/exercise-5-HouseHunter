@@ -4,8 +4,8 @@
 
 ## Description
 
-Persists connection settings and the response-guardrail and warning preferences
-using secure storage.
+Persists connection settings, the reasoning-height preference, and the
+response-guardrail and warning preferences using secure storage.
 
 ## Why
 
@@ -14,8 +14,9 @@ screen visits and restarts without placing the course key in the app bundle.
 
 ## How
 
-Use the exported `loadSettings` and `saveSettings` delegates for the API URL
-and course key. Use `loadResponseGuardrails` / `saveResponseGuardrails` and
+Use the exported `loadSettings` and `saveSettings` delegates for the API URL,
+course key, and reasoning maximum. The reasoning maximum defaults to 5 lines
+and accepts values from 1 through 10. Use `loadResponseGuardrails` / `saveResponseGuardrails` and
 `loadGuardrailsWarnings` / `saveGuardrailsWarnings` for the two preferences.
 Missing connection settings return empty strings; both preferences default to
 enabled. Saving validates the URL and requires a nonblank key. Invalid stored

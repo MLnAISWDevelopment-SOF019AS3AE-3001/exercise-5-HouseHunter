@@ -3,6 +3,7 @@ import React, { useEffect } from "react";
 import { act, create, ReactTestRenderer } from "react-test-renderer";
 import type { LlamaContext } from "llama.rn";
 
+let fontScale = 1;
 let finishCompletion: (() => void) | undefined;
 let emit: Parameters<LlamaContext["completion"]>[1];
 const timing = {
@@ -13,7 +14,7 @@ mock.module("react-native", () => ({
   ActivityIndicator: "ActivityIndicator", KeyboardAvoidingView: "KeyboardAvoidingView",
   Pressable: "Pressable", ScrollView: "ScrollView", Text: "Text", TextInput: "TextInput", View: "View",
   Alert: { alert: () => {} }, Linking: { openURL: async () => {} },
-  Platform: { OS: "ios" }, TurboModuleRegistry: { get: () => null },
+  Platform: { OS: "ios" }, useWindowDimensions: () => ({ fontScale }), TurboModuleRegistry: { get: () => null },
   StyleSheet: { create: (styles: object) => styles },
 }));
 mock.module("react-native-safe-area-context", () => ({ SafeAreaView: "SafeAreaView" }));
@@ -21,7 +22,7 @@ mock.module("react-native-enriched-markdown", () => ({ EnrichedMarkdownText: "En
 mock.module("expo-router", () => ({ useFocusEffect: (effect: () => () => void) => useEffect(effect, [effect]) }));
 mock.module("../features/model/ModelStore", () => ({ getModelPath: async () => "file:///model" }));
 mock.module("../features/settings/SettingsStore", () => ({
-  loadSettings: async () => ({ apiUrl: "https://housing.example", courseKey: "synthetic-key" }),
+  loadSettings: async () => ({ apiUrl: "https://housing.example", courseKey: "synthetic-key", reasoningMaxLines: 5 }),
   loadResponseGuardrails: async () => false,
   loadGuardrailsWarnings: async () => true,
   saveGuardrailsWarnings: async () => {},
@@ -73,6 +74,22 @@ test("renders streamed response before completion and commits it after completio
   await act(async () => { finishCompletion?.(); });
   expect(screen.root.findAllByType(Text).some((node) => node.children.join("") === "Hello there")).toBe(true);
   expect(screen.root.findAllByType(ActivityIndicator)).toHaveLength(0);
+});
+
+test("limits expanded reasoning to the configured line height and makes it scrollable", async () => {
+  await act(async () => { renderer = create(<Chat />); });
+  if (!renderer) throw new Error("Screen did not render.");
+  const screen = renderer;
+  await act(async () => { screen.root.findByProps({ accessibilityLabel: "Message" }).props.onChangeText("Hello"); });
+  await act(async () => { screen.root.findByProps({ accessibilityLabel: "Send message" }).props.onPress(); });
+  await act(async () => { emit?.({ token: "", reasoning_content: "A long chain of thought" }); });
+  const reasoning = screen.root.findByProps({ accessibilityLabel: "Model reasoning content" });
+  expect(reasoning.props.nestedScrollEnabled).toBe(true);
+  expect(reasoning.props.style).toEqual({ maxHeight: 110 });
+  fontScale = 2;
+  await act(async () => { screen.update(<Chat />); });
+  expect(screen.root.findByProps({ accessibilityLabel: "Model reasoning content" }).props.style).toEqual({ maxHeight: 220 });
+  fontScale = 1;
 });
 
 test("cancels a streaming turn while retaining the user's message", async () => {

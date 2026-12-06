@@ -2,7 +2,7 @@ import { expect, test } from "bun:test";
 import EstimateWorkflow from "../features/estimate/EstimateWorkflow";
 import SettingsWorkflow from "../features/settings/SettingsWorkflow";
 
-const settings = { apiUrl: "https://housing.example", courseKey: "synthetic-key" };
+const settings = { apiUrl: "https://housing.example", courseKey: "synthetic-key", reasoningMaxLines: 5 };
 
 test("estimate validates before loading settings and forwards normalized input and cancellation", async () => {
   const calls: string[] = [];

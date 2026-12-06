@@ -1,26 +1,29 @@
 import { useFocusEffect } from "expo-router";
 import { initLlama } from "llama.rn";
 import { useCallback, useEffect, useRef, useState, useSyncExternalStore } from "react";
-import { ActivityIndicator, Alert, KeyboardAvoidingView, Linking, Platform, Pressable, ScrollView, ScrollViewInstance, StyleSheet, Text, TextInput, TurboModuleRegistry, View } from "react-native";
+import { ActivityIndicator, Alert, KeyboardAvoidingView, Linking, Platform, Pressable, ScrollView, ScrollViewInstance, StyleSheet, Text, TextInput, TurboModuleRegistry, useWindowDimensions, View } from "react-native";
 import { EnrichedMarkdownText, MarkdownStyle } from "react-native-enriched-markdown";
 import ChatSession from "../features/chat/ChatSession";
 import MarkdownLinkOpener from "../shared/MarkdownLinkOpener";
 import { getModelPath } from "../features/model/ModelStore";
 import { loadGuardrailsWarnings, loadResponseGuardrails, loadSettings, saveGuardrailsWarnings } from "../features/settings/SettingsStore";
 import { predict } from "../features/prediction";
-import { colors, ErrorText, GuardrailsWarning, Screen, styles } from "../components/ui";
+import { colors, ErrorText, GuardrailsWarning, messageOf, Screen, styles } from "../components/ui";
 
 const markdownAvailable = Platform.OS === "web" || TurboModuleRegistry.get("EnrichedMarkdownParser") !== null;
 
+const BODY_FONT_SIZE = 15;
+const BODY_LINE_HEIGHT = 22;
+
 const markdownStyle: MarkdownStyle = {
-  paragraph: { color: colors.muted, fontSize: 15, lineHeight: 22 },
-  list: { color: colors.muted, fontSize: 15, lineHeight: 22 },
-  blockquote: { color: colors.muted, fontSize: 15, lineHeight: 22, borderColor: colors.border },
+  paragraph: { color: colors.muted, fontSize: BODY_FONT_SIZE, lineHeight: BODY_LINE_HEIGHT },
+  list: { color: colors.muted, fontSize: BODY_FONT_SIZE, lineHeight: BODY_LINE_HEIGHT },
+  blockquote: { color: colors.muted, fontSize: BODY_FONT_SIZE, lineHeight: BODY_LINE_HEIGHT, borderColor: colors.border },
   h1: { color: colors.ink }, h2: { color: colors.ink }, h3: { color: colors.ink },
   h4: { color: colors.ink }, h5: { color: colors.ink }, h6: { color: colors.ink },
   link: { color: colors.accent, underline: true },
-  code: { color: colors.ink, backgroundColor: colors.background },
-  codeBlock: { color: colors.ink, backgroundColor: colors.background },
+  code: { color: colors.ink, fontSize: BODY_FONT_SIZE, backgroundColor: colors.background },
+  codeBlock: { color: colors.ink, fontSize: BODY_FONT_SIZE, backgroundColor: colors.background },
   table: { color: colors.muted, borderColor: colors.border },
 };
 
@@ -62,8 +65,10 @@ function AgentLabel({ guardrailsOff }: { guardrailsOff?: boolean }) {
   </View>;
 }
 
-function Reasoning({ text, streaming = false }: { text: string; streaming?: boolean }) {
+function Reasoning({ text, maxLines, streaming = false }: { text: string; maxLines: number; streaming?: boolean }) {
   const [expanded, setExpanded] = useState(true);
+  const scroll = useRef<ScrollViewInstance>(null);
+  const { fontScale } = useWindowDimensions();
   return <View style={chatStyles.reasoning}>
     <View style={chatStyles.heading}>
       <Pressable accessibilityRole="button" accessibilityLabel="Model reasoning, unverified" accessibilityState={{ expanded }} onPress={() => setExpanded(!expanded)} style={chatStyles.reasoningToggle}>
@@ -71,7 +76,9 @@ function Reasoning({ text, streaming = false }: { text: string; streaming?: bool
       </Pressable>
       <WarningIcon title="Unverified model reasoning" message="Model reasoning can invent prices or facts, even when response guardrails are on. It is not an API prediction." />
     </View>
-    {expanded && <MarkdownMessage text={text} streaming={streaming} />}
+    {expanded && <ScrollView ref={scroll} accessibilityLabel="Model reasoning content" nestedScrollEnabled style={{ maxHeight: maxLines * BODY_LINE_HEIGHT * fontScale }} onContentSizeChange={() => { if (streaming) scroll.current?.scrollToEnd({ animated: false }); }}>
+      <MarkdownMessage text={text} streaming={streaming} />
+    </ScrollView>}
   </View>;
 }
 
@@ -88,9 +95,18 @@ export default function Chat() {
   }));
   const { messages, busy, error, draft, draftReasoning, draftGuardrails,
     guardrails, showWarnings, savingWarning, warningError } = useSyncExternalStore(session.subscribe, session.getSnapshot);
+  const [reasoningMaxLines, setReasoningMaxLines] = useState(5);
+  const [reasoningError, setReasoningError] = useState("");
   const scroll = useRef<ScrollViewInstance>(null);
 
-  useFocusEffect(useCallback(() => session.focus(), [session]));
+  useFocusEffect(useCallback(() => {
+    const cleanup = session.focus();
+    void loadSettings().then((settings) => {
+      setReasoningMaxLines(settings.reasoningMaxLines);
+      setReasoningError("");
+    }).catch((error: unknown) => setReasoningError(messageOf(error)));
+    return cleanup;
+  }, [session]));
 
   useEffect(() => {
     session.activate();
@@ -112,12 +128,12 @@ export default function Chat() {
       {!markdownAvailable && <ErrorText message="Markdown is unavailable in this development build. Rebuild and install the app to enable it." />}
       {messages.map((message, index) => <View key={index} style={[chatStyles.message, message.role === "user" && chatStyles.userMessage]}>
         {message.role === "user" ? <Text style={styles.label}>You</Text> : <AgentLabel guardrailsOff={message.guardrailsOff} />}
-        {!!message.reasoning && <Reasoning text={message.reasoning} />}
+        {!!message.reasoning && <Reasoning text={message.reasoning} maxLines={reasoningMaxLines} />}
         {message.role === "user" ? <Text style={styles.subtitle} selectable>{message.content}</Text> : <MarkdownMessage text={message.content} />}
       </View>)}
       {!!(draft || draftReasoning) && <View style={chatStyles.message}>
         <AgentLabel guardrailsOff={!draftGuardrails} />
-        {!!draftReasoning && <Reasoning text={draftReasoning} streaming />}
+        {!!draftReasoning && <Reasoning text={draftReasoning} maxLines={reasoningMaxLines} streaming />}
         {!!draft && <MarkdownMessage text={draft} streaming />}
       </View>}
       {busy && <View style={chatStyles.progress}>
@@ -126,6 +142,7 @@ export default function Chat() {
         <Pressable accessibilityRole="button" onPress={() => { void session.cancel(); }} style={chatStyles.cancel}><Text style={styles.label}>Cancel</Text></Pressable>
       </View>}
       <ErrorText message={error} />
+      <ErrorText message={reasoningError} />
     </ScrollView>
     <View style={chatStyles.composer}>
       {guardrails === false && showWarnings && <GuardrailsWarning onDismiss={() => { void session.dismissWarning(); }} disabled={savingWarning} />}
