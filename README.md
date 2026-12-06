@@ -60,6 +60,10 @@ The agent is offered two tools by `exercise-5-mcp`:
 - The MCP tool schema gives the agent the same limits (`Vuosi` 2015–2025,
   `Postinumero` in the form `00xxx`), so it can ask the user for a valid input
   before calling the tool.
+- Local chat uses system-prompt follow-ups when required inputs are missing or
+  unconfirmed, and does not request a prediction until all inputs are explicit.
+  These prompts guide model text but do not guarantee it is factual; only
+  prediction-tool results are verified.
 - Mortgage results are illustrative principal-and-interest calculations, not
   personalized financial advice.
 - Historical-price comparisons, live listings, neighborhood facts, and other

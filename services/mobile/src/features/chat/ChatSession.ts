@@ -1,5 +1,6 @@
 import type { LlamaContext } from "llama.rn";
-import { agentTurn, ChatMessage, instructions, predictionTool, unguardedInstructions } from "./HousingAgent";
+import { agentTurn, instructions, predictionTool, unguardedInstructions } from "./HousingAgent";
+import type { ChatMessage, CompletionOptions } from "./HousingAgent";
 import { streamFollowup } from "./FollowupStreamer";
 import { releaseContext, stopCompletion } from "../model/LlamaLifecycle";
 import type { getModelPath } from "../model/ModelStore";
@@ -141,10 +142,13 @@ export default class ChatSession {
       const instance = this.context;
       if (!instance) throw new Error("The model context is unavailable.");
       let reasoning = "";
-      const answer = await agentTurn(messages, (history, onContent, onReasoning) => instance.completion({
-        messages: [{ role: "system", content: guardrails ? instructions : unguardedInstructions }, ...history.map(({ role, content }) => ({ role, content }))],
-        tools: [predictionTool],
-        tool_choice: "auto",
+      const answer = await agentTurn(messages, (history, onContent, onReasoning, options?: CompletionOptions) => instance.completion({
+        messages: [
+          { role: "system", content: guardrails ? instructions : unguardedInstructions },
+          ...(options?.systemPrompt ? [{ role: "system" as const, content: options.systemPrompt }] : []),
+          ...history.map(({ role, content }) => ({ role, content })),
+        ],
+        ...(options?.allowTools === false ? {} : { tools: [predictionTool], tool_choice: "auto" }),
         jinja: true,
         enable_thinking: true,
         reasoning_format: "auto",

@@ -188,6 +188,42 @@ test("streams only allowed guarded follow-up prefixes", async () => {
   await session.release();
 });
 
+test("adds a follow-up system prompt and withholds tools for ungrounded inputs", async () => {
+  const input = { Vuosi: 2025, Postinumero: "00100", Talotyyppi: "Kerrostalo yksiöt" };
+  let completions = 0;
+  const instance = context(async (params) => {
+    completions++;
+    if (completions === 1) {
+      return {
+        ...result,
+        tool_calls: [{ type: "function", function: { name: "predict_housing_price", arguments: JSON.stringify(input) } }],
+      };
+    }
+    expect(params.tools).toBeUndefined();
+    expect(params.tool_choice).toBeUndefined();
+    expect(params.messages).toContainEqual(expect.objectContaining({
+      role: "system",
+      content: expect.stringContaining("Do not call tools"),
+    }));
+    return { ...result, content: "Please provide the year, postal code, and housing type." };
+  });
+  const session = new ChatSession(dependencies(instance, {
+    loadGuardrails: async () => true,
+    predict: async () => { throw new Error("prediction must not run"); },
+  }));
+  await session.send("00320");
+  expect(completions).toBe(2);
+  expect(session.getSnapshot()).toMatchObject({
+    busy: false,
+    error: "",
+    messages: [
+      { role: "user", content: "00320" },
+      { role: "assistant", content: "Please provide the year, postal code, and housing type." },
+    ],
+  });
+  await session.release();
+});
+
 test("keeps busy while waiting for a verified prediction and loads configuration per turn", async () => {
   const gate = deferred<void>();
   const started = deferred<void>();

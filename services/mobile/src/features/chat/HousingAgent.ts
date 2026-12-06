@@ -3,7 +3,8 @@ import { formatPrediction, housingTypes, PredictionInput, validateInput } from "
 export type ChatMessage = { role: "user" | "assistant"; content: string };
 export type ToolCall = { function: { name: string; arguments: string } };
 export type AgentCompletion = { tool_calls: ToolCall[]; interrupted: boolean; truncated: boolean; content?: string; reasoning_content?: string };
-export type Complete = (messages: ChatMessage[], onContent?: (content: string) => void, onReasoning?: (reasoning: string) => void) => Promise<AgentCompletion>;
+export type CompletionOptions = { systemPrompt?: string; allowTools?: boolean };
+export type Complete = (messages: ChatMessage[], onContent?: (content: string) => void, onReasoning?: (reasoning: string) => void, options?: CompletionOptions) => Promise<AgentCompletion>;
 export type StreamFollowup = (messages: ChatMessage[], choices: string[], onText: (text: string) => void, signal: AbortSignal) => Promise<string>;
 
 export const predictionTool = {
@@ -44,21 +45,43 @@ export default class HousingAgent {
     onReasoning: (reasoning: string) => void = () => {},
   ): Promise<string> {
     if (signal.aborted) throw new Error("Chat cancelled.");
-    let acceptingContent = true;
     let reasoning = "";
-    let result: AgentCompletion;
-    try {
-      result = await complete(messages.slice(-12), guardrails ? undefined : (content) => {
-        if (acceptingContent && !signal.aborted) onText(content);
-      }, (content) => {
-        if (acceptingContent && !signal.aborted) {
-          reasoning = content;
-          onReasoning(content);
-        }
-      });
-    } finally {
-      acceptingContent = false;
-    }
+    const runCompletion = async (options?: CompletionOptions): Promise<AgentCompletion> => {
+      let acceptingContent = true;
+      try {
+        return await complete(messages.slice(-12), guardrails ? undefined : (content) => {
+          if (acceptingContent && !signal.aborted) onText(content);
+        }, (content) => {
+          if (acceptingContent && !signal.aborted) {
+            reasoning = content;
+            onReasoning(content);
+          }
+        }, options);
+      } finally {
+        acceptingContent = false;
+      }
+    };
+    const requestClarification = async (fields: string[]): Promise<string> => {
+      if (!guardrails) onText("");
+      const prompt = `A prediction request was blocked because the user's messages do not explicitly confirm: ${fields.join(", ")}. Ask one concise follow-up question for only those details. Do not call tools, provide a housing estimate, or infer values. Supported housing types are Kerrostalo yksiöt, Kerrostalo kaksiot, Kerrostalo kolmiot+, and Rivitalot yhteensä.`;
+      const followup = await runCompletion({ systemPrompt: prompt, allowTools: false });
+      if (signal.aborted || followup.interrupted) throw new Error("Chat cancelled.");
+      if (followup.reasoning_content !== undefined && followup.reasoning_content !== reasoning) {
+        reasoning = followup.reasoning_content;
+        onReasoning(followup.reasoning_content);
+      }
+      if (!followup.truncated && !followup.tool_calls?.length && followup.content?.trim()) {
+        return followup.content;
+      }
+      if (!guardrails) onText("");
+      const details = fields.join(", ");
+      const choices = [
+        `To request an estimate, please explicitly provide ${details}.`,
+        `I still need ${details} before I can request an estimate.`,
+      ];
+      return streamFollowup(messages.slice(-12), choices, onText, signal);
+    };
+    const result = await runCompletion();
     if (signal.aborted || result.interrupted) throw new Error("Chat cancelled.");
     if (result.truncated) throw new Error("The model response was incomplete. Please try again.");
     if (result.reasoning_content !== undefined && result.reasoning_content !== reasoning) {
@@ -86,7 +109,6 @@ export default class HousingAgent {
         ];
       return streamFollowup(messages.slice(-12), choices, onText, signal);
     }
-    if (!guardrails) onText("");
     if (calls.length !== 1 || calls[0].function.name !== "predict_housing_price") {
       throw new Error("The model requested an unsupported action.");
     }
@@ -97,9 +119,13 @@ export default class HousingAgent {
     const userText = messages.filter((message) => message.role === "user").map((message) => message.content).join("\n").toLocaleLowerCase();
     const hasYear = new RegExp(`(^|\\D)${input.Vuosi}(?!\\d)`).test(userText);
     const hasPostal = new RegExp(`(^|\\D)${input.Postinumero}(?!\\d)`).test(userText);
-    if (!hasYear || !hasPostal || !userText.includes(input.Talotyyppi.toLocaleLowerCase())) {
-      throw new Error("Please explicitly provide the year, postal code, and exact supported housing type before requesting an estimate.");
-    }
+    const ungroundedFields = [
+      ...(!hasYear ? ["year"] : []),
+      ...(!hasPostal ? ["five-digit Helsinki postal code"] : []),
+      ...(!userText.includes(input.Talotyyppi.toLocaleLowerCase()) ? ["housing type"] : []),
+    ];
+    if (ungroundedFields.length) return requestClarification(ungroundedFields);
+    if (!guardrails) onText("");
     if (signal.aborted) throw new Error("Chat cancelled.");
     const prediction = await runPrediction(input);
     if (signal.aborted) throw new Error("Chat cancelled.");

@@ -28,9 +28,40 @@ describe("local agent tool", () => {
     expect(answer).not.toContain("EUR/m²");
   });
 
-  test("rejects hallucinated inputs and malformed tool calls", async () => {
+  test("asks a system-prompt follow-up when tool inputs are not grounded", async () => {
+    let completions = 0;
+    let systemPrompt = "";
+    const answer = await agentTurn(messages, async (_history, _onContent, _onReasoning, options) => {
+      completions++;
+      if (completions === 1) return call(JSON.stringify({ ...input, Postinumero: "00200" }));
+      systemPrompt = options?.systemPrompt ?? "";
+      expect(options?.allowTools).toBe(false);
+      return { tool_calls: [], interrupted: false, truncated: false, content: "Please confirm your postal code." };
+    }, async () => { throw new Error("prediction must not run"); }, new AbortController().signal, followup, ignoreText);
+    expect(completions).toBe(2);
+    expect(systemPrompt).toContain("five-digit Helsinki postal code");
+    expect(systemPrompt).toContain("Do not call tools");
+    expect(answer).toBe("Please confirm your postal code.");
+  });
+
+  test("bounds follow-up turns and falls back when the model repeats an ungrounded tool call", async () => {
+    let completions = 0;
+    let choices: string[] = [];
+    const answer = await agentTurn(messages, async () => {
+      completions++;
+      return call(JSON.stringify({ ...input, Postinumero: "00200" }));
+    }, async () => { throw new Error("prediction must not run"); }, new AbortController().signal,
+    async (_messages, allowedChoices) => {
+      choices = allowedChoices;
+      return allowedChoices[0];
+    }, ignoreText);
+    expect(completions).toBe(2);
+    expect(choices[0]).toContain("five-digit Helsinki postal code");
+    expect(answer).toBe(choices[0]);
+  });
+
+  test("rejects malformed tool calls", async () => {
     const run = async () => { throw new Error("prediction must not run"); };
-    await expect(agentTurn(messages, async () => call(JSON.stringify({ ...input, Postinumero: "00200" })), run, new AbortController().signal, followup, ignoreText)).rejects.toThrow("explicitly provide");
     await expect(agentTurn(messages, async () => call("not json"), run, new AbortController().signal, followup, ignoreText)).rejects.toThrow("invalid property details");
   });
 
@@ -60,11 +91,19 @@ describe("local agent tool", () => {
 
   test("keeps tool validation and surfaces errors with response guardrails off", async () => {
     const updates: string[] = [];
-    await expect(agentTurn(messages, async (_history, onContent) => {
-      onContent?.("Checking...");
-      return call(JSON.stringify({ ...input, Postinumero: "00200" }));
-    }, async () => { throw new Error("prediction must not run"); }, new AbortController().signal, followup, (text) => updates.push(text), false)).rejects.toThrow("explicitly provide");
-    expect(updates).toEqual(["Checking...", ""]);
+    let completions = 0;
+    const answer = await agentTurn(messages, async (_history, onContent, _onReasoning, options) => {
+      completions++;
+      if (completions === 1) {
+        onContent?.("Checking...");
+        return call(JSON.stringify({ ...input, Postinumero: "00200" }));
+      }
+      expect(options?.allowTools).toBe(false);
+      onContent?.("Please confirm your postal code.");
+      return { tool_calls: [], interrupted: false, truncated: false, content: "Please confirm your postal code." };
+    }, async () => { throw new Error("prediction must not run"); }, new AbortController().signal, followup, (text) => updates.push(text), false);
+    expect(answer).toBe("Please confirm your postal code.");
+    expect(updates).toEqual(["Checking...", "", "Please confirm your postal code."]);
     await expect(agentTurn(messages, async () => ({ tool_calls: [], interrupted: false, truncated: false, content: "" }),
       async () => { throw new Error("unexpected"); }, new AbortController().signal, followup, ignoreText, false)).rejects.toThrow("empty response");
   });

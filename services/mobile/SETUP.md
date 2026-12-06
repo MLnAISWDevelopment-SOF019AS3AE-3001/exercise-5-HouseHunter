@@ -60,10 +60,14 @@ shows assistant messages as plain text and displays a rebuild warning.
    is checked, but its contents are not cryptographically verified, so configure
    a trusted source.
 5. In chat, provide the year, postal code and exact displayed Finnish housing
-   type. Response guardrails are on by default: final responses are limited to
-   constrained follow-ups and prices come from the API. The model's reasoning
-   streams separately in a collapsible section and is always unverified, even
-   with response guardrails on; it may contain invented prices or facts.
+   type. Response guardrails are on by default: system prompts guide responses,
+   and a prediction is requested only when all three inputs are explicit. If
+   an attempted tool call uses missing or unconfirmed inputs, the local agent
+   asks a follow-up instead of requesting a prediction. These prompts are soft
+   instructions, not output filters; model-generated follow-ups may still
+   contain invented facts or prices. Only actual prediction results from the
+   API are verified. The model's reasoning streams separately in a collapsible
+   section and is always unverified, even with response guardrails on.
    Reasoning is not an API prediction. In Settings, uncheck
    **Response guardrails** to stream the model's unverified text and compare its replies.
    In that mode the model may invent prices or facts; do not treat its answers
