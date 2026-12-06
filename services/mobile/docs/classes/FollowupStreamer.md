@@ -37,3 +37,8 @@ sequenceDiagram
   Generator-->>Streamer: Final completion
   Streamer-->>Agent: Allowed choice or error
 ```
+
+## See also
+
+- [HousingAgent](HousingAgent.md) — requests guarded follow-ups.
+- [ChatWorkflow](ChatWorkflow.md) — connects the streamer to the model.

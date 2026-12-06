@@ -36,3 +36,9 @@ sequenceDiagram
   Secure-->>Store: Completion or error
   Store-->>Screen: Saved settings or error
 ```
+
+## See also
+
+- [PredictionValidator](PredictionValidator.md) — validates the service URL.
+- [SettingsWorkflow](SettingsWorkflow.md) — coordinates settings operations.
+- [EstimateWorkflow](EstimateWorkflow.md) — loads settings for an estimate.

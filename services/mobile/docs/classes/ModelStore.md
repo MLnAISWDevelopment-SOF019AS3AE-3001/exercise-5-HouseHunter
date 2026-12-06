@@ -46,3 +46,9 @@ sequenceDiagram
   Store->>Secure: Save configured source
   Store-->>Screen: Completion or error
 ```
+
+## See also
+
+- [ModelConfig](ModelConfig.md) — supplies the configured source and size.
+- [SettingsWorkflow](SettingsWorkflow.md) — coordinates downloads and removal.
+- [ChatWorkflow](ChatWorkflow.md) — looks up the model before chat.

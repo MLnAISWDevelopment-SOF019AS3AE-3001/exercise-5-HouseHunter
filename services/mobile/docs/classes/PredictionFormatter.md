@@ -26,3 +26,7 @@ sequenceDiagram
   Formatter->>Formatter: Format price, details, and caveat
   Formatter-->>Caller: Display string
 ```
+
+## See also
+
+- [HousingAgent](HousingAgent.md) — formats an API prediction for chat.

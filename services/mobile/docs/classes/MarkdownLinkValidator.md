@@ -30,3 +30,7 @@ sequenceDiagram
     Validator-->>Opener: Validation error
   end
 ```
+
+## See also
+
+- [MarkdownLinkOpener](MarkdownLinkOpener.md) — validates links before requesting confirmation.

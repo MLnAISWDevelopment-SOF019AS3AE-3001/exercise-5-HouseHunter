@@ -30,3 +30,7 @@ sequenceDiagram
   end
   Caller->>Caller: Display or report message
 ```
+
+## See also
+
+- [MarkdownLinkOpener](MarkdownLinkOpener.md) — formats link-opening errors for display.

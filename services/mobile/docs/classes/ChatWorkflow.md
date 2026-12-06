@@ -42,3 +42,11 @@ sequenceDiagram
   Screen->>Chat: release() on cleanup
   Chat->>Context: Stop completion and release
 ```
+
+## See also
+
+- [ModelStore](ModelStore.md) — locates the configured model.
+- [HousingAgent](HousingAgent.md) — processes each chat turn.
+- [FollowupStreamer](FollowupStreamer.md) — streams guarded follow-ups.
+- [PredictionClient](PredictionClient.md) — requests estimates.
+- [LlamaLifecycle](LlamaLifecycle.md) — stops and releases the context.

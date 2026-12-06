@@ -38,3 +38,8 @@ sequenceDiagram
   Model-->>Workflow: Completion or error
   Workflow-->>Screen: Completion or error
 ```
+
+## See also
+
+- [SettingsStore](SettingsStore.md) — loads and saves connection settings.
+- [ModelStore](ModelStore.md) — finds, downloads, and removes the model.

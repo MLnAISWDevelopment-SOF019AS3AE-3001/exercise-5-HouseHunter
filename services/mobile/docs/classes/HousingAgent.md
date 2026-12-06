@@ -47,3 +47,11 @@ sequenceDiagram
     Agent-->>Workflow: Nonempty model text
   end
 ```
+
+## See also
+
+- [ChatWorkflow](ChatWorkflow.md) — invokes the agent for a chat turn.
+- [FollowupStreamer](FollowupStreamer.md) — streams allowed follow-ups.
+- [PredictionClient](PredictionClient.md) — provides predictions through a callback.
+- [PredictionValidator](PredictionValidator.md) — validates tool arguments.
+- [PredictionFormatter](PredictionFormatter.md) — formats the resulting prediction.

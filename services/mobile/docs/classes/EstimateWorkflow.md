@@ -38,3 +38,9 @@ sequenceDiagram
   Client-->>Workflow: Prediction or error
   Workflow-->>Screen: Prediction or error
 ```
+
+## See also
+
+- [PredictionValidator](PredictionValidator.md) — validates the form input.
+- [SettingsStore](SettingsStore.md) — provides the connection settings.
+- [PredictionClient](PredictionClient.md) — requests the estimate.

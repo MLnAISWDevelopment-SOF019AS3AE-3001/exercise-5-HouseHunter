@@ -31,3 +31,7 @@ sequenceDiagram
   Context-->>Lifecycle: Completion or error
   Lifecycle-->>Chat: Completion or error
 ```
+
+## See also
+
+- [ChatWorkflow](ChatWorkflow.md) — uses lifecycle operations for the model context.

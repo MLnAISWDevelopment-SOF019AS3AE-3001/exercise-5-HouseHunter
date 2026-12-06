@@ -44,3 +44,8 @@ sequenceDiagram
     end
   end
 ```
+
+## See also
+
+- [MarkdownLinkValidator](MarkdownLinkValidator.md) — validates the selected link.
+- [ErrorMessage](ErrorMessage.md) — formats validation and opening errors.

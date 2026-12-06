@@ -32,3 +32,8 @@ sequenceDiagram
   Config->>Config: Validate byte count
   Config-->>Store: URL and size or error
 ```
+
+## See also
+
+- [ModelStore](ModelStore.md) — reads configuration when managing the model.
+- [PredictionValidator](PredictionValidator.md) — validates the configured HTTPS URL.
