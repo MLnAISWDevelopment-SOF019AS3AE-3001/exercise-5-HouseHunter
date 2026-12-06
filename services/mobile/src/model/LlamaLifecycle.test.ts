@@ -1,10 +1,10 @@
 import { describe, expect, test } from "bun:test";
-import { releaseContext, stopCompletion } from "./llama-lifecycle";
+import LlamaLifecycle, { releaseContext, stopCompletion } from "./LlamaLifecycle";
 
 describe("llama context lifecycle", () => {
   test("stops and releases when native stop returns undefined", async () => {
     const calls: string[] = [];
-    await releaseContext({
+    await new LlamaLifecycle().release({
       stopCompletion() { calls.push("stop"); },
       release() { calls.push("release"); },
     });

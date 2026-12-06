@@ -1,5 +1,8 @@
 import { afterEach, describe, expect, test } from "bun:test";
-import { predict, validateInput, validateUrl } from "./prediction";
+import { predict, validateInput, validateUrl } from "./index";
+import PredictionClient from "./PredictionClient";
+import PredictionFormatter from "./PredictionFormatter";
+import PredictionValidator from "./PredictionValidator";
 
 const originalFetch = globalThis.fetch;
 afterEach(() => { globalThis.fetch = originalFetch; });
@@ -18,7 +21,7 @@ describe("prediction", () => {
       request = init;
       return Response.json({ ...input, Postinumero: "00100  Helsinki", predicted_price_eur_m2: 8123.46, unit: "EUR/m2" });
     });
-    const result = await predict(connection, input);
+    const result = await new PredictionClient().predict(connection, input);
     expect(url).toBe("https://housing.example/predict");
     expect(request?.headers).toEqual({ "Content-Type": "application/json", "X-Course-Key": "synthetic-key" });
     expect(JSON.parse(String(request?.body))).toEqual(input);
@@ -27,11 +30,21 @@ describe("prediction", () => {
   });
 
   test("rejects malformed inputs and insecure URLs", () => {
-    expect(() => validateInput({ ...input, Postinumero: "100" })).toThrow();
+    expect(() => new PredictionValidator().validateInput({ ...input, Postinumero: "100" })).toThrow();
     expect(() => validateInput({ ...input, Vuosi: 2025.5 })).toThrow();
     expect(() => validateInput({ ...input, Talotyyppi: "Other" })).toThrow();
     expect(() => validateUrl("http://housing.example")).toThrow();
     expect(() => validateUrl("https://user:secret@housing.example")).toThrow();
+  });
+
+  test("formats the service result with the unit and property details", () => {
+    expect(new PredictionFormatter().format({ ...input, predicted_price_eur_m2: 8123.46, unit: "EUR/m2" }))
+      .toContain("8,123.46 EUR/m²\n00100 · 2025 · Kerrostalo yksiöt");
+  });
+
+  test("accepts an injected transport and propagates network errors", async () => {
+    const client = new PredictionClient(async () => { throw new Error("offline"); });
+    await expect(client.predict(connection, input)).rejects.toThrow("offline");
   });
 
   test("surfaces authentication and invalid response errors", async () => {

@@ -1,5 +1,5 @@
 import { describe, expect, test } from "bun:test";
-import { agentTurn, ChatMessage, StreamFollowup } from "./agent";
+import HousingAgent, { agentTurn, ChatMessage, StreamFollowup } from "./HousingAgent";
 
 const messages: ChatMessage[] = [{ role: "user", content: "2025, 00100, Kerrostalo yksiöt" }];
 const input = { Vuosi: 2025, Postinumero: "00100", Talotyyppi: "Kerrostalo yksiöt" } as const;
@@ -15,7 +15,7 @@ const ignoreText = () => {};
 
 describe("local agent tool", () => {
   test("returns the actual prediction for explicit inputs", async () => {
-    const answer = await agentTurn(messages, async () => call(JSON.stringify(input)), async (received) => {
+    const answer = await new HousingAgent().turn(messages, async () => call(JSON.stringify(input)), async (received) => {
       expect(received).toEqual(input);
       return { ...received, predicted_price_eur_m2: 8123, unit: "EUR/m2" };
     }, new AbortController().signal, followup, ignoreText);

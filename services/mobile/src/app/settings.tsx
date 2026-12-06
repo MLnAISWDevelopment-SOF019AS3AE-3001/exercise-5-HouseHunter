@@ -1,9 +1,10 @@
 import { useFocusEffect } from "expo-router";
 import { useCallback, useEffect, useRef, useState } from "react";
 import { Pressable, ScrollView, Text, View } from "react-native";
-import { deleteModel, downloadModel, getModelPath } from "../model";
-import { loadGuardrailsWarnings, loadResponseGuardrails, loadSettings, saveGuardrailsWarnings, saveResponseGuardrails, saveSettings, Settings } from "../settings";
-import { Action, colors, ErrorText, Field, GuardrailsWarning, messageOf, Screen, styles } from "../ui";
+import { deleteModel, downloadModel, getModelPath } from "../model/ModelStore";
+import { loadGuardrailsWarnings, loadResponseGuardrails, loadSettings, saveGuardrailsWarnings, saveResponseGuardrails, saveSettings, Settings } from "../settings/SettingsStore";
+import SettingsWorkflow from "../settings/SettingsWorkflow";
+import { Action, colors, ErrorText, Field, GuardrailsWarning, messageOf, Screen, styles } from "../components/ui";
 
 export default function SettingsScreen() {
   const [settings, setSettings] = useState<Settings>({ apiUrl: "", courseKey: "" });
@@ -19,13 +20,16 @@ export default function SettingsScreen() {
   const guardrailSaveLock = useRef(false);
   const warningSaveLock = useRef(false);
   const warningRead = useRef(0);
+  const workflow = useRef(new SettingsWorkflow({
+    save: saveSettings, download: downloadModel, remove: deleteModel, findModel: getModelPath, load: loadSettings,
+  }));
 
   useEffect(() => {
     let active = true;
-    loadSettings().then(async (value) => {
+    workflow.current.loadWithModel((value) => {
       if (active) setSettings(value);
-      const path = await getModelPath();
-      if (active) setDownloaded(!!path);
+    }).then(({ downloaded: value }) => {
+      if (active) setDownloaded(value);
     }).catch((e: unknown) => { if (active) setError(messageOf(e)); });
     loadResponseGuardrails().then((value) => {
       if (active) setGuardrails(value);
@@ -47,7 +51,7 @@ export default function SettingsScreen() {
     setError("");
     setNotice("");
     try {
-      const value = await saveSettings(settings);
+      const value = await workflow.current.saveSettings(settings);
       setSettings(value);
       setNotice("Settings saved.");
     } catch (e) { setError(messageOf(e)); }
@@ -59,10 +63,10 @@ export default function SettingsScreen() {
     setNotice("");
     setProgress(null);
     try {
-      const value = await saveSettings(settings);
-      setSettings(value);
-      setDownloaded(false);
-      await downloadModel(setProgress);
+      await workflow.current.downloadModel(settings, (value) => {
+        setSettings(value);
+        setDownloaded(false);
+      }, setProgress);
       setDownloaded(true);
       setNotice("Model downloaded. You can now use local chat.");
     } catch (e) { setError(messageOf(e)); }
@@ -73,7 +77,7 @@ export default function SettingsScreen() {
     setError("");
     setNotice("");
     try {
-      await deleteModel();
+      await workflow.current.removeModel();
       setDownloaded(false);
       setNotice("Downloaded model removed.");
     } catch (e) { setError(messageOf(e)); }

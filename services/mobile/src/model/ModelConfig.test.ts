@@ -1,9 +1,9 @@
 import { describe, expect, test } from "bun:test";
-import { parseModelConfig } from "./model-config";
+import ModelConfig, { parseModelConfig } from "./ModelConfig";
 
 describe("project model configuration", () => {
   test("accepts an HTTPS model URL and exact size", () => {
-    expect(parseModelConfig("https://models.example/model.gguf", "1234")).toEqual({
+    expect(new ModelConfig().parse("https://models.example/model.gguf", "1234")).toEqual({
       url: "https://models.example/model.gguf",
       size: 1234,
     });

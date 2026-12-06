@@ -92,8 +92,14 @@ Availability of the remote service and network is required for every estimate.
 ## Checks
 
 ```sh
-bun test
+bun run test
 bun run typecheck
 bun run lint
 bun expo install --check
 ```
+
+The test command isolates files so screen mocks do not leak into service tests.
+Screen tests use mocked native components and do not replace device testing.
+
+See [class architecture and verification](docs/classes.md) for the mobile
+service classes, diagrams, and native smoke-test checklist.

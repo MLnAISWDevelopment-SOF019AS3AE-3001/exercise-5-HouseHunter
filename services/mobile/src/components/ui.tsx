@@ -1,6 +1,7 @@
 import { PropsWithChildren } from "react";
 import { ActivityIndicator, Pressable, StyleSheet, Text, TextInput, TextInputProps, View } from "react-native";
 import { SafeAreaView } from "react-native-safe-area-context";
+export { messageOf } from "../shared/ErrorMessage";
 
 export const colors = {
   ink: "#142d30",
@@ -60,8 +61,4 @@ export function GuardrailsWarning({ onDismiss, disabled }: { onDismiss: () => vo
       <Text style={styles.label}>Dismiss</Text>
     </Pressable>
   </View>;
-}
-
-export function messageOf(error: unknown): string {
-  return error instanceof Error ? error.message : "Something went wrong. Please try again.";
 }

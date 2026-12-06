@@ -1,0 +1,111 @@
+import { formatPrediction, housingTypes, PredictionInput, validateInput } from "../prediction";
+
+export type ChatMessage = { role: "user" | "assistant"; content: string };
+export type ToolCall = { function: { name: string; arguments: string } };
+export type AgentCompletion = { tool_calls: ToolCall[]; interrupted: boolean; truncated: boolean; content?: string; reasoning_content?: string };
+export type Complete = (messages: ChatMessage[], onContent?: (content: string) => void, onReasoning?: (reasoning: string) => void) => Promise<AgentCompletion>;
+export type StreamFollowup = (messages: ChatMessage[], choices: string[], onText: (text: string) => void, signal: AbortSignal) => Promise<string>;
+
+export const predictionTool = {
+  type: "function",
+  function: {
+    name: "predict_housing_price",
+    description: "Get a Helsinki housing price estimate in EUR per square metre. Call only when the user has supplied all three inputs.",
+    parameters: {
+      type: "object",
+      properties: {
+        Vuosi: { type: "integer", description: "Year explicitly provided by the user." },
+        Postinumero: { type: "string", description: "Five-digit Helsinki postal code explicitly provided by the user." },
+        Talotyyppi: { type: "string", enum: housingTypes, description: "Housing type explicitly provided by the user." },
+      },
+      required: ["Vuosi", "Postinumero", "Talotyyppi"],
+      additionalProperties: false,
+    },
+  },
+};
+
+export const instructions = `You are a Helsinki housing estimation assistant.
+Collect the year, five-digit postal code and housing type explicitly from the user.
+Supported housing types: Kerrostalo yksiöt, Kerrostalo kaksiot, Kerrostalo kolmiot+, Rivitalot yhteensä.
+Never infer missing inputs. If all three are known, call predict_housing_price with those exact values.
+Never invent a housing price. Other real-estate topics and mortgage calculations are unsupported.`;
+
+export const unguardedInstructions = "You are a Helsinki housing assistant. Use the housing price prediction tool when appropriate.";
+
+export default class HousingAgent {
+  async turn(
+    messages: ChatMessage[],
+    complete: Complete,
+    runPrediction: (input: PredictionInput) => Promise<Parameters<typeof formatPrediction>[0]>,
+    signal: AbortSignal,
+    streamFollowup: StreamFollowup,
+    onText: (text: string) => void,
+    guardrails = true,
+    onReasoning: (reasoning: string) => void = () => {},
+  ): Promise<string> {
+    if (signal.aborted) throw new Error("Chat cancelled.");
+    let acceptingContent = true;
+    let reasoning = "";
+    let result: AgentCompletion;
+    try {
+      result = await complete(messages.slice(-12), guardrails ? undefined : (content) => {
+        if (acceptingContent && !signal.aborted) onText(content);
+      }, (content) => {
+        if (acceptingContent && !signal.aborted) {
+          reasoning = content;
+          onReasoning(content);
+        }
+      });
+    } finally {
+      acceptingContent = false;
+    }
+    if (signal.aborted || result.interrupted) throw new Error("Chat cancelled.");
+    if (result.truncated) throw new Error("The model response was incomplete. Please try again.");
+    if (result.reasoning_content !== undefined && result.reasoning_content !== reasoning) {
+      onReasoning(result.reasoning_content);
+    }
+    const calls = result.tool_calls ?? [];
+    if (!calls.length) {
+      if (!guardrails) {
+        if (!result.content?.trim()) throw new Error("The model returned an empty response. Please try again.");
+        return result.content;
+      }
+      const userText = messages.filter((message) => message.role === "user").map((message) => message.content).join("\n").toLocaleLowerCase();
+      const missing: string[] = [];
+      if (!/(^|\D)(19\d{2}|20\d{2}|2100)(?!\d)/.test(userText)) missing.push("year");
+      if (!/(^|\D)\d{5}(?!\d)/.test(userText)) missing.push("five-digit Helsinki postal code");
+      if (!housingTypes.some((type) => userText.includes(type.toLocaleLowerCase()))) missing.push("housing type");
+      const choices = missing.length
+        ? [
+          `Please provide: ${missing.join(", ")}.${missing.includes("housing type") ? " Choose Kerrostalo yksiöt, Kerrostalo kaksiot, Kerrostalo kolmiot+, or Rivitalot yhteensä." : ""}`,
+          `To estimate the price, I still need: ${missing.join(", ")}.${missing.includes("housing type") ? " Supported types: Kerrostalo yksiöt, Kerrostalo kaksiot, Kerrostalo kolmiot+, and Rivitalot yhteensä." : ""}`,
+        ]
+        : [
+          "The local model did not request an estimate. Please try again or use the guided form.",
+          "I can only provide an estimate from the prediction service. Please try again or use the guided form.",
+        ];
+      return streamFollowup(messages.slice(-12), choices, onText, signal);
+    }
+    if (!guardrails) onText("");
+    if (calls.length !== 1 || calls[0].function.name !== "predict_housing_price") {
+      throw new Error("The model requested an unsupported action.");
+    }
+    let raw: unknown;
+    try { raw = JSON.parse(calls[0].function.arguments); }
+    catch { throw new Error("The model returned invalid property details. Please try again."); }
+    const input = validateInput(raw);
+    const userText = messages.filter((message) => message.role === "user").map((message) => message.content).join("\n").toLocaleLowerCase();
+    const hasYear = new RegExp(`(^|\\D)${input.Vuosi}(?!\\d)`).test(userText);
+    const hasPostal = new RegExp(`(^|\\D)${input.Postinumero}(?!\\d)`).test(userText);
+    if (!hasYear || !hasPostal || !userText.includes(input.Talotyyppi.toLocaleLowerCase())) {
+      throw new Error("Please explicitly provide the year, postal code, and exact supported housing type before requesting an estimate.");
+    }
+    if (signal.aborted) throw new Error("Chat cancelled.");
+    const prediction = await runPrediction(input);
+    if (signal.aborted) throw new Error("Chat cancelled.");
+    return formatPrediction(prediction);
+  }
+}
+
+const agent = new HousingAgent();
+export const agentTurn = agent.turn.bind(agent);

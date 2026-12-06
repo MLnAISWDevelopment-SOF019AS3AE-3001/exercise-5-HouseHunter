@@ -1,16 +1,14 @@
-import { initLlama, LlamaContext } from "llama.rn";
 import { useFocusEffect } from "expo-router";
+import { initLlama } from "llama.rn";
 import { useCallback, useEffect, useRef, useState } from "react";
 import { ActivityIndicator, Alert, KeyboardAvoidingView, Linking, Platform, Pressable, ScrollView, ScrollViewInstance, StyleSheet, Text, TextInput, TurboModuleRegistry, View } from "react-native";
 import { EnrichedMarkdownText, MarkdownStyle } from "react-native-enriched-markdown";
-import { agentTurn, ChatMessage, instructions, predictionTool, unguardedInstructions } from "../agent";
-import { streamFollowup } from "../followup";
-import { releaseContext, stopCompletion } from "../llama-lifecycle";
-import { validateMarkdownLink } from "../markdown-link";
-import { getModelPath } from "../model";
-import { predict } from "../prediction";
-import { loadGuardrailsWarnings, loadResponseGuardrails, loadSettings, saveGuardrailsWarnings } from "../settings";
-import { colors, ErrorText, GuardrailsWarning, messageOf, Screen, styles } from "../ui";
+import { ChatMessage } from "../chat/HousingAgent";
+import ChatWorkflow from "../chat/ChatWorkflow";
+import MarkdownLinkOpener from "../shared/MarkdownLinkOpener";
+import { getModelPath } from "../model/ModelStore";
+import { loadGuardrailsWarnings, loadResponseGuardrails, loadSettings, saveGuardrailsWarnings } from "../settings/SettingsStore";
+import { colors, ErrorText, GuardrailsWarning, messageOf, Screen, styles } from "../components/ui";
 
 type DisplayMessage = ChatMessage & { guardrailsOff?: boolean; reasoning?: string };
 
@@ -28,19 +26,14 @@ const markdownStyle: MarkdownStyle = {
   table: { color: colors.muted, borderColor: colors.border },
 };
 
-function openMarkdownLink(value: string) {
-  let url: string;
-  try {
-    url = validateMarkdownLink(value);
-  } catch (error) {
-    Alert.alert("Cannot open link", messageOf(error));
-    return;
-  }
-  Alert.alert("Open external link?", url, [
+const linkOpener = new MarkdownLinkOpener(
+  (url, open) => Alert.alert("Open external link?", url, [
     { text: "Cancel", style: "cancel" },
-    { text: "Open", onPress: () => { void Linking.openURL(url).catch((error: unknown) => Alert.alert("Cannot open link", messageOf(error))); } },
-  ]);
-}
+    { text: "Open", onPress: open },
+  ]),
+  (url) => Linking.openURL(url),
+  (message) => Alert.alert("Cannot open link", message),
+);
 
 function MarkdownMessage({ text, streaming = false }: { text: string; streaming?: boolean }) {
   if (!markdownAvailable) return <Text style={styles.subtitle} selectable>{text}</Text>;
@@ -53,7 +46,7 @@ function MarkdownMessage({ text, streaming = false }: { text: string; streaming?
     selectable
     enableLinkPreview={false}
     enableTaskListItemToggle={false}
-    onLinkPress={({ url }) => openMarkdownLink(url)}
+    onLinkPress={({ url }) => linkOpener.open(url)}
     resolveImageSource={() => ({ uri: "" })}
   />;
 }
@@ -96,7 +89,7 @@ export default function Chat() {
   const [savingWarning, setSavingWarning] = useState(false);
   const [warningError, setWarningError] = useState("");
   const [draftGuardrails, setDraftGuardrails] = useState(true);
-  const context = useRef<LlamaContext | null>(null);
+  const workflow = useRef(new ChatWorkflow(getModelPath, (path) => initLlama({ model: path, n_ctx: 4096, n_gpu_layers: 99 })));
   const current = useRef<AbortController | null>(null);
   const scroll = useRef<ScrollViewInstance>(null);
   const active = useRef(true);
@@ -127,12 +120,11 @@ export default function Chat() {
 
   useEffect(() => {
     active.current = true;
+    const session = workflow.current;
     return () => {
       active.current = false;
       current.current?.abort();
-      const instance = context.current;
-      context.current = null;
-      if (instance) void releaseContext(instance).catch(console.error);
+      void session.release().catch(console.error);
     };
   }, []);
 
@@ -156,42 +148,9 @@ export default function Chat() {
         setDraftGuardrails(turnGuardrails);
         if (request === guardrailRead.current) setGuardrails(turnGuardrails);
       }
-      const path = await getModelPath();
-      if (!path) throw new Error("Download the selected model in Settings before using local chat.");
-      if (controller.signal.aborted) throw new Error("Chat cancelled.");
-      if (!context.current) {
-        const instance = await initLlama({ model: path, n_ctx: 4096, n_gpu_layers: 99 });
-        if (controller.signal.aborted || !active.current) {
-          await instance.release();
-          throw new Error("Chat cancelled.");
-        }
-        context.current = instance;
-      }
-      const instance = context.current;
       let reasoning = "";
-      const answer = await agentTurn(next, (history, onContent, onReasoning) => instance.completion({
-        messages: [{ role: "system", content: turnGuardrails ? instructions : unguardedInstructions }, ...history.map(({ role, content }) => ({ role, content }))],
-        tools: [predictionTool],
-        tool_choice: "auto",
-        jinja: true,
-        enable_thinking: true,
-        reasoning_format: "auto",
-        thinking_budget_tokens: 512,
-        n_predict: 1024,
-        temperature: 0.1,
-      }, ({ content, reasoning_content }) => {
-        if (content !== undefined) onContent?.(content);
-        if (reasoning_content !== undefined) onReasoning?.(reasoning_content);
-      }), (input) => predict({ url: settings.apiUrl, courseKey: settings.courseKey }, input, controller.signal), controller.signal,
-      (history, choices, onText, signal) => streamFollowup(history, choices,
-        (prompt, grammar, onToken) => instance.completion({
-          prompt,
-          grammar,
-          n_predict: 512,
-          temperature: 0.1,
-        }, ({ token }) => onToken(token)),
-        onText, signal),
-      (partial) => { if (active.current && !controller.signal.aborted) setDraft(partial); }, turnGuardrails,
+      const answer = await workflow.current.run(next, settings, turnGuardrails, controller.signal, () => active.current,
+      (partial) => { if (active.current && !controller.signal.aborted) setDraft(partial); },
       (partial) => {
         reasoning = partial;
         if (active.current && !controller.signal.aborted) setDraftReasoning(partial);
@@ -208,7 +167,7 @@ export default function Chat() {
 
   function cancel() {
     current.current?.abort();
-    if (context.current) void stopCompletion(context.current).catch((e: unknown) => setError(messageOf(e)));
+    void workflow.current.stop().catch((e: unknown) => setError(messageOf(e)));
   }
 
   async function dismissWarning() {

@@ -1,6 +1,6 @@
 import { useRouter } from "expo-router";
 import { ScrollView, Text, View } from "react-native";
-import { Action, Screen, styles } from "../ui";
+import { Action, Screen, styles } from "../components/ui";
 
 export default function Home() {
   const router = useRouter();

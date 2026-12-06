@@ -1,11 +1,11 @@
 import { expect, test } from "bun:test";
-import { streamFollowup } from "./followup";
+import FollowupStreamer, { streamFollowup } from "./FollowupStreamer";
 
 test("publishes generated tokens incrementally before generation finishes", async () => {
   const updates: string[] = [];
   let release: (() => void) | undefined;
   const completed = new Promise<void>((resolve) => { release = resolve; });
-  const pending = streamFollowup([{ role: "user", content: "Hello" }], ["Please provide a year."],
+  const pending = new FollowupStreamer().stream([{ role: "user", content: "Hello" }], ["Please provide a year."],
     async (_prompt, grammar, onToken) => {
       expect(grammar).toBe('root ::= "Please provide a year."');
       onToken("Please");

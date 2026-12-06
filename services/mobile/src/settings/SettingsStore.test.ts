@@ -10,7 +10,7 @@ mock.module("expo-secure-store", () => ({
   },
 }));
 
-const { loadGuardrailsWarnings, loadResponseGuardrails, loadSettings, saveGuardrailsWarnings, saveResponseGuardrails, saveSettings } = await import("./settings");
+const { loadGuardrailsWarnings, loadResponseGuardrails, loadSettings, saveGuardrailsWarnings, saveResponseGuardrails, saveSettings, default: SettingsStore } = await import("./SettingsStore");
 
 beforeEach(() => {
   failWrite = false;
@@ -23,7 +23,7 @@ beforeEach(() => {
 });
 
 test("legacy user-selected model URLs are ignored and removed on save", async () => {
-  const settings = await loadSettings();
+  const settings = await new SettingsStore().loadSettings();
   expect(settings).toEqual({ apiUrl: "https://housing.example", courseKey: "synthetic-key" });
   await saveSettings(settings);
   expect(JSON.parse(stored.get("househunter.settings")!)).toEqual(settings);

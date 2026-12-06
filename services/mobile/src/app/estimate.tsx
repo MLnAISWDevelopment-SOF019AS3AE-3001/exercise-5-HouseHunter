@@ -1,8 +1,9 @@
 import { useEffect, useRef, useState } from "react";
 import { ActivityIndicator, Pressable, ScrollView, Text, View } from "react-native";
-import { formatPrediction, housingTypes, HousingType, predict, Prediction, validateInput } from "../prediction";
-import { loadSettings } from "../settings";
-import { Action, ErrorText, Field, messageOf, Screen, styles } from "../ui";
+import { formatPrediction, housingTypes, HousingType, predict, Prediction } from "../prediction";
+import EstimateWorkflow from "../estimate/EstimateWorkflow";
+import { loadSettings } from "../settings/SettingsStore";
+import { Action, ErrorText, Field, messageOf, Screen, styles } from "../components/ui";
 
 export default function Estimate() {
   const [year, setYear] = useState("2025");
@@ -12,6 +13,7 @@ export default function Estimate() {
   const [error, setError] = useState("");
   const [busy, setBusy] = useState(false);
   const request = useRef<AbortController | null>(null);
+  const workflow = useRef(new EstimateWorkflow({ load: loadSettings, request: predict }));
   useEffect(() => () => request.current?.abort(), []);
 
   async function submit() {
@@ -21,10 +23,7 @@ export default function Estimate() {
     const controller = new AbortController();
     request.current = controller;
     try {
-      const input = validateInput({ Vuosi: /^\d{4}$/.test(year) ? Number(year) : NaN, Postinumero: postal.trim(), Talotyyppi: type });
-      setBusy(true);
-      const settings = await loadSettings();
-      setResult(await predict({ url: settings.apiUrl, courseKey: settings.courseKey }, input, controller.signal));
+      setResult(await workflow.current.submit(year, postal, type, controller.signal, () => setBusy(true)));
     } catch (e) {
       setError(messageOf(e));
     } finally {
