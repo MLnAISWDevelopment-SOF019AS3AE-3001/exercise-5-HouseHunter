@@ -14,7 +14,7 @@ silently accept tool arguments that the user did not explicitly supply.
 
 ## How
 
-`ChatWorkflow` calls the `agentTurn` delegate with conversation messages,
+`ChatSession` calls the `agentTurn` delegate with conversation messages,
 completion and prediction functions, an abort signal, a follow-up streamer,
 and text/reasoning callbacks. `turn` passes the last 12 messages to the
 model. With guardrails on and no tool call, it requests a response from an
@@ -26,7 +26,7 @@ Reasoning remains unverified in either mode.
 
 ```mermaid
 sequenceDiagram
-  participant Workflow as ChatWorkflow
+  participant Workflow as ChatSession
   participant Agent as HousingAgent
   participant Model as Model completion
   participant Followup as FollowupStreamer
@@ -50,7 +50,7 @@ sequenceDiagram
 
 ## See also
 
-- [ChatWorkflow](ChatWorkflow.md) — invokes the agent for a chat turn.
+- [ChatSession](ChatSession.md) — invokes the agent for a chat turn.
 - [FollowupStreamer](FollowupStreamer.md) — streams allowed follow-ups.
 - [PredictionClient](PredictionClient.md) — provides predictions through a callback.
 - [PredictionValidator](PredictionValidator.md) — validates tool arguments.

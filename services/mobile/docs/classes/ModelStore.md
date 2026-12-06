@@ -51,4 +51,4 @@ sequenceDiagram
 
 - [ModelConfig](ModelConfig.md) — supplies the configured source and size.
 - [SettingsWorkflow](SettingsWorkflow.md) — coordinates downloads and removal.
-- [ChatWorkflow](ChatWorkflow.md) — looks up the model before chat.
+- [ChatSession](ChatSession.md) — looks up the model before chat.

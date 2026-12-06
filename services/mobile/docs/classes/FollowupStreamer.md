@@ -14,7 +14,7 @@ model-generated text or an invented price.
 
 ## How
 
-`ChatWorkflow` passes the `streamFollowup` delegate to `HousingAgent`. Call
+`ChatSession` passes the `streamFollowup` delegate to `HousingAgent`. Call
 `stream(messages, choices, generate, onText, signal)` with a generator that
 accepts a prompt, grammar, and token callback. The class publishes only
 prefixes of allowed choices and returns the completed choice. It rejects
@@ -41,4 +41,4 @@ sequenceDiagram
 ## See also
 
 - [HousingAgent](HousingAgent.md) — requests guarded follow-ups.
-- [ChatWorkflow](ChatWorkflow.md) — connects the streamer to the model.
+- [ChatSession](ChatSession.md) — connects the streamer to the model.

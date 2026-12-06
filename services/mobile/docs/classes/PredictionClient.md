@@ -40,4 +40,4 @@ sequenceDiagram
 
 - [PredictionValidator](PredictionValidator.md) — validates input and service URLs.
 - [EstimateWorkflow](EstimateWorkflow.md) — requests guided estimates.
-- [ChatWorkflow](ChatWorkflow.md) — provides prediction requests to the agent.
+- [ChatSession](ChatSession.md) — provides prediction requests to the agent.

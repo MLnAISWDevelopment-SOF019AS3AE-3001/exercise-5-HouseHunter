@@ -1,16 +1,14 @@
 import { useFocusEffect } from "expo-router";
 import { initLlama } from "llama.rn";
-import { useCallback, useEffect, useRef, useState } from "react";
+import { useCallback, useEffect, useRef, useState, useSyncExternalStore } from "react";
 import { ActivityIndicator, Alert, KeyboardAvoidingView, Linking, Platform, Pressable, ScrollView, ScrollViewInstance, StyleSheet, Text, TextInput, TurboModuleRegistry, View } from "react-native";
 import { EnrichedMarkdownText, MarkdownStyle } from "react-native-enriched-markdown";
-import { ChatMessage } from "../features/chat/HousingAgent";
-import ChatWorkflow from "../features/chat/ChatWorkflow";
+import ChatSession from "../features/chat/ChatSession";
 import MarkdownLinkOpener from "../shared/MarkdownLinkOpener";
 import { getModelPath } from "../features/model/ModelStore";
 import { loadGuardrailsWarnings, loadResponseGuardrails, loadSettings, saveGuardrailsWarnings } from "../features/settings/SettingsStore";
-import { colors, ErrorText, GuardrailsWarning, messageOf, Screen, styles } from "../components/ui";
-
-type DisplayMessage = ChatMessage & { guardrailsOff?: boolean; reasoning?: string };
+import { predict } from "../features/prediction";
+import { colors, ErrorText, GuardrailsWarning, Screen, styles } from "../components/ui";
 
 const markdownAvailable = Platform.OS === "web" || TurboModuleRegistry.get("EnrichedMarkdownParser") !== null;
 
@@ -78,113 +76,34 @@ function Reasoning({ text, streaming = false }: { text: string; streaming?: bool
 }
 
 export default function Chat() {
-  const [messages, setMessages] = useState<DisplayMessage[]>([]);
   const [text, setText] = useState("");
-  const [busy, setBusy] = useState(false);
-  const [error, setError] = useState("");
-  const [draft, setDraft] = useState("");
-  const [draftReasoning, setDraftReasoning] = useState("");
-  const [guardrails, setGuardrails] = useState<boolean | null>(null);
-  const [showWarnings, setShowWarnings] = useState<boolean | null>(null);
-  const [savingWarning, setSavingWarning] = useState(false);
-  const [warningError, setWarningError] = useState("");
-  const [draftGuardrails, setDraftGuardrails] = useState(true);
-  const workflow = useRef(new ChatWorkflow(getModelPath, (path) => initLlama({ model: path, n_ctx: 4096, n_gpu_layers: 99 })));
-  const current = useRef<AbortController | null>(null);
+  const [session] = useState(() => new ChatSession({
+    findModel: getModelPath,
+    initialize: (path) => initLlama({ model: path, n_ctx: 4096, n_gpu_layers: 99 }),
+    loadSettings,
+    loadGuardrails: loadResponseGuardrails,
+    loadWarnings: loadGuardrailsWarnings,
+    saveWarnings: saveGuardrailsWarnings,
+    predict,
+  }));
+  const { messages, busy, error, draft, draftReasoning, draftGuardrails,
+    guardrails, showWarnings, savingWarning, warningError } = useSyncExternalStore(session.subscribe, session.getSnapshot);
   const scroll = useRef<ScrollViewInstance>(null);
-  const active = useRef(true);
-  const lock = useRef(false);
-  const guardrailRead = useRef(0);
-  const warningRead = useRef(0);
-  const warningSaveLock = useRef(false);
 
-  useFocusEffect(useCallback(() => {
-    const request = ++guardrailRead.current;
-    loadResponseGuardrails().then((value) => {
-      if (request === guardrailRead.current) setGuardrails(value);
-    }).catch((e: unknown) => {
-      if (request === guardrailRead.current) { setGuardrails(null); setError(messageOf(e)); }
-    });
-    return () => { if (request === guardrailRead.current) guardrailRead.current++; };
-  }, []));
-
-  useFocusEffect(useCallback(() => {
-    const request = ++warningRead.current;
-    loadGuardrailsWarnings().then((value) => {
-      if (request === warningRead.current) { setShowWarnings(value); setWarningError(""); }
-    }).catch((e: unknown) => {
-      if (request === warningRead.current) { setShowWarnings(null); setWarningError(messageOf(e)); }
-    });
-    return () => { if (request === warningRead.current) warningRead.current++; };
-  }, []));
+  useFocusEffect(useCallback(() => session.focus(), [session]));
 
   useEffect(() => {
-    active.current = true;
-    const session = workflow.current;
+    session.activate();
     return () => {
-      active.current = false;
-      current.current?.abort();
       void session.release().catch(console.error);
     };
-  }, []);
+  }, [session]);
 
-  async function send() {
+  function send() {
     const question = text.trim();
-    if (!question || lock.current) return;
-    lock.current = true;
-    setBusy(true);
-    setError("");
-    setDraft("");
-    setDraftReasoning("");
+    if (!question || session.getSnapshot().busy) return;
     setText("");
-    const next: DisplayMessage[] = [...messages, { role: "user", content: question }];
-    setMessages(next);
-    const controller = new AbortController();
-    current.current = controller;
-    try {
-      const request = ++guardrailRead.current;
-      const [settings, turnGuardrails] = await Promise.all([loadSettings(), loadResponseGuardrails()]);
-      if (active.current) {
-        setDraftGuardrails(turnGuardrails);
-        if (request === guardrailRead.current) setGuardrails(turnGuardrails);
-      }
-      let reasoning = "";
-      const answer = await workflow.current.run(next, settings, turnGuardrails, controller.signal, () => active.current,
-      (partial) => { if (active.current && !controller.signal.aborted) setDraft(partial); },
-      (partial) => {
-        reasoning = partial;
-        if (active.current && !controller.signal.aborted) setDraftReasoning(partial);
-      });
-      if (active.current) setMessages([...next, { role: "assistant", content: answer, guardrailsOff: !turnGuardrails, reasoning }]);
-    } catch (e) {
-      if (active.current) setError(messageOf(e));
-    } finally {
-      current.current = null;
-      lock.current = false;
-      if (active.current) { setDraft(""); setDraftReasoning(""); setBusy(false); }
-    }
-  }
-
-  function cancel() {
-    current.current?.abort();
-    void workflow.current.stop().catch((e: unknown) => setError(messageOf(e)));
-  }
-
-  async function dismissWarning() {
-    if (warningSaveLock.current) return;
-    warningSaveLock.current = true;
-    setSavingWarning(true);
-    setWarningError("");
-    try {
-      await saveGuardrailsWarnings(false);
-      warningRead.current++;
-      if (active.current) setShowWarnings(false);
-    } catch (e) {
-      if (active.current) setWarningError(messageOf(e));
-    } finally {
-      warningSaveLock.current = false;
-      if (active.current) setSavingWarning(false);
-    }
+    void session.send(question);
   }
 
   return <Screen><KeyboardAvoidingView behavior={Platform.OS === "ios" ? "padding" : undefined} style={{ flex: 1 }}>
@@ -204,12 +123,12 @@ export default function Chat() {
       {busy && <View style={chatStyles.progress}>
         <ActivityIndicator />
         <Text style={[styles.subtitle, { flex: 1 }]}>Working on your request...</Text>
-        <Pressable accessibilityRole="button" onPress={cancel} style={chatStyles.cancel}><Text style={styles.label}>Cancel</Text></Pressable>
+        <Pressable accessibilityRole="button" onPress={() => { void session.cancel(); }} style={chatStyles.cancel}><Text style={styles.label}>Cancel</Text></Pressable>
       </View>}
       <ErrorText message={error} />
     </ScrollView>
     <View style={chatStyles.composer}>
-      {guardrails === false && showWarnings && <GuardrailsWarning onDismiss={dismissWarning} disabled={savingWarning} />}
+      {guardrails === false && showWarnings && <GuardrailsWarning onDismiss={() => { void session.dismissWarning(); }} disabled={savingWarning} />}
       <ErrorText message={warningError} />
       <View style={chatStyles.inputRow}>
         <TextInput accessibilityLabel="Message" value={text} onChangeText={setText} placeholder="Ask about a Helsinki price estimate" placeholderTextColor={colors.muted} multiline maxLength={4000} editable={!busy} style={chatStyles.input} />

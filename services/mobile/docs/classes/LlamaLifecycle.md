@@ -13,7 +13,7 @@ must still be released if stopping fails.
 
 ## How
 
-`ChatWorkflow` uses the `stopCompletion(context)` and
+`ChatSession` uses the `stopCompletion(context)` and
 `releaseContext(context)` delegates. `stop` awaits the context's
 `stopCompletion`; `release` attempts `stop` and calls `release` in a `finally`
 block. Failures are propagated. The caller should not reuse the context after
@@ -21,7 +21,7 @@ release.
 
 ```mermaid
 sequenceDiagram
-  participant Chat as ChatWorkflow
+  participant Chat as ChatSession
   participant Lifecycle as LlamaLifecycle
   participant Context as Native context
   Chat->>Lifecycle: release(context)
@@ -34,4 +34,4 @@ sequenceDiagram
 
 ## See also
 
-- [ChatWorkflow](ChatWorkflow.md) — uses lifecycle operations for the model context.
+- [ChatSession](ChatSession.md) — uses lifecycle operations for the model context.

@@ -26,7 +26,7 @@ class. Run `bun run lint` to check the convention.
 classDiagram
   class EstimateWorkflow
   class SettingsWorkflow
-  class ChatWorkflow
+  class ChatSession
   class HousingAgent
   class FollowupStreamer
   class LlamaLifecycle
@@ -45,11 +45,12 @@ classDiagram
   EstimateWorkflow ..> PredictionClient : requests via dependency
   SettingsWorkflow ..> SettingsStore : persists via dependency
   SettingsWorkflow ..> ModelStore : manages via dependency
-  ChatWorkflow ..> ModelStore : locates via dependency
-  ChatWorkflow ..> HousingAgent : runs turn
-  ChatWorkflow ..> FollowupStreamer : streams choices
-  ChatWorkflow ..> PredictionClient : requests
-  ChatWorkflow ..> LlamaLifecycle : stops and releases
+  ChatSession ..> ModelStore : locates via dependency
+  ChatSession ..> SettingsStore : loads via dependency
+  ChatSession ..> HousingAgent : runs turn
+  ChatSession ..> FollowupStreamer : streams choices
+  ChatSession ..> PredictionClient : requests via dependency
+  ChatSession ..> LlamaLifecycle : stops and releases
   HousingAgent ..> PredictionValidator : checks tool input
   HousingAgent ..> PredictionFormatter : formats result
   PredictionClient ..> PredictionValidator : validates
@@ -76,7 +77,7 @@ representative sequence.
 
 - [HousingAgent](classes/HousingAgent.md)
 - [FollowupStreamer](classes/FollowupStreamer.md)
-- [ChatWorkflow](classes/ChatWorkflow.md)
+- [ChatSession](classes/ChatSession.md)
 - [LlamaLifecycle](classes/LlamaLifecycle.md)
 
 **Model and settings**
