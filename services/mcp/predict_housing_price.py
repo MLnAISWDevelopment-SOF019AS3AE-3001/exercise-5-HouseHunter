@@ -21,8 +21,9 @@ TALOTYYPPI_VALUES = (
 
 TOOL_DESCRIPTION = (
     "Predict Helsinki housing price per square metre for the supplied year, "
-    "postal code, and housing type. Use the API result; never invent or "
-    "calculate a prediction."
+    "postal code, and housing type. Only years 2015-2025 and Helsinki postal "
+    "codes are supported; the API rejects anything else. Use the API result; "
+    "never invent or calculate a prediction."
 )
 
 INPUT_SCHEMA: dict[str, Any] = {
@@ -30,11 +31,14 @@ INPUT_SCHEMA: dict[str, Any] = {
     "properties": {
         "Vuosi": {
             "type": "integer",
-            "description": "Year to estimate.",
+            "minimum": 2015,
+            "maximum": 2025,
+            "description": "Year to estimate, 2015-2025 (the training data range).",
         },
         "Postinumero": {
             "type": "string",
-            "description": "Helsinki postal code, for example 00100.",
+            "pattern": "^00[0-9]{3}$",
+            "description": "Helsinki postal code (00xxx), for example 00100.",
         },
         "Talotyyppi": {
             "type": "string",
