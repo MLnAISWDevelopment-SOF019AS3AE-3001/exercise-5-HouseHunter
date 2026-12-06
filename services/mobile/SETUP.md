@@ -101,5 +101,5 @@ bun expo install --check
 The test command isolates files so screen mocks do not leak into service tests.
 Screen tests use mocked native components and do not replace device testing.
 
-See [class architecture and verification](docs/classes.md) for the mobile
+See [class architecture and verification](docs/README.md) for the mobile
 service classes, diagrams, and native smoke-test checklist.

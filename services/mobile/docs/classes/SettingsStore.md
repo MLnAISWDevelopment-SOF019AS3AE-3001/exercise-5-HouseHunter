@@ -1,0 +1,38 @@
+# SettingsStore
+
+[Overview](../README.md) · [Source](../../src/settings/SettingsStore.ts) · [Tests](../../src/settings/SettingsStore.test.ts)
+
+## Description
+
+Persists connection settings and the response-guardrail and warning preferences
+using secure storage.
+
+## Why
+
+The app must retain the service configuration and user preferences across
+screen visits and restarts without placing the course key in the app bundle.
+
+## How
+
+Use the exported `loadSettings` and `saveSettings` delegates for the API URL
+and course key. Use `loadResponseGuardrails` / `saveResponseGuardrails` and
+`loadGuardrailsWarnings` / `saveGuardrailsWarnings` for the two preferences.
+Missing connection settings return empty strings; both preferences default to
+enabled. Saving validates the URL and requires a nonblank key. Invalid stored
+values and storage errors are surfaced. The constructor accepts a storage
+implementation and URL validator for tests.
+
+```mermaid
+sequenceDiagram
+  participant Screen
+  participant Store as SettingsStore
+  participant Validator as PredictionValidator
+  participant Secure as Secure storage
+  Screen->>Store: saveSettings(settings)
+  Store->>Validator: validateUrl(apiUrl)
+  Validator-->>Store: Normalized URL
+  Store->>Store: Check and trim course key
+  Store->>Secure: Store connection settings
+  Secure-->>Store: Completion or error
+  Store-->>Screen: Saved settings or error
+```
