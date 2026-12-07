@@ -5,7 +5,7 @@ import { streamFollowup } from "./FollowupStreamer";
 import { releaseContext, stopCompletion } from "../model/LlamaLifecycle";
 import type { getModelPath } from "../model/ModelStore";
 import { predict } from "../prediction";
-import type { loadGuardrailsWarnings, loadResponseGuardrails, loadSettings, saveGuardrailsWarnings } from "../settings/SettingsStore";
+import type { loadResponseGuardrails, loadSettings } from "../settings/SettingsStore";
 import { messageOf } from "../../shared/ErrorMessage";
 
 type Context = Pick<LlamaContext, "completion" | "release" | "stopCompletion">;
@@ -17,18 +17,12 @@ type Snapshot = Readonly<{
   draft: string;
   draftReasoning: string;
   draftGuardrails: boolean;
-  guardrails: boolean | null;
-  showWarnings: boolean | null;
-  savingWarning: boolean;
-  warningError: string;
 }>;
 type Dependencies = {
   findModel: typeof getModelPath;
   initialize: (path: string) => Promise<Context>;
   loadSettings: typeof loadSettings;
   loadGuardrails: typeof loadResponseGuardrails;
-  loadWarnings: typeof loadGuardrailsWarnings;
-  saveWarnings: typeof saveGuardrailsWarnings;
   predict: typeof predict;
 };
 
@@ -38,14 +32,10 @@ export default class ChatSession {
   private initializing: Promise<void> | null = null;
   private active = true;
   private current: AbortController | null = null;
-  private guardrailRead = 0;
-  private warningRead = 0;
-  private warningSaveLock = false;
   private listeners = new Set<() => void>();
   private snapshot: Snapshot = {
     messages: [], busy: false, error: "", draft: "", draftReasoning: "",
-    draftGuardrails: true, guardrails: null, showWarnings: null,
-    savingWarning: false, warningError: "",
+    draftGuardrails: true,
   };
 
   constructor(private readonly deps: Dependencies) {}
@@ -66,41 +56,6 @@ export default class ChatSession {
     this.active = true;
   }
 
-  focus(): () => void {
-    const guardrailRequest = ++this.guardrailRead;
-    const warningRequest = ++this.warningRead;
-    void this.deps.loadGuardrails().then((value) => {
-      if (this.active && guardrailRequest === this.guardrailRead) this.update({ guardrails: value });
-    }).catch((error: unknown) => {
-      if (this.active && guardrailRequest === this.guardrailRead) this.update({ guardrails: null, error: messageOf(error) });
-    });
-    void this.deps.loadWarnings().then((value) => {
-      if (this.active && warningRequest === this.warningRead) this.update({ showWarnings: value, warningError: "" });
-    }).catch((error: unknown) => {
-      if (this.active && warningRequest === this.warningRead) this.update({ showWarnings: null, warningError: messageOf(error) });
-    });
-    return () => {
-      if (guardrailRequest === this.guardrailRead) this.guardrailRead++;
-      if (warningRequest === this.warningRead) this.warningRead++;
-    };
-  }
-
-  async dismissWarning() {
-    if (this.warningSaveLock) return;
-    this.warningSaveLock = true;
-    this.update({ savingWarning: true, warningError: "" });
-    try {
-      await this.deps.saveWarnings(false);
-      this.warningRead++;
-      if (this.active) this.update({ showWarnings: false });
-    } catch (error) {
-      if (this.active) this.update({ warningError: messageOf(error) });
-    } finally {
-      this.warningSaveLock = false;
-      if (this.active) this.update({ savingWarning: false });
-    }
-  }
-
   async send(text: string) {
     const question = text.trim();
     if (!question || this.current || !this.active) return;
@@ -110,13 +65,9 @@ export default class ChatSession {
     this.update({ messages, busy: true, error: "", draft: "", draftReasoning: "" });
     const isCurrent = () => this.active && this.current === controller;
     try {
-      const request = ++this.guardrailRead;
       const [settings, guardrails] = await Promise.all([this.deps.loadSettings(), this.deps.loadGuardrails()]);
       if (!isCurrent() || controller.signal.aborted) throw new Error("Chat cancelled.");
-      this.update({
-        draftGuardrails: guardrails,
-        ...(request === this.guardrailRead ? { guardrails } : {}),
-      });
+      this.update({ draftGuardrails: guardrails });
       await this.cleanup;
       if (!isCurrent() || controller.signal.aborted) throw new Error("Chat cancelled.");
       const path = await this.deps.findModel();
@@ -193,11 +144,9 @@ export default class ChatSession {
 
   release(): Promise<void> {
     this.active = false;
-    this.guardrailRead++;
-    this.warningRead++;
     this.current?.abort();
     this.current = null;
-    this.snapshot = { ...this.snapshot, busy: false, draft: "", draftReasoning: "", savingWarning: false };
+    this.snapshot = { ...this.snapshot, busy: false, draft: "", draftReasoning: "" };
     const context = this.context;
     this.context = null;
     if (this.initializing) {

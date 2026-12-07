@@ -5,7 +5,7 @@
 ## Description
 
 Owns an in-memory conversation and coordinates agent turns, streaming,
-prediction requests, preferences, and the native model context lifecycle.
+prediction requests, and the native model context lifecycle.
 
 ## Why
 
@@ -19,6 +19,8 @@ dependencies and subscribes to snapshots with `useSyncExternalStore`. It calls
 `send(text)`, `cancel()`, and `release()` on cleanup. The session serializes
 turns, loads a settings and guardrails snapshot for each turn, retains user
 messages on errors, and publishes partial text and reasoning as available.
+The screen subscribes to shared Zustand settings for current preferences;
+updates do not change the snapshot of an in-flight turn.
 Guarded follow-ups stream only allowed prefixes. The busy indicator remains
 visible while waiting for a prediction; the verified API result appears at
 once. Cancellation or deactivation during initialization releases the newly

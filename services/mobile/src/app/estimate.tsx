@@ -2,7 +2,7 @@ import { useEffect, useRef, useState } from "react";
 import { ActivityIndicator, Pressable, ScrollView, Text, View } from "react-native";
 import { formatPrediction, housingTypes, HousingType, predict, Prediction } from "../features/prediction";
 import EstimateWorkflow from "../features/estimate/EstimateWorkflow";
-import { loadSettings } from "../features/settings/SettingsStore";
+import { useSettingsState } from "../features/settings/useSettingsState";
 import { Action, ErrorText, Field, messageOf, Screen, styles } from "../components/ui";
 
 export default function Estimate() {
@@ -13,7 +13,7 @@ export default function Estimate() {
   const [error, setError] = useState("");
   const [busy, setBusy] = useState(false);
   const request = useRef<AbortController | null>(null);
-  const workflow = useRef(new EstimateWorkflow({ load: loadSettings, request: predict }));
+  const workflow = useRef(new EstimateWorkflow({ load: () => useSettingsState.getState().loadSettings(), request: predict }));
   useEffect(() => () => request.current?.abort(), []);
 
   async function submit() {

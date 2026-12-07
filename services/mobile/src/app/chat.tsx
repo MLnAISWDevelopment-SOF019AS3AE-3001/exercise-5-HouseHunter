@@ -6,7 +6,7 @@ import { EnrichedMarkdownText, MarkdownStyle } from "react-native-enriched-markd
 import ChatSession from "../features/chat/ChatSession";
 import MarkdownLinkOpener from "../shared/MarkdownLinkOpener";
 import { getModelPath } from "../features/model/ModelStore";
-import { loadGuardrailsWarnings, loadResponseGuardrails, loadSettings, saveGuardrailsWarnings } from "../features/settings/SettingsStore";
+import { useSettingsState } from "../features/settings/useSettingsState";
 import { predict } from "../features/prediction";
 import { colors, ErrorText, GuardrailsWarning, messageOf, Screen, styles } from "../components/ui";
 
@@ -87,33 +87,61 @@ export default function Chat() {
   const [session] = useState(() => new ChatSession({
     findModel: getModelPath,
     initialize: (path) => initLlama({ model: path, n_ctx: 4096, n_gpu_layers: 99 }),
-    loadSettings,
-    loadGuardrails: loadResponseGuardrails,
-    loadWarnings: loadGuardrailsWarnings,
-    saveWarnings: saveGuardrailsWarnings,
+    loadSettings: () => useSettingsState.getState().loadSettings(),
+    loadGuardrails: () => useSettingsState.getState().loadGuardrails(),
     predict,
   }));
-  const { messages, busy, error, draft, draftReasoning, draftGuardrails,
-    guardrails, showWarnings, savingWarning, warningError } = useSyncExternalStore(session.subscribe, session.getSnapshot);
-  const [reasoningMaxLines, setReasoningMaxLines] = useState(5);
+  const { messages, busy, error, draft, draftReasoning, draftGuardrails } = useSyncExternalStore(session.subscribe, session.getSnapshot);
+  const guardrails = useSettingsState((state) => state.guardrails);
+  const showWarnings = useSettingsState((state) => state.showWarnings);
+  const reasoningMaxLines = useSettingsState((state) => state.settings?.reasoningMaxLines ?? 5);
   const [reasoningError, setReasoningError] = useState("");
+  const [guardrailError, setGuardrailError] = useState("");
+  const [warningError, setWarningError] = useState("");
+  const [savingWarning, setSavingWarning] = useState(false);
+  const warningSaveLock = useRef(false);
+  const mounted = useRef(false);
   const scroll = useRef<ScrollViewInstance>(null);
 
   useFocusEffect(useCallback(() => {
-    const cleanup = session.focus();
-    void loadSettings().then((settings) => {
-      setReasoningMaxLines(settings.reasoningMaxLines);
-      setReasoningError("");
-    }).catch((error: unknown) => setReasoningError(messageOf(error)));
-    return cleanup;
-  }, [session]));
+    let active = true;
+    const state = useSettingsState.getState();
+    void state.loadSettings().then(() => {
+      if (active) setReasoningError("");
+    }).catch((error: unknown) => { if (active) setReasoningError(messageOf(error)); });
+    void state.loadGuardrails().then(() => {
+      if (active) setGuardrailError("");
+    }).catch((error: unknown) => { if (active) setGuardrailError(messageOf(error)); });
+    void state.loadWarnings().then(() => {
+      if (active) setWarningError("");
+    }).catch((error: unknown) => { if (active) setWarningError(messageOf(error)); });
+    return () => { active = false; };
+  }, []));
 
   useEffect(() => {
+    mounted.current = true;
     session.activate();
     return () => {
+      mounted.current = false;
       void session.release().catch(console.error);
     };
   }, [session]);
+
+  async function dismissWarning() {
+    if (warningSaveLock.current) return;
+    warningSaveLock.current = true;
+    setSavingWarning(true);
+    setWarningError("");
+    try {
+      await useSettingsState.getState().saveWarnings(false);
+      if (mounted.current) setWarningError("");
+    } catch (error) {
+      if (mounted.current) setWarningError(messageOf(error));
+    } finally {
+      warningSaveLock.current = false;
+      if (mounted.current) setSavingWarning(false);
+    }
+  }
 
   function send() {
     const question = text.trim();
@@ -143,9 +171,10 @@ export default function Chat() {
       </View>}
       <ErrorText message={error} />
       <ErrorText message={reasoningError} />
+      <ErrorText message={guardrailError} />
     </ScrollView>
     <View style={chatStyles.composer}>
-      {guardrails === false && showWarnings && <GuardrailsWarning onDismiss={() => { void session.dismissWarning(); }} disabled={savingWarning} />}
+      {guardrails === false && showWarnings && <GuardrailsWarning onDismiss={() => { void dismissWarning(); }} disabled={savingWarning} />}
       <ErrorText message={warningError} />
       <View style={chatStyles.inputRow}>
         <TextInput accessibilityLabel="Message" value={text} onChangeText={setText} placeholder="Ask about a Helsinki price estimate" placeholderTextColor={colors.muted} multiline maxLength={4000} editable={!busy} style={chatStyles.input} />

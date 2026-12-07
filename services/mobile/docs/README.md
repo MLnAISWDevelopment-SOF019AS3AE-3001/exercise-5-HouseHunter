@@ -3,8 +3,9 @@
 The screens remain React functional components. They own presentation, hooks,
 local UI state, and thin event/cleanup adapters; the classes below own
 non-presentation operations. Dependencies that perform I/O can be passed to
-the relevant constructors for isolation in tests. No shared UI state is needed,
-so the app continues to use React state rather than a state-management package.
+the relevant constructors for isolation in tests. Zustand shares successfully
+loaded and saved settings and preferences across screens. Form drafts,
+conversations, and other screen-specific UI state remain local.
 
 ## Source layout
 
@@ -14,6 +15,12 @@ so the app continues to use React state rather than a state-management package.
   classes and related tests.
 - `src/shared`: shared error and link classes; `src/components`: shared React
   components and styles; `src/tests`: cross-feature and screen tests.
+
+`src/features/settings/useSettingsState.ts` coordinates reads and writes per
+settings key through `SettingsStore`. It publishes successful saves to mounted
+screens and serializes overlapping operations; SecureStore remains the sole
+persistent storage, including for the course key. Failed operations propagate
+to the calling screen.
 
 Each public class is default exported from a PascalCase file named after the
 class. The mobile ESLint rule checks class declarations and local exports,

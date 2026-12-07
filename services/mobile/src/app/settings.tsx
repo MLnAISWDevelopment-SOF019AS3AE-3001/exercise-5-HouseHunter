@@ -2,7 +2,8 @@ import { useFocusEffect } from "expo-router";
 import { useCallback, useEffect, useRef, useState } from "react";
 import { Pressable, ScrollView, Text, View } from "react-native";
 import { deleteModel, downloadModel, getModelPath } from "../features/model/ModelStore";
-import { loadGuardrailsWarnings, loadResponseGuardrails, loadSettings, saveGuardrailsWarnings, saveResponseGuardrails, saveSettings, Settings } from "../features/settings/SettingsStore";
+import type { Settings } from "../features/settings/SettingsStore";
+import { useSettingsState } from "../features/settings/useSettingsState";
 import SettingsWorkflow from "../features/settings/SettingsWorkflow";
 import { Action, colors, ErrorText, Field, GuardrailsWarning, messageOf, Screen, styles } from "../components/ui";
 
@@ -13,15 +14,16 @@ export default function SettingsScreen() {
   const [busy, setBusy] = useState(false);
   const [progress, setProgress] = useState<number | null>(null);
   const [downloaded, setDownloaded] = useState(false);
-  const [guardrails, setGuardrails] = useState<boolean | null>(null);
+  const guardrails = useSettingsState((state) => state.guardrails);
   const [savingGuardrails, setSavingGuardrails] = useState(false);
-  const [showWarnings, setShowWarnings] = useState<boolean | null>(null);
+  const showWarnings = useSettingsState((state) => state.showWarnings);
   const [savingWarnings, setSavingWarnings] = useState(false);
   const guardrailSaveLock = useRef(false);
   const warningSaveLock = useRef(false);
-  const warningRead = useRef(0);
   const workflow = useRef(new SettingsWorkflow({
-    save: saveSettings, download: downloadModel, remove: deleteModel, findModel: getModelPath, load: loadSettings,
+    save: (value) => useSettingsState.getState().saveSettings(value),
+    download: downloadModel, remove: deleteModel, findModel: getModelPath,
+    load: () => useSettingsState.getState().loadSettings(),
   }));
 
   useEffect(() => {
@@ -31,20 +33,17 @@ export default function SettingsScreen() {
     }).then(({ downloaded: value }) => {
       if (active) setDownloaded(value);
     }).catch((e: unknown) => { if (active) setError(messageOf(e)); });
-    loadResponseGuardrails().then((value) => {
-      if (active) setGuardrails(value);
-    }).catch((e: unknown) => { if (active) setError(messageOf(e)); });
+    useSettingsState.getState().loadGuardrails()
+      .catch((e: unknown) => { if (active) setError(messageOf(e)); });
     return () => { active = false; };
   }, []);
 
   useFocusEffect(useCallback(() => {
-    const request = ++warningRead.current;
-    loadGuardrailsWarnings().then((value) => {
-      if (request === warningRead.current) setShowWarnings(value);
-    }).catch((e: unknown) => {
-      if (request === warningRead.current) { setShowWarnings(null); setError(messageOf(e)); }
+    let active = true;
+    void useSettingsState.getState().loadWarnings().catch((e: unknown) => {
+      if (active) setError(messageOf(e));
     });
-    return () => { if (request === warningRead.current) warningRead.current++; };
+    return () => { active = false; };
   }, []));
 
   async function save() {
@@ -91,8 +90,7 @@ export default function SettingsScreen() {
     setNotice("");
     try {
       const next = !guardrails;
-      await saveResponseGuardrails(next);
-      setGuardrails(next);
+      await useSettingsState.getState().saveGuardrails(next);
       setNotice("Response guardrails setting saved.");
     } catch (e) { setError(messageOf(e)); }
     finally { guardrailSaveLock.current = false; setSavingGuardrails(false); }
@@ -105,9 +103,7 @@ export default function SettingsScreen() {
     setError("");
     setNotice("");
     try {
-      await saveGuardrailsWarnings(enabled);
-      warningRead.current++;
-      setShowWarnings(enabled);
+      await useSettingsState.getState().saveWarnings(enabled);
       setNotice("Guardrails warnings setting saved.");
     } catch (e) { setError(messageOf(e)); }
     finally { warningSaveLock.current = false; setSavingWarnings(false); }

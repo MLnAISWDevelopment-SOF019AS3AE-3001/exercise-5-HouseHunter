@@ -23,6 +23,10 @@ enabled. Saving validates the URL and requires a nonblank key. Invalid stored
 values and storage errors are surfaced. The constructor accepts a storage
 implementation and URL validator for tests.
 
+The shared Zustand settings state wraps these operations for mobile screens,
+publishing only successfully persisted changes and serializing operations on
+each settings key. It does not add another persistence layer.
+
 ```mermaid
 sequenceDiagram
   participant Screen

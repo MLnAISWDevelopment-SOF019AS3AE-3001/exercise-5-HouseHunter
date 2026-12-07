@@ -21,7 +21,7 @@ publishes loaded settings before looking up the model. `saveSettings` and
 `removeModel` delegate to their respective operations.
 `downloadModel(settings, onSaved, onProgress)` saves first, calls `onSaved`,
 then downloads with progress reporting. Errors propagate to the screen;
-preference toggles remain managed by the screen and `SettingsStore`.
+preference toggles use the shared Zustand settings state and `SettingsStore`.
 
 ```mermaid
 sequenceDiagram

@@ -28,8 +28,6 @@ function dependencies(context: Context, overrides: Partial<Dependencies> = {}): 
     initialize: async () => context,
     loadSettings: async () => settings,
     loadGuardrails: async () => false,
-    loadWarnings: async () => true,
-    saveWarnings: async () => {},
     predict: async () => { throw new Error("unexpected prediction"); },
     ...overrides,
   };
@@ -260,21 +258,11 @@ test("keeps busy while waiting for a verified prediction and loads configuration
   await session.release();
 });
 
-test("reports missing models and preference errors, and prevents stale warning reads", async () => {
-  const warning = deferred<boolean>();
+test("reports missing models and preference errors", async () => {
   const session = new ChatSession(dependencies(context(), {
     findModel: async () => null,
     loadGuardrails: async () => { throw new Error("invalid guardrails"); },
-    loadWarnings: () => warning.promise,
   }));
-  session.focus();
-  await Promise.resolve();
-  await Promise.resolve();
-  expect(session.getSnapshot()).toMatchObject({ guardrails: null, error: "invalid guardrails" });
-  await session.dismissWarning();
-  warning.resolve(true);
-  await Promise.resolve();
-  expect(session.getSnapshot().showWarnings).toBe(false);
   await session.send("Hello");
   expect(session.getSnapshot()).toMatchObject({ busy: false, error: "invalid guardrails" });
 
