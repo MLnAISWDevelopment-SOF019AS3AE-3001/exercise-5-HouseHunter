@@ -43,9 +43,21 @@ The agent is offered two tools by `exercise-5-mcp`:
 
 ## Guardrails
 
+- The scope rule in the agent's system prompt keeps it on Helsinki housing-price
+  estimates and mortgage calculations. Other questions are politely declined,
+  and in model-alone mode the agent gives no numeric estimates.
+- The price always comes from the `predict_housing_price` tool. The agent asks
+  a follow-up when the year, postal code, or housing type is missing instead of
+  guessing it.
 - Predictions are estimates per square metre, not total property prices.
-- The model only supports the listed year, Helsinki postal code, and housing
-  type fields; unsupported housing types are rejected.
+- The model only answers for the data it was trained on. The FastAPI service
+  rejects years outside 2015–2025 and postal codes that are not one of the 78
+  Helsinki areas in the training data (for example `02100` in Espoo), so the
+  model never guesses a price for an area or year it has not seen. Unsupported
+  housing types are rejected as well.
+- The MCP tool schema gives the agent the same limits (`Vuosi` 2015–2025,
+  `Postinumero` in the form `00xxx`), so it can ask the user for a valid input
+  before calling the tool.
 - Mortgage results are illustrative principal-and-interest calculations, not
   personalized financial advice.
 - Historical-price comparisons, live listings, neighborhood facts, and other

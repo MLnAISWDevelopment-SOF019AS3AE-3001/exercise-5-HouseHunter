@@ -1,3 +1,4 @@
+import pytest
 from fastapi.testclient import TestClient
 
 import app as housing_api
@@ -83,3 +84,39 @@ def test_predict_endpoint_rejects_missing_course_key(monkeypatch):
         )
 
     assert response.status_code == 401
+
+
+def test_unknown_postcode_is_rejected():
+    model, postal_map = load_artifacts()
+
+    with pytest.raises(ValueError, match="not a supported Helsinki postal code"):
+        predict_housing_price(
+            model,
+            postal_map,
+            {"Vuosi": 2025, "Postinumero": "02100", "Talotyyppi": "Kerrostalo kaksiot"},
+        )
+
+
+@pytest.mark.parametrize("vuosi", [2014, 2030])
+def test_year_outside_training_data_is_rejected(vuosi):
+    model, postal_map = load_artifacts()
+
+    with pytest.raises(ValueError, match="outside the training data"):
+        predict_housing_price(
+            model,
+            postal_map,
+            {"Vuosi": vuosi, "Postinumero": "00100", "Talotyyppi": "Kerrostalo kaksiot"},
+        )
+
+
+def test_predict_endpoint_returns_400_for_unknown_postcode(monkeypatch):
+    monkeypatch.delenv("COURSE_KEY", raising=False)
+
+    with TestClient(housing_api.app) as client:
+        response = client.post(
+            "/predict",
+            json={"Vuosi": 2025, "Postinumero": "02100", "Talotyyppi": "Kerrostalo kaksiot"},
+        )
+
+    assert response.status_code == 400
+    assert "Helsinki postal code" in response.json()["detail"]

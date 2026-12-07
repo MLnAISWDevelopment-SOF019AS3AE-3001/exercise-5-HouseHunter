@@ -13,6 +13,10 @@ ROOT = Path(__file__).resolve().parent
 MODEL_PATH = ROOT / "model.joblib"
 POSTAL_CODES_PATH = ROOT / "postal_codes.json"
 
+# The model was trained on 13mu data for these years only.
+MIN_VUOSI = 2015
+MAX_VUOSI = 2025
+
 VALID_TALOTYYPPI = {
     "Kerrostalo yksiöt",
     "Kerrostalo kaksiot",
@@ -48,8 +52,20 @@ def predict_housing_price(model, postal_map: dict[str, str], payload: dict) -> d
             raise KeyError(field)
 
     vuosi = int(payload["Vuosi"])
+    if not MIN_VUOSI <= vuosi <= MAX_VUOSI:
+        raise ValueError(
+            f"Vuosi {vuosi} is outside the training data. "
+            f"Must be between {MIN_VUOSI} and {MAX_VUOSI}."
+        )
+
     pc_raw = str(payload["Postinumero"]).strip()
     code_5 = pc_raw[:5]
+    # Without this check an unknown postcode (e.g. Espoo) still gets a price,
+    # because the encoder ignores unknown categories and the model guesses.
+    if postal_map and code_5 not in postal_map:
+        raise ValueError(
+            f"Postinumero '{code_5}' is not a supported Helsinki postal code area."
+        )
     resolved_pc = postal_map.get(code_5, postal_map.get(pc_raw, pc_raw))
 
     talotyyppi = str(payload["Talotyyppi"]).strip()
