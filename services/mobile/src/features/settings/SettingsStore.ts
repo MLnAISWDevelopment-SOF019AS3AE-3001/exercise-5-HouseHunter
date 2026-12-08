@@ -2,13 +2,19 @@ import * as SecureStore from "expo-secure-store";
 import { validateUrl } from "../prediction/PredictionValidator";
 
 export type Settings = { apiUrl: string; courseKey: string; reasoningMaxLines: number };
+export type AgentTool = "predict_housing_price";
+export type AgentToolPreferences = Record<AgentTool, boolean>;
 const KEY = "househunter.settings";
 const GUARDRAILS_KEY = "househunter.responseGuardrails";
 const GUARDRAILS_WARNINGS_KEY = "househunter.showGuardrailsWarnings";
+const AGENT_TOOL_KEYS: Record<AgentTool, string> = {
+  predict_housing_price: "househunter.agentTool.predict_housing_price",
+};
 const DEFAULT_REASONING_MAX_LINES = 5;
 const MIN_REASONING_MAX_LINES = 1;
 const MAX_REASONING_MAX_LINES = 10;
 const defaults: Settings = { apiUrl: "", courseKey: "", reasoningMaxLines: DEFAULT_REASONING_MAX_LINES };
+const defaultAgentTools: AgentToolPreferences = { predict_housing_price: true };
 
 export default class SettingsStore {
   constructor(
@@ -65,6 +71,22 @@ export default class SettingsStore {
   async saveGuardrailsWarnings(enabled: boolean): Promise<void> {
     await this.storage.setItemAsync(GUARDRAILS_WARNINGS_KEY, String(enabled));
   }
+
+  async loadAgentTools(): Promise<AgentToolPreferences> {
+    const preferences = { ...defaultAgentTools };
+    for (const tool of Object.keys(AGENT_TOOL_KEYS) as AgentTool[]) {
+      const saved = await this.storage.getItemAsync(AGENT_TOOL_KEYS[tool]);
+      if (saved === null) continue;
+      if (saved === "true") preferences[tool] = true;
+      else if (saved === "false") preferences[tool] = false;
+      else throw new Error("Saved agent tool setting is invalid.");
+    }
+    return preferences;
+  }
+
+  async saveAgentTool(tool: AgentTool, enabled: boolean): Promise<void> {
+    await this.storage.setItemAsync(AGENT_TOOL_KEYS[tool], String(enabled));
+  }
 }
 
 const settingsStore = new SettingsStore();
@@ -74,3 +96,5 @@ export const loadResponseGuardrails = settingsStore.loadResponseGuardrails.bind(
 export const saveResponseGuardrails = settingsStore.saveResponseGuardrails.bind(settingsStore);
 export const loadGuardrailsWarnings = settingsStore.loadGuardrailsWarnings.bind(settingsStore);
 export const saveGuardrailsWarnings = settingsStore.saveGuardrailsWarnings.bind(settingsStore);
+export const loadAgentTools = settingsStore.loadAgentTools.bind(settingsStore);
+export const saveAgentTool = settingsStore.saveAgentTool.bind(settingsStore);

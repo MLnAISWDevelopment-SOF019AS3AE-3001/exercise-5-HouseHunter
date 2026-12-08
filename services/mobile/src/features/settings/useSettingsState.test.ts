@@ -13,6 +13,8 @@ function deferred<T>() {
 
 function dependencies() {
   return {
+    loadAgentTools: async () => ({ predict_housing_price: true }),
+    saveAgentTool: async (_tool: "predict_housing_price", _enabled: boolean) => {},
     loadSettings: async () => settings,
     saveSettings: async (value: typeof settings) => value,
     loadGuardrails: async () => true,
@@ -82,4 +84,18 @@ test("surfaces storage failures without publishing failed saves and continues pr
   fail = true;
   await expect(store.getState().loadSettings()).rejects.toThrow("settings load failed");
   expect(store.getState().settings).toEqual(settings);
+});
+
+test("publishes an agent tool preference only after storage succeeds", async () => {
+  let fail = true;
+  const store = createSettingsState({
+    ...dependencies(),
+    saveAgentTool: async () => { if (fail) throw new Error("tool preference save failed"); },
+  });
+  await store.getState().loadAgentTools();
+  await expect(store.getState().saveAgentTool("predict_housing_price", false)).rejects.toThrow("tool preference save failed");
+  expect(store.getState().agentTools).toEqual({ predict_housing_price: true });
+  fail = false;
+  await store.getState().saveAgentTool("predict_housing_price", false);
+  expect(store.getState().agentTools).toEqual({ predict_housing_price: false });
 });

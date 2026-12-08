@@ -20,6 +20,9 @@ export default function SettingsScreen() {
   const [savingWarnings, setSavingWarnings] = useState(false);
   const guardrailSaveLock = useRef(false);
   const warningSaveLock = useRef(false);
+  const agentTools = useSettingsState((state) => state.agentTools);
+  const [savingAgentTool, setSavingAgentTool] = useState(false);
+  const agentToolSaveLock = useRef(false);
   const workflow = useRef(new SettingsWorkflow({
     save: (value) => useSettingsState.getState().saveSettings(value),
     download: downloadModel, remove: deleteModel, findModel: getModelPath,
@@ -34,6 +37,8 @@ export default function SettingsScreen() {
       if (active) setDownloaded(value);
     }).catch((e: unknown) => { if (active) setError(messageOf(e)); });
     useSettingsState.getState().loadGuardrails()
+      .catch((e: unknown) => { if (active) setError(messageOf(e)); });
+    useSettingsState.getState().loadAgentTools()
       .catch((e: unknown) => { if (active) setError(messageOf(e)); });
     return () => { active = false; };
   }, []);
@@ -109,6 +114,19 @@ export default function SettingsScreen() {
     finally { warningSaveLock.current = false; setSavingWarnings(false); }
   }
 
+  async function toggleAgentTool() {
+    if (agentTools === null || agentToolSaveLock.current || busy) return;
+    agentToolSaveLock.current = true;
+    setSavingAgentTool(true);
+    setError("");
+    setNotice("");
+    try {
+      await useSettingsState.getState().saveAgentTool("predict_housing_price", !agentTools.predict_housing_price);
+      setNotice("Agent tool setting saved.");
+    } catch (e) { setError(messageOf(e)); }
+    finally { agentToolSaveLock.current = false; setSavingAgentTool(false); }
+  }
+
   return <Screen><ScrollView keyboardShouldPersistTaps="handled" contentContainerStyle={styles.page}>
     <View style={styles.card}>
       <Text style={styles.label}>Prediction service</Text>
@@ -138,6 +156,17 @@ export default function SettingsScreen() {
       </Pressable>}
       <Text style={styles.subtitle}>Dismiss a warning or change this setting to hide or show warning banners in all chats and Settings. Response warning icons remain visible.</Text>
       {guardrails === false && showWarnings && <GuardrailsWarning onDismiss={() => setWarningPreference(false)} disabled={savingWarnings || busy} />}
+    </View>
+    <View style={styles.card}>
+      <Text style={styles.label}>Agent tools</Text>
+      {agentTools === null ? <Text style={styles.subtitle}>Agent tool settings are loading or unavailable.</Text> :
+      <Pressable accessibilityRole="checkbox" accessibilityLabel="Housing price prediction tool" accessibilityState={{ checked: agentTools.predict_housing_price, disabled: savingAgentTool || busy }} disabled={savingAgentTool || busy} onPress={toggleAgentTool} style={[styles.row, { alignItems: "center" }, (savingAgentTool || busy) && { opacity: 0.5 }]}>
+        <View style={{ width: 22, height: 22, borderWidth: 1, borderColor: colors.accent, borderRadius: 4, alignItems: "center", justifyContent: "center", backgroundColor: agentTools.predict_housing_price ? colors.accent : colors.white }}>
+          {agentTools.predict_housing_price && <Text style={{ color: colors.white, fontWeight: "700" }}>✓</Text>}
+        </View>
+        <Text style={styles.label}>Housing price prediction</Text>
+      </Pressable>}
+      <Text style={styles.subtitle}>Each tool can be controlled independently. Disabled tools are unavailable to agent chats; ordinary chat remains available. Changes are saved immediately.</Text>
     </View>
     <View style={styles.card}>
       <Text style={styles.label}>On-device model</Text>

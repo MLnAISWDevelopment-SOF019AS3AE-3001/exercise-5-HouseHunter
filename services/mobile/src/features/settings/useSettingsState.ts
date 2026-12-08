@@ -1,11 +1,13 @@
 import { create } from "zustand";
 import {
-  loadGuardrailsWarnings, loadResponseGuardrails, loadSettings,
-  saveGuardrailsWarnings, saveResponseGuardrails, saveSettings,
+  loadAgentTools, loadGuardrailsWarnings, loadResponseGuardrails, loadSettings,
+  saveAgentTool, saveGuardrailsWarnings, saveResponseGuardrails, saveSettings,
 } from "./SettingsStore";
-import type { Settings } from "./SettingsStore";
+import type { AgentTool, AgentToolPreferences, Settings } from "./SettingsStore";
 
 type Dependencies = {
+  loadAgentTools: typeof loadAgentTools;
+  saveAgentTool: typeof saveAgentTool;
   loadSettings: typeof loadSettings;
   saveSettings: typeof saveSettings;
   loadGuardrails: typeof loadResponseGuardrails;
@@ -15,9 +17,12 @@ type Dependencies = {
 };
 
 type State = {
+  agentTools: AgentToolPreferences | null;
   settings: Settings | null;
   guardrails: boolean | null;
   showWarnings: boolean | null;
+  loadAgentTools: () => Promise<AgentToolPreferences>;
+  saveAgentTool: (tool: AgentTool, enabled: boolean) => Promise<void>;
   loadSettings: () => Promise<Settings>;
   saveSettings: (value: Settings) => Promise<Settings>;
   loadGuardrails: () => Promise<boolean>;
@@ -36,13 +41,30 @@ function queue() {
 }
 
 export function createSettingsState(deps: Dependencies) {
+  const agentToolsQueue = queue();
   const settingsQueue = queue();
   const guardrailsQueue = queue();
   const warningsQueue = queue();
-  return create<State>((set) => ({
+  return create<State>((set, get) => ({
+    agentTools: null,
     settings: null,
     guardrails: null,
     showWarnings: null,
+    loadAgentTools: () => agentToolsQueue(async () => {
+      try {
+        const agentTools = await deps.loadAgentTools();
+        set({ agentTools });
+        return agentTools;
+      } catch (error) {
+        set({ agentTools: null });
+        throw error;
+      }
+    }),
+    saveAgentTool: (tool, enabled) => agentToolsQueue(async () => {
+      const current = get().agentTools ?? await deps.loadAgentTools();
+      await deps.saveAgentTool(tool, enabled);
+      set({ agentTools: { ...current, [tool]: enabled } });
+    }),
     loadSettings: () => settingsQueue(async () => {
       const settings = await deps.loadSettings();
       set({ settings });
@@ -85,6 +107,7 @@ export function createSettingsState(deps: Dependencies) {
 }
 
 export const useSettingsState = createSettingsState({
+  loadAgentTools, saveAgentTool,
   loadSettings, saveSettings,
   loadGuardrails: loadResponseGuardrails, saveGuardrails: saveResponseGuardrails,
   loadWarnings: loadGuardrailsWarnings, saveWarnings: saveGuardrailsWarnings,

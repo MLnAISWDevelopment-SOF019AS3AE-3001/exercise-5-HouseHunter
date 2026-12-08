@@ -26,6 +26,7 @@ function dependencies(context: Context, overrides: Partial<Dependencies> = {}): 
   return {
     findModel: async () => "file:///model",
     initialize: async () => context,
+    loadAgentTools: async () => ({ predict_housing_price: true }),
     loadSettings: async () => settings,
     loadGuardrails: async () => false,
     predict: async () => { throw new Error("unexpected prediction"); },
@@ -219,6 +220,47 @@ test("adds a follow-up system prompt and withholds tools for ungrounded inputs",
       { role: "assistant", content: "Please provide the year, postal code, and housing type." },
     ],
   });
+  await session.release();
+});
+
+test("keeps ordinary chat available and omits the prediction tool when disabled", async () => {
+  let configuredTools: unknown = "unset";
+  const instance = context(async (params) => {
+    configuredTools = params.tools;
+    return { ...result, content: "Hello there." };
+  });
+  const session = new ChatSession(dependencies(instance, {
+    loadAgentTools: async () => ({ predict_housing_price: false }),
+    loadGuardrails: async () => false,
+  }));
+  await session.send("Hello");
+  expect(configuredTools).toBeUndefined();
+  expect(session.getSnapshot()).toMatchObject({
+    busy: false, error: "",
+    messages: [{ role: "user", content: "Hello" }, { role: "assistant", content: "Hello there." }],
+  });
+  await session.release();
+});
+
+test("does not execute a disabled prediction tool if the model requests it anyway", async () => {
+  const input = { Vuosi: 2025, Postinumero: "00100", Talotyyppi: "Kerrostalo yksiöt" };
+  let predictionRan = false;
+  let configuredTools: unknown = "unset";
+  const instance = context(async (params) => {
+    configuredTools = params.tools;
+    return {
+      ...result,
+      tool_calls: [{ type: "function", function: { name: "predict_housing_price", arguments: JSON.stringify(input) } }],
+    };
+  });
+  const session = new ChatSession(dependencies(instance, {
+    loadAgentTools: async () => ({ predict_housing_price: false }),
+    predict: async () => { predictionRan = true; throw new Error("unexpected prediction"); },
+  }));
+  await session.send("2025 00100 Kerrostalo yksiöt");
+  expect(configuredTools).toBeUndefined();
+  expect(predictionRan).toBe(false);
+  expect(session.getSnapshot().error).toContain("turned off in Settings");
   await session.release();
 });
 

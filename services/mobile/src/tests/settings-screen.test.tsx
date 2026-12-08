@@ -4,6 +4,8 @@ import { act, create, ReactTestRenderer } from "react-test-renderer";
 
 let saved = { apiUrl: "https://housing.example", courseKey: "synthetic-key", reasoningMaxLines: 5 };
 let rejectSave = false;
+let savedAgentTools = { predict_housing_price: true };
+let rejectAgentToolSave = false;
 mock.module("react-native", () => ({
   ActivityIndicator: "ActivityIndicator", Pressable: "Pressable", ScrollView: "ScrollView",
   Text: "Text", TextInput: "TextInput", View: "View",
@@ -15,6 +17,11 @@ mock.module("../features/model/ModelStore", () => ({
   getModelPath: async () => null, downloadModel: async () => {}, deleteModel: async () => {},
 }));
 mock.module("../features/settings/SettingsStore", () => ({
+  loadAgentTools: async () => savedAgentTools,
+  saveAgentTool: async (_tool: "predict_housing_price", enabled: boolean) => {
+    if (rejectAgentToolSave) throw new Error("tool preference save failed");
+    savedAgentTools = { predict_housing_price: enabled };
+  },
   loadSettings: async () => saved,
   saveSettings: async (value: typeof saved) => {
     if (rejectSave) throw new Error("save failed");
@@ -52,4 +59,15 @@ test("keeps edits local until saved and retains saved state when saving fails", 
   rejectSave = false;
   await act(async () => { save()?.props.onPress(); });
   expect(useSettingsState.getState().settings?.reasoningMaxLines).toBe(8);
+});
+
+test("saves the housing price prediction tool preference immediately", async () => {
+  await act(async () => { renderer = create(<SettingsScreen />); });
+  if (!renderer) throw new Error("Screen did not render.");
+  const screen = renderer;
+  const toolToggle = screen.root.findByProps({ accessibilityLabel: "Housing price prediction tool" });
+  expect(toolToggle.props.accessibilityState.checked).toBe(true);
+  await act(async () => { toolToggle.props.onPress(); });
+  expect(savedAgentTools.predict_housing_price).toBe(false);
+  expect(useSettingsState.getState().agentTools).toEqual({ predict_housing_price: false });
 });

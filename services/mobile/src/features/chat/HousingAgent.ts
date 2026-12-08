@@ -43,6 +43,7 @@ export default class HousingAgent {
     onText: (text: string) => void,
     guardrails = true,
     onReasoning: (reasoning: string) => void = () => {},
+    allowPredictionTool = true,
   ): Promise<string> {
     if (signal.aborted) throw new Error("Chat cancelled.");
     let reasoning = "";
@@ -88,6 +89,9 @@ export default class HousingAgent {
       onReasoning(result.reasoning_content);
     }
     const calls = result.tool_calls ?? [];
+    if (!allowPredictionTool && calls.length) {
+      throw new Error("The housing price prediction tool is turned off in Settings.");
+    }
     if (!calls.length) {
       if (!guardrails) {
         if (!result.content?.trim()) throw new Error("The model returned an empty response. Please try again.");

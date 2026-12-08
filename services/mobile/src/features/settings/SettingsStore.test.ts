@@ -10,7 +10,11 @@ mock.module("expo-secure-store", () => ({
   },
 }));
 
-const { loadGuardrailsWarnings, loadResponseGuardrails, loadSettings, saveGuardrailsWarnings, saveResponseGuardrails, saveSettings, default: SettingsStore } = await import("./SettingsStore");
+const {
+  loadAgentTools, loadGuardrailsWarnings, loadResponseGuardrails, loadSettings,
+  saveAgentTool, saveGuardrailsWarnings, saveResponseGuardrails, saveSettings,
+  default: SettingsStore,
+} = await import("./SettingsStore");
 
 beforeEach(() => {
   failWrite = false;
@@ -78,4 +82,25 @@ test("a failed warning preference save surfaces the error without changing the s
   failWrite = true;
   await expect(saveGuardrailsWarnings(false)).rejects.toThrow("Secure storage unavailable.");
   expect(await loadGuardrailsWarnings()).toBe(true);
+});
+
+test("agent tool preferences default to enabled and persist independently of other settings", async () => {
+  expect(await loadAgentTools()).toEqual({ predict_housing_price: true });
+  await saveAgentTool("predict_housing_price", false);
+  expect(await loadAgentTools()).toEqual({ predict_housing_price: false });
+  await saveSettings(await loadSettings());
+  expect(await loadAgentTools()).toEqual({ predict_housing_price: false });
+  await saveAgentTool("predict_housing_price", true);
+  expect(await loadAgentTools()).toEqual({ predict_housing_price: true });
+});
+
+test("rejects an invalid saved agent tool setting", async () => {
+  stored.set("househunter.agentTool.predict_housing_price", "invalid");
+  await expect(loadAgentTools()).rejects.toThrow("agent tool");
+});
+
+test("a failed agent tool preference save surfaces the error without changing the saved value", async () => {
+  failWrite = true;
+  await expect(saveAgentTool("predict_housing_price", false)).rejects.toThrow("Secure storage unavailable.");
+  expect(await loadAgentTools()).toEqual({ predict_housing_price: true });
 });

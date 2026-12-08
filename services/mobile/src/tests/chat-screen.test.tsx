@@ -22,6 +22,8 @@ mock.module("react-native-enriched-markdown", () => ({ EnrichedMarkdownText: "En
 mock.module("expo-router", () => ({ useFocusEffect: (effect: () => () => void) => useEffect(effect, [effect]) }));
 mock.module("../features/model/ModelStore", () => ({ getModelPath: async () => "file:///model" }));
 mock.module("../features/settings/SettingsStore", () => ({
+  loadAgentTools: async () => ({ predict_housing_price: true }),
+  saveAgentTool: async () => {},
   loadSettings: async () => ({ apiUrl: "https://housing.example", courseKey: "synthetic-key", reasoningMaxLines: 5 }),
   saveSettings: async (value: { apiUrl: string; courseKey: string; reasoningMaxLines: number }) => value,
   loadResponseGuardrails: async () => false,

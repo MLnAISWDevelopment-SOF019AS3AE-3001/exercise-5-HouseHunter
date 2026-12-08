@@ -87,6 +87,7 @@ export default function Chat() {
   const [session] = useState(() => new ChatSession({
     findModel: getModelPath,
     initialize: (path) => initLlama({ model: path, n_ctx: 4096, n_gpu_layers: 99 }),
+    loadAgentTools: () => useSettingsState.getState().loadAgentTools(),
     loadSettings: () => useSettingsState.getState().loadSettings(),
     loadGuardrails: () => useSettingsState.getState().loadGuardrails(),
     predict,
