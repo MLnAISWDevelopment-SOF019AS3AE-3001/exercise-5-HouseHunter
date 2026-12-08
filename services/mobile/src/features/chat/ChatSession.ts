@@ -1,5 +1,6 @@
 import type { LlamaContext } from "llama.rn";
-import { agentTurn, instructions, predictionTool, unguardedInstructions } from "./HousingAgent";
+import HousingAgent, { instructions, postalLookupTool, predictionTool, unguardedInstructions } from "./HousingAgent";
+import type { lookupPostalCodes } from "./PostalLookupClient";
 import type { ChatMessage, CompletionOptions } from "./HousingAgent";
 import { streamFollowup } from "./FollowupStreamer";
 import { releaseContext, stopCompletion } from "../model/LlamaLifecycle";
@@ -25,9 +26,11 @@ type Dependencies = {
   loadSettings: typeof loadSettings;
   loadGuardrails: typeof loadResponseGuardrails;
   predict: typeof predict;
+  lookupPostalCodes: typeof lookupPostalCodes;
 };
 
 export default class ChatSession {
+  private readonly agent = new HousingAgent();
   private context: Context | null = null;
   private cleanup: Promise<void> = Promise.resolve();
   private initializing: Promise<void> | null = null;
@@ -98,7 +101,7 @@ export default class ChatSession {
       let reasoning = "";
       const allowPredictionTool = agentTools.predict_housing_price;
       const systemInstructions = guardrails ? instructions : unguardedInstructions;
-      const answer = await agentTurn(messages, (history, onContent, onReasoning, options?: CompletionOptions) => instance.completion({
+      const answer = await this.agent.turn(messages, (history, onContent, onReasoning, options?: CompletionOptions) => instance.completion({
         messages: [
           {
             role: "system",
@@ -109,7 +112,7 @@ export default class ChatSession {
           ...(options?.systemPrompt ? [{ role: "system" as const, content: options.systemPrompt }] : []),
           ...history.map(({ role, content }) => ({ role, content })),
         ],
-        ...(options?.allowTools === false || !allowPredictionTool ? {} : { tools: [predictionTool], tool_choice: "auto" }),
+        ...(options?.allowTools === false || !allowPredictionTool ? {} : { tools: [predictionTool, postalLookupTool], tool_choice: "auto" }),
         jinja: true,
         enable_thinking: true,
         reasoning_format: "auto",
@@ -129,7 +132,7 @@ export default class ChatSession {
       (draftReasoning) => {
         reasoning = draftReasoning;
         if (isCurrent() && !controller.signal.aborted) this.update({ draftReasoning });
-      }, allowPredictionTool);
+      }, allowPredictionTool, (area) => this.deps.lookupPostalCodes({ url: settings.mcpUrl ?? "", courseKey: settings.courseKey }, area, controller.signal));
       if (isCurrent() && !controller.signal.aborted) {
         this.update({ messages: [...messages, { role: "assistant", content: answer, guardrailsOff: !guardrails, reasoning }] });
       }

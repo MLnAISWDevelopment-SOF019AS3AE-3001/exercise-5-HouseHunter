@@ -1,6 +1,9 @@
 # Deploy the Exercise 5 application
 
-The MCP pod calls the FastAPI server at `http://exercise-5-fastapi:8000`. The course key is stored in `exercise-5-access`. The Aitta token is stored in `exercise-5-aitta`.
+The MCP pod calls the FastAPI server at `http://exercise-5-fastapi:8000`.
+The mobile postal route exposes only the MCP service's authenticated lookup
+endpoint; the MCP protocol and other tools remain internal. The course key is
+stored in `exercise-5-access`. The Aitta token is stored in `exercise-5-aitta`.
 
 ```bash
 oc project <your-project>
@@ -39,4 +42,19 @@ oc start-build exercise-5-agent --from-dir=. --follow
 ```text
 web https://<host>
 ```
+
+## Postal lookup API
+
+`POST /postal-codes/lookup` accepts `{"area":"Punavuori"}` and returns
+`{"matches":[{"postal_code":"00120","label":"00120  Punavuori - Bulevardi (Helsinki)"}, ...]}`.
+Matching is case-insensitive substring search over the shipped area names;
+postal codes remain strings, and no matches returns an empty list. Blank
+queries are rejected. Set `X-Course-Key` when `COURSE_KEY` is configured.
+
+The mobile app calls `POST /mobile/postal-codes/lookup` on the MCP postal
+route with the same body and response shape. That endpoint requires a
+configured course key and the `X-Course-Key` header, and dispatches only the
+MCP lookup tool. It reports an error if FastAPI or the source mapping is
+unavailable. Obtain its hostname with `oc get route exercise-5-mcp-postal`
+and configure its HTTPS origin as the MCP lookup base URL in mobile Settings.
 

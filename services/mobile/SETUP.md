@@ -2,7 +2,8 @@
 
 The iOS-first Expo development build provides a guided price estimate and a
 local chat agent. Chat inference runs on the device; both paths call the
-existing FastAPI `/predict` endpoint over HTTPS. This app does not use MCP.
+existing FastAPI `/predict` endpoint over HTTPS. Chat also uses the protected
+postal lookup endpoint on the MCP service, which calls FastAPI.
 Android is not validated yet.
 
 ## Run on iOS
@@ -42,7 +43,8 @@ shows assistant messages as plain text and displays a rebuild warning.
 
 1. In Settings, enter the HTTPS **base URL** of a trusted deployed prediction
    service, without `/predict`, and the course key. Save the settings. The key
-   is stored in iOS Keychain, not in the app bundle. A shared key is accessible
+   is stored in iOS Keychain, not in the app bundle. For area lookup, also
+   enter the HTTPS base URL of the trusted MCP postal route. A shared key is accessible
    to an authorized app user and is not per-user authentication. The server
    must have `COURSE_KEY` configured to enforce its key check.
 2. The guided form works without an LLM download. Enter a year, five-digit
@@ -59,9 +61,15 @@ shows assistant messages as plain text and displays a rebuild warning.
    replaces the old model; use Remove to reclaim its storage. The file's size
    is checked, but its contents are not cryptographically verified, so configure
    a trusted source.
-5. In chat, provide the year, postal code and exact displayed Finnish housing
-   type. Response guardrails are on by default: system prompts guide responses,
-   and a prediction is requested only when all three inputs are explicit. If
+5. In chat, provide the year, postal code or Helsinki area name, and exact
+   displayed Finnish housing type. Area lookup searches the shipped Helsinki
+   labels case-insensitively and returns all substring matches. A single
+   match can supply the postal code; if several match, select a code from
+   the displayed choices. No match means no code is inferred. Lookup requires
+   the online service and the housing prediction tool to be enabled in
+   Settings. Response guardrails are on by default: system prompts guide responses,
+   and a prediction is requested only when its inputs are explicit or the
+   postal code is backed by a unique lookup result. If
    an attempted tool call uses missing or unconfirmed inputs, the local agent
    asks a follow-up instead of requesting a prediction. These prompts are soft
    instructions, not output filters; model-generated follow-ups may still

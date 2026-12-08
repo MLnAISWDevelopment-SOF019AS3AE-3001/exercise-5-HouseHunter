@@ -132,6 +132,8 @@ export default function SettingsScreen() {
       <Text style={styles.label}>Prediction service</Text>
       <Text style={styles.subtitle}>Use the HTTPS base URL of your trusted deployed FastAPI service. The shared course key is stored in iOS Keychain.</Text>
       <Field label="API base URL" autoCapitalize="none" autoCorrect={false} keyboardType="url" value={settings.apiUrl} onChangeText={(apiUrl) => setSettings({ ...settings, apiUrl })} placeholder="https://example.com" editable={!busy} />
+      <Field label="MCP lookup base URL" autoCapitalize="none" autoCorrect={false} keyboardType="url" value={settings.mcpUrl ?? ""} onChangeText={(mcpUrl) => setSettings({ ...settings, mcpUrl })} placeholder="https://mcp.example.com" editable={!busy} />
+      <Text style={styles.subtitle}>Required for area-name postal lookups in chat; use the trusted MCP postal route base URL.</Text>
       <Field label="Course key" autoCapitalize="none" autoCorrect={false} secureTextEntry value={settings.courseKey} onChangeText={(courseKey) => setSettings({ ...settings, courseKey })} editable={!busy} />
     </View>
     <View style={styles.card}>

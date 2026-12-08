@@ -48,6 +48,7 @@ test("keeps edits local until saved and retains saved state when saving fails", 
   if (!renderer) throw new Error("Screen did not render.");
   const screen = renderer;
   await act(async () => { screen.root.findByProps({ accessibilityLabel: "Reasoning maximum lines" }).props.onChangeText("8"); });
+  await act(async () => { screen.root.findByProps({ accessibilityLabel: "MCP lookup base URL" }).props.onChangeText("https://mcp.example"); });
   expect(useSettingsState.getState().settings?.reasoningMaxLines).toBe(5);
   const save = () => screen.root.findAllByProps({ accessibilityRole: "button" })
     .find((button) => button.findAllByType(Text).some((node) => node.children.join("") === "Save settings"));
@@ -59,6 +60,7 @@ test("keeps edits local until saved and retains saved state when saving fails", 
   rejectSave = false;
   await act(async () => { save()?.props.onPress(); });
   expect(useSettingsState.getState().settings?.reasoningMaxLines).toBe(8);
+  expect(useSettingsState.getState().settings?.mcpUrl).toBe("https://mcp.example");
 });
 
 test("saves the housing price prediction tool preference immediately", async () => {

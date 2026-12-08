@@ -14,14 +14,16 @@ silently accept tool arguments that the user did not explicitly supply.
 
 ## How
 
-`ChatSession` calls the `agentTurn` delegate with conversation messages,
+`ChatSession` calls its `HousingAgent` instance with conversation messages,
 completion and prediction functions, an abort signal, a follow-up streamer,
 and text/reasoning callbacks. `turn` passes the last 12 messages to the
 model. With guardrails on and no tool call, it requests a response from an
 allowed choice list; with guardrails off, it returns nonempty model text.
-For a tool call, it accepts exactly one supported action, validates its JSON
-arguments, checks the values against user messages, and formats the actual
-prediction. Invalid, interrupted, truncated, and cancelled turns reject.
+For a tool call, it accepts exactly one supported action and validates its JSON
+arguments against user messages. A postal lookup returns real matching labels:
+a unique result can supply a prediction code, while multiple matches require
+the user to select one. The agent formats the actual prediction. Invalid,
+interrupted, truncated, and cancelled turns reject.
 Reasoning remains unverified in either mode.
 
 ```mermaid

@@ -1,7 +1,7 @@
 import * as SecureStore from "expo-secure-store";
 import { validateUrl } from "../prediction/PredictionValidator";
 
-export type Settings = { apiUrl: string; courseKey: string; reasoningMaxLines: number };
+export type Settings = { apiUrl: string; courseKey: string; reasoningMaxLines: number; mcpUrl?: string };
 export type AgentTool = "predict_housing_price";
 export type AgentToolPreferences = Record<AgentTool, boolean>;
 const KEY = "househunter.settings";
@@ -31,12 +31,15 @@ export default class SettingsStore {
     if (typeof value.apiUrl !== "string" || typeof value.courseKey !== "string") {
       throw new Error("Saved settings are invalid.");
     }
+    if (value.mcpUrl !== undefined && typeof value.mcpUrl !== "string") {
+      throw new Error("Saved MCP URL is invalid.");
+    }
     const savedReasoningMaxLines = value.reasoningMaxLines;
     const reasoningMaxLines = savedReasoningMaxLines === undefined ? DEFAULT_REASONING_MAX_LINES : savedReasoningMaxLines;
     if (typeof reasoningMaxLines !== "number" || !Number.isInteger(reasoningMaxLines) || reasoningMaxLines < MIN_REASONING_MAX_LINES || reasoningMaxLines > MAX_REASONING_MAX_LINES) {
       throw new Error("Saved reasoning height setting is invalid.");
     }
-    return { apiUrl: value.apiUrl, courseKey: value.courseKey, reasoningMaxLines };
+    return { apiUrl: value.apiUrl, courseKey: value.courseKey, reasoningMaxLines, ...(value.mcpUrl ? { mcpUrl: value.mcpUrl } : {}) };
   }
 
   async saveSettings(settings: Settings): Promise<Settings> {
@@ -45,7 +48,8 @@ export default class SettingsStore {
     if (!Number.isInteger(settings.reasoningMaxLines) || settings.reasoningMaxLines < MIN_REASONING_MAX_LINES || settings.reasoningMaxLines > MAX_REASONING_MAX_LINES) {
       throw new Error("Reasoning height must be between 1 and 10 lines.");
     }
-    const value = { apiUrl, courseKey: settings.courseKey.trim(), reasoningMaxLines: settings.reasoningMaxLines };
+    const mcpUrl = settings.mcpUrl?.trim() ? this.validate(settings.mcpUrl) : undefined;
+    const value = { apiUrl, courseKey: settings.courseKey.trim(), reasoningMaxLines: settings.reasoningMaxLines, ...(mcpUrl ? { mcpUrl } : {}) };
     await this.storage.setItemAsync(KEY, JSON.stringify(value));
     return value;
   }

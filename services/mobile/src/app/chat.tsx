@@ -4,6 +4,7 @@ import { useCallback, useEffect, useRef, useState, useSyncExternalStore } from "
 import { ActivityIndicator, Alert, KeyboardAvoidingView, Linking, Platform, Pressable, ScrollView, ScrollViewInstance, StyleSheet, Text, TextInput, TurboModuleRegistry, useWindowDimensions, View } from "react-native";
 import { EnrichedMarkdownText, MarkdownStyle } from "react-native-enriched-markdown";
 import ChatSession from "../features/chat/ChatSession";
+import { lookupPostalCodes } from "../features/chat/PostalLookupClient";
 import MarkdownLinkOpener from "../shared/MarkdownLinkOpener";
 import { getModelPath } from "../features/model/ModelStore";
 import { useSettingsState } from "../features/settings/useSettingsState";
@@ -91,6 +92,7 @@ export default function Chat() {
     loadSettings: () => useSettingsState.getState().loadSettings(),
     loadGuardrails: () => useSettingsState.getState().loadGuardrails(),
     predict,
+    lookupPostalCodes,
   }));
   const { messages, busy, error, draft, draftReasoning, draftGuardrails } = useSyncExternalStore(session.subscribe, session.getSnapshot);
   const guardrails = useSettingsState((state) => state.guardrails);

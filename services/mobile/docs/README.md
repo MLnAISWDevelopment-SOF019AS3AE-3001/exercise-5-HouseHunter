@@ -35,6 +35,7 @@ classDiagram
   class SettingsWorkflow
   class ChatSession
   class HousingAgent
+  class PostalLookupClient
   class FollowupStreamer
   class LlamaLifecycle
   class PredictionValidator
@@ -57,6 +58,7 @@ classDiagram
   ChatSession ..> HousingAgent : runs turn
   ChatSession ..> FollowupStreamer : streams choices
   ChatSession ..> PredictionClient : requests via dependency
+  ChatSession ..> PostalLookupClient : requests via dependency
   ChatSession ..> LlamaLifecycle : stops and releases
   HousingAgent ..> PredictionValidator : checks tool input
   HousingAgent ..> PredictionFormatter : formats result
@@ -83,6 +85,7 @@ representative sequence.
 **Chat and inference**
 
 - [HousingAgent](classes/HousingAgent.md)
+- [PostalLookupClient](classes/PostalLookupClient.md)
 - [FollowupStreamer](classes/FollowupStreamer.md)
 - [ChatSession](classes/ChatSession.md)
 - [LlamaLifecycle](classes/LlamaLifecycle.md)

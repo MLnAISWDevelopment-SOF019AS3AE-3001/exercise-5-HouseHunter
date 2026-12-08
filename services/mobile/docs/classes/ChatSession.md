@@ -14,8 +14,9 @@ safe cleanup, separate from screen rendering.
 
 ## How
 
-The [chat screen](../../src/app/chat.tsx) injects model, settings, and prediction
-dependencies and subscribes to snapshots with `useSyncExternalStore`. It calls
+The [chat screen](../../src/app/chat.tsx) injects model, settings, prediction,
+and postal lookup dependencies and subscribes to snapshots with
+`useSyncExternalStore`. It calls
 `send(text)`, `cancel()`, and `release()` on cleanup. The session serializes
 turns, loads a settings and guardrails snapshot for each turn, retains user
 messages on errors, and publishes partial text and reasoning as available.
@@ -54,4 +55,5 @@ sequenceDiagram
 - [HousingAgent](HousingAgent.md) — processes each chat turn.
 - [FollowupStreamer](FollowupStreamer.md) — streams guarded follow-ups.
 - [PredictionClient](PredictionClient.md) — requests estimates.
+- [PostalLookupClient](PostalLookupClient.md) — requests MCP-backed postal lookups.
 - [LlamaLifecycle](LlamaLifecycle.md) — stops and releases the context.

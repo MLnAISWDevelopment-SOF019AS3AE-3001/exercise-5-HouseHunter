@@ -14,7 +14,7 @@ const result = {
   truncated: false, stopped_eos: false, stopped_word: "", stopped_limit: 0, stopping_word: "",
   context_full: false, interrupted: false, tokens_cached: 0, timings: timing,
 };
-const settings = { apiUrl: "https://housing.example", courseKey: "synthetic-key", reasoningMaxLines: 5 };
+const settings = { apiUrl: "https://housing.example", mcpUrl: "https://mcp.example", courseKey: "synthetic-key", reasoningMaxLines: 5 };
 
 function deferred<T>() {
   let resolve!: (value: T) => void;
@@ -30,6 +30,7 @@ function dependencies(context: Context, overrides: Partial<Dependencies> = {}): 
     loadSettings: async () => settings,
     loadGuardrails: async () => false,
     predict: async () => { throw new Error("unexpected prediction"); },
+    lookupPostalCodes: async () => { throw new Error("unexpected lookup"); },
     ...overrides,
   };
 }
@@ -297,6 +298,29 @@ test("keeps busy while waiting for a verified prediction and loads configuration
   await session.send("2025 00100 Kerrostalo yksiöt");
   expect(session.getSnapshot().messages[3]).toMatchObject({ guardrailsOff: true });
   expect(connections).toEqual(["https://first.example", "https://second.example"]);
+  await session.release();
+});
+
+test("passes the postal tool and calls the MCP service for an area", async () => {
+  let completions = 0;
+  const instance = context(async (params) => {
+    completions++;
+    expect(JSON.stringify(params.tools)).toContain("lookup_postal_codes");
+    if (completions === 1) return {
+      ...result,
+      tool_calls: [{ type: "function", function: { name: "lookup_postal_codes", arguments: JSON.stringify({ area: "Kallio" }) } }],
+    };
+    return { ...result, tool_calls: [] };
+  });
+  const session = new ChatSession(dependencies(instance, {
+    lookupPostalCodes: async (connection, area) => {
+      expect(connection).toEqual({ url: settings.mcpUrl, courseKey: settings.courseKey });
+      expect(area).toBe("Kallio");
+      return [{ postal_code: "00530", label: "00530  Kallio (Helsinki)" }];
+    },
+  }));
+  await session.send("Find Kallio");
+  expect(session.getSnapshot().messages[1].content).toContain("00530");
   await session.release();
 });
 

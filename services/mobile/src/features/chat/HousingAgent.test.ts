@@ -1,5 +1,8 @@
 import { describe, expect, test } from "bun:test";
-import HousingAgent, { agentTurn, ChatMessage, StreamFollowup } from "./HousingAgent";
+import HousingAgent, { ChatMessage, StreamFollowup } from "./HousingAgent";
+
+const agent = new HousingAgent();
+const agentTurn = agent.turn.bind(agent);
 
 const messages: ChatMessage[] = [{ role: "user", content: "2025, 00100, Kerrostalo yksiöt" }];
 const input = { Vuosi: 2025, Postinumero: "00100", Talotyyppi: "Kerrostalo yksiöt" } as const;
@@ -12,8 +15,94 @@ const followup: StreamFollowup = async (_messages, choices, onText) => {
   return choices[0];
 };
 const ignoreText = () => {};
+const lookupCall = (area: string) => ({
+  interrupted: false, truncated: false,
+  tool_calls: [{ function: { name: "lookup_postal_codes", arguments: JSON.stringify({ area }) } }],
+});
 
 describe("local agent tool", () => {
+  test("uses a unique verified area lookup for a prediction", async () => {
+    const agent = new HousingAgent();
+    const request: ChatMessage[] = [{ role: "user", content: "2025 Jätkäsaari Kerrostalo yksiöt" }];
+    let completions = 0;
+    const answer = await agent.turn(request, async (_history, _content, _reasoning, options) => {
+      completions++;
+      if (completions === 1) return lookupCall("Jätkäsaari");
+      expect(options?.systemPrompt).toContain("00220");
+      return call(JSON.stringify({ ...input, Postinumero: "00220" }));
+    }, async (received) => ({ ...received, predicted_price_eur_m2: 8123, unit: "EUR/m2" }),
+    new AbortController().signal, followup, ignoreText, true, ignoreText, true,
+    async () => [{ postal_code: "00220", label: "00220  Jätkäsaari (Helsinki)" }]);
+    expect(answer).toContain("8,123 EUR/m²");
+  });
+
+  test("requires a selection after ambiguous matches, even if a code appeared earlier", async () => {
+    const agent = new HousingAgent();
+    const matches = [
+      { postal_code: "00120", label: "00120  Punavuori - Bulevardi (Helsinki)" },
+      { postal_code: "00150", label: "00150  Punavuori - Eira (Helsinki)" },
+    ];
+    const initial: ChatMessage[] = [{ role: "user", content: "2025 Punavuori 00120 Kerrostalo yksiöt" }];
+    const noPrediction = async () => { throw new Error("prediction must not run"); };
+    const answer = await agent.turn(initial, async () => lookupCall("Punavuori"), noPrediction,
+      new AbortController().signal, followup, ignoreText, true, ignoreText, true, async () => matches);
+    expect(answer).toContain(matches[0].label);
+    expect(answer).toContain(matches[1].label);
+    const pending: ChatMessage[] = [...initial, { role: "assistant", content: answer }, { role: "user", content: "Please estimate" }];
+    const unselected = await agent.turn(pending, async (_history, _content, _reasoning, options) => options?.allowTools === false
+      ? { tool_calls: [], interrupted: false, truncated: false, content: "Please select a postal code." }
+      : call(JSON.stringify({ ...input, Postinumero: "00120" })), noPrediction,
+    new AbortController().signal, followup, ignoreText);
+    expect(unselected).toContain("select a postal code");
+    const selected: ChatMessage[] = [...initial, { role: "assistant", content: answer }, { role: "user", content: "00150" }];
+    const prediction = await agent.turn(selected, async () => call(JSON.stringify({ ...input, Postinumero: "00150" })),
+      async (received) => ({ ...received, predicted_price_eur_m2: 8123, unit: "EUR/m2" }),
+      new AbortController().signal, followup, ignoreText);
+    expect(prediction).toContain("8,123 EUR/m²");
+  });
+
+  test("does not reuse a unique lookup for a later unrelated area", async () => {
+    const agent = new HousingAgent();
+    const initial: ChatMessage[] = [{ role: "user", content: "Kallio" }];
+    const noPrediction = async () => { throw new Error("prediction must not run"); };
+    const found = await agent.turn(initial, async (_history, _content, _reasoning, options) => options?.systemPrompt
+      ? { tool_calls: [], interrupted: false, truncated: false }
+      : lookupCall("Kallio"), noPrediction, new AbortController().signal, followup, ignoreText, true, ignoreText, true,
+    async () => [{ postal_code: "00530", label: "00530  Kallio (Helsinki)" }]);
+    const changed: ChatMessage[] = [
+      ...initial, { role: "assistant", content: found },
+      { role: "user", content: "2025 Jätkäsaari Kerrostalo yksiöt" },
+    ];
+    const answer = await agent.turn(changed, async (_history, _content, _reasoning, options) => options?.allowTools === false
+      ? { tool_calls: [], interrupted: false, truncated: false, content: "Please confirm the postal code." }
+      : call(JSON.stringify({ ...input, Postinumero: "00530" })), noPrediction,
+    new AbortController().signal, followup, ignoreText);
+    expect(answer).toContain("confirm the postal code");
+    const details: ChatMessage[] = [
+      ...initial, { role: "assistant", content: found },
+      { role: "user", content: "2025 Kerrostalo yksiöt" },
+    ];
+    const prediction = await agent.turn(details, async () => call(JSON.stringify({ ...input, Postinumero: "00530" })),
+      async (received) => ({ ...received, predicted_price_eur_m2: 8123, unit: "EUR/m2" }),
+      new AbortController().signal, followup, ignoreText);
+    expect(prediction).toContain("8,123 EUR/m²");
+  });
+
+  test("reports no match and rejects an area not supplied by the user", async () => {
+    const agent = new HousingAgent();
+    const request: ChatMessage[] = [{ role: "user", content: "Find Nowhere" }];
+    const noPrediction = async () => { throw new Error("prediction must not run"); };
+    const answer = await agent.turn(request, async () => lookupCall("Nowhere"), noPrediction,
+      new AbortController().signal, followup, ignoreText, true, ignoreText, true, async () => []);
+    expect(answer).toBe("No postal codes found for Nowhere.");
+    let called = false;
+    await agent.turn(request, async (_history, _content, _reasoning, options) => options?.allowTools === false
+      ? { tool_calls: [], interrupted: false, truncated: false, content: "Please provide the area." }
+      : lookupCall("Kallio"), noPrediction, new AbortController().signal, followup, ignoreText, true, ignoreText, true,
+    async () => { called = true; return []; });
+    expect(called).toBe(false);
+  });
+
   test("returns the actual prediction for explicit inputs", async () => {
     const answer = await new HousingAgent().turn(messages, async () => call(JSON.stringify(input)), async (received) => {
       expect(received).toEqual(input);

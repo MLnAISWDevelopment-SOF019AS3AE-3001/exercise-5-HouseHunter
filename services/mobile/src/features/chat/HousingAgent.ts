@@ -1,4 +1,5 @@
 import { formatPrediction, housingTypes, PredictionInput, validateInput } from "../prediction";
+import type { PostalMatch } from "./PostalLookupClient";
 
 export type ChatMessage = { role: "user" | "assistant"; content: string };
 export type ToolCall = { function: { name: string; arguments: string } };
@@ -25,15 +26,32 @@ export const predictionTool = {
   },
 };
 
+export const postalLookupTool = {
+  type: "function",
+  function: {
+    name: "lookup_postal_codes",
+    description: "Find Helsinki postal codes for an area explicitly named by the user.",
+    parameters: {
+      type: "object",
+      properties: { area: { type: "string", description: "Area name explicitly supplied by the user." } },
+      required: ["area"],
+      additionalProperties: false,
+    },
+  },
+};
+
 export const instructions = `You are a Helsinki housing estimation assistant.
-Collect the year, five-digit postal code and housing type explicitly from the user.
+Collect the year, postal code or area, and housing type from the user.
+If an area is supplied without a code, call lookup_postal_codes with that area. Only use a postal code returned by the lookup; ask the user to select when multiple codes match.
 Supported housing types: Kerrostalo yksiöt, Kerrostalo kaksiot, Kerrostalo kolmiot+, Rivitalot yhteensä.
 Never infer missing inputs. If all three are known, call predict_housing_price with those exact values.
 Never invent a housing price. Other real-estate topics and mortgage calculations are unsupported.`;
 
-export const unguardedInstructions = "You are a Helsinki housing assistant. Use the housing price prediction tool when appropriate.";
+export const unguardedInstructions = "You are a Helsinki housing assistant. Use the postal lookup and housing price prediction tools when appropriate.";
 
 export default class HousingAgent {
+  private lookup: { area: string; matches: PostalMatch[]; messageCount: number } | null = null;
+
   async turn(
     messages: ChatMessage[],
     complete: Complete,
@@ -44,6 +62,7 @@ export default class HousingAgent {
     guardrails = true,
     onReasoning: (reasoning: string) => void = () => {},
     allowPredictionTool = true,
+    runLookup?: (area: string) => Promise<PostalMatch[]>,
   ): Promise<string> {
     if (signal.aborted) throw new Error("Chat cancelled.");
     let reasoning = "";
@@ -82,13 +101,13 @@ export default class HousingAgent {
       ];
       return streamFollowup(messages.slice(-12), choices, onText, signal);
     };
-    const result = await runCompletion();
+    let result = await runCompletion();
     if (signal.aborted || result.interrupted) throw new Error("Chat cancelled.");
     if (result.truncated) throw new Error("The model response was incomplete. Please try again.");
     if (result.reasoning_content !== undefined && result.reasoning_content !== reasoning) {
       onReasoning(result.reasoning_content);
     }
-    const calls = result.tool_calls ?? [];
+    let calls = result.tool_calls ?? [];
     if (!allowPredictionTool && calls.length) {
       throw new Error("The housing price prediction tool is turned off in Settings.");
     }
@@ -113,6 +132,37 @@ export default class HousingAgent {
         ];
       return streamFollowup(messages.slice(-12), choices, onText, signal);
     }
+    if (calls.length === 1 && calls[0].function.name === "lookup_postal_codes") {
+      if (!runLookup) throw new Error("Postal code lookup is unavailable.");
+      let raw: unknown;
+      try { raw = JSON.parse(calls[0].function.arguments); }
+      catch { throw new Error("The model returned an invalid area. Please try again."); }
+      if (!raw || typeof raw !== "object" || !("area" in raw) || typeof raw.area !== "string" || !raw.area.trim()) {
+        throw new Error("The model returned an invalid area. Please try again.");
+      }
+      const area = raw.area.trim();
+      const latestUser = [...messages].reverse().find((message) => message.role === "user")?.content ?? "";
+      if (!latestUser.toLocaleLowerCase().includes(area.toLocaleLowerCase())) {
+        return requestClarification(["area name"]);
+      }
+      this.lookup = null;
+      const matches = await runLookup(area);
+      if (signal.aborted) throw new Error("Chat cancelled.");
+      this.lookup = { area, matches, messageCount: messages.length };
+      if (!guardrails) onText("");
+      if (!matches.length) return `No postal codes found for ${area}.`;
+      if (matches.length > 1) {
+        return `Several postal codes match ${area}. Please choose one:\n${matches.map((match) => `- ${match.label}`).join("\n")}`;
+      }
+      const match = matches[0];
+      result = await runCompletion({
+        systemPrompt: `The postal code lookup for ${area} returned exactly one verified result: ${match.label}. Use ${match.postal_code} if the user requested a prediction and all other required details are explicit. Do not call the lookup again.`,
+      });
+      if (signal.aborted || result.interrupted) throw new Error("Chat cancelled.");
+      if (result.truncated) throw new Error("The model response was incomplete. Please try again.");
+      calls = result.tool_calls ?? [];
+      if (!calls.length) return `Postal code: ${match.label}.`;
+    }
     if (calls.length !== 1 || calls[0].function.name !== "predict_housing_price") {
       throw new Error("The model requested an unsupported action.");
     }
@@ -122,7 +172,23 @@ export default class HousingAgent {
     const input = validateInput(raw);
     const userText = messages.filter((message) => message.role === "user").map((message) => message.content).join("\n").toLocaleLowerCase();
     const hasYear = new RegExp(`(^|\\D)${input.Vuosi}(?!\\d)`).test(userText);
-    const hasPostal = new RegExp(`(^|\\D)${input.Postinumero}(?!\\d)`).test(userText);
+    const lookup = this.lookup;
+    const laterMessages = lookup ? messages.slice(lookup.messageCount).filter((message) => message.role === "user") : [];
+    const laterUserText = laterMessages.map((message) => message.content).join("\n");
+    const laterCodes = laterUserText.match(/(?<!\d)\d{5}(?!\d)/g) ?? [];
+    const hasExplicitPostal = new RegExp(`(^|\\D)${input.Postinumero}(?!\\d)`).test(
+      lookup ? laterUserText : userText,
+    );
+    const followsLookup = lookup && laterMessages.every((message) => {
+      let text = message.content.toLocaleLowerCase().split(lookup.area.toLocaleLowerCase()).join("");
+      for (const type of housingTypes) text = text.split(type.toLocaleLowerCase()).join("");
+      return !text.replace(/\b(?:19\d{2}|20\d{2}|2100)\b/g, "").replace(/[^\p{L}\p{N}]/gu, "");
+    });
+    const hasLookupPostal = lookup?.matches.length === 1
+      && lookup.matches[0].postal_code === input.Postinumero
+      && followsLookup
+      && !laterCodes.some((code) => code !== input.Postinumero);
+    const hasPostal = hasExplicitPostal || hasLookupPostal;
     const ungroundedFields = [
       ...(!hasYear ? ["year"] : []),
       ...(!hasPostal ? ["five-digit Helsinki postal code"] : []),
@@ -136,6 +202,3 @@ export default class HousingAgent {
     return formatPrediction(prediction);
   }
 }
-
-const agent = new HousingAgent();
-export const agentTurn = agent.turn.bind(agent);

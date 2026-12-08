@@ -183,6 +183,36 @@ def test_tool_calls_are_reassembled_and_traced_before_streaming_the_answer():
     assert client.chat.completions.seen[0]["stream"] is True
 
 
+def test_prediction_after_lookup_requires_one_matching_postal_code():
+    tools = [
+        {"function": {"name": "lookup_postal_codes"}},
+        {"function": {"name": "predict_housing_price"}},
+    ]
+    for matches, code, expected_calls in [
+        ([{"postal_code": "00530"}], "00530", ["lookup_postal_codes", "predict_housing_price"]),
+        ([{"postal_code": "00530"}], "00100", ["lookup_postal_codes"]),
+        ([{"postal_code": "00120"}, {"postal_code": "00150"}], "00120", ["lookup_postal_codes"]),
+        ([], "00120", ["lookup_postal_codes"]),
+    ]:
+        class Session:
+            def __init__(self):
+                self.calls = []
+
+            async def call_tool(self, name, arguments):
+                self.calls.append(name)
+                data = {"matches": matches} if name == "lookup_postal_codes" else {"predicted_price_eur_m2": 1}
+                return SimpleNamespace(content=[SimpleNamespace(text=json.dumps(data))], isError=False)
+
+        session = Session()
+        client = _Client([
+            [_chunk(tool_calls=[_tool_call(0, call_id="lookup", name="lookup_postal_codes", arguments='{"area":"Kallio"}')])],
+            [_chunk(tool_calls=[_tool_call(0, call_id="predict", name="predict_housing_price", arguments=json.dumps({"Postinumero": code}))])],
+            [_chunk(content="Done.")],
+        ])
+        asyncio.run(_collect(run_turn_stream(client, "Estimate Kallio", tools, session)))
+        assert session.calls == expected_calls
+
+
 def test_agent_dispatches_mortgage_tool_and_traces_its_result():
     arguments = {
         "purchase_price_eur": 240000,
@@ -305,6 +335,11 @@ def test_estimate_mode_offers_supported_tools_from_mcp(monkeypatch):
             "term_years",
         ],
     }
+    postal_schema = {
+        "type": "object",
+        "properties": {"area": {"type": "string"}},
+        "required": ["area"],
+    }
 
     class ListedSession:
         async def list_tools(self):
@@ -319,6 +354,11 @@ def test_estimate_mode_offers_supported_tools_from_mcp(monkeypatch):
                         name="calculate_mortgage",
                         description="Calculate an illustrative mortgage payment.",
                         input_schema=mortgage_schema,
+                    ),
+                    SimpleNamespace(
+                        name="lookup_postal_codes",
+                        description="Look up postal codes.",
+                        input_schema=postal_schema,
                     ),
                 ]
             )
@@ -339,9 +379,11 @@ def test_estimate_mode_offers_supported_tools_from_mcp(monkeypatch):
     assert [tool["function"]["name"] for tool in offered] == [
         "predict_housing_price",
         "calculate_mortgage",
+        "lookup_postal_codes",
     ]
     assert offered[0]["function"]["parameters"] == prediction_schema
     assert offered[1]["function"]["parameters"] == mortgage_schema
+    assert offered[2]["function"]["parameters"] == postal_schema
     assert events[-1] == (
         "event: done\ndata: "
         '{"answer": "Provide the year and housing type.", "trace": [], "mode": "estimate"}\n\n'

@@ -39,6 +39,14 @@ test("loads and persists a configured reasoning height", async () => {
   expect(await loadSettings()).toEqual(settings);
 });
 
+test("persists an optional trusted MCP lookup URL and rejects insecure URLs", async () => {
+  const settings = { ...(await loadSettings()), mcpUrl: " https://mcp.example/ " };
+  await saveSettings(settings);
+  expect((await loadSettings()).mcpUrl).toBe("https://mcp.example");
+  await expect(saveSettings({ ...settings, mcpUrl: "http://mcp.example" })).rejects.toThrow("HTTPS");
+  expect((await loadSettings()).mcpUrl).toBe("https://mcp.example");
+});
+
 test("rejects an invalid saved reasoning height", async () => {
   stored.set("househunter.settings", JSON.stringify({
     apiUrl: "https://housing.example", courseKey: "synthetic-key", reasoningMaxLines: 11,
