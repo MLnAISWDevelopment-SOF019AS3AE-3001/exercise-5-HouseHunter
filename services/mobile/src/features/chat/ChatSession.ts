@@ -1,0 +1,171 @@
+import type { LlamaContext } from "llama.rn";
+import HousingAgent, { instructions, postalLookupTool, predictionTool, unguardedInstructions } from "./HousingAgent";
+import type { lookupPostalCodes } from "./PostalLookupClient";
+import type { ChatMessage, CompletionOptions } from "./HousingAgent";
+import { streamFollowup } from "./FollowupStreamer";
+import { releaseContext, stopCompletion } from "../model/LlamaLifecycle";
+import type { getModelPath } from "../model/ModelStore";
+import { predict } from "../prediction";
+import type { loadAgentTools, loadResponseGuardrails, loadSettings } from "../settings/SettingsStore";
+import { messageOf } from "../../shared/ErrorMessage";
+
+type Context = Pick<LlamaContext, "completion" | "release" | "stopCompletion">;
+type DisplayMessage = ChatMessage & { guardrailsOff?: boolean; reasoning?: string };
+type Snapshot = Readonly<{
+  messages: readonly Readonly<DisplayMessage>[];
+  busy: boolean;
+  error: string;
+  draft: string;
+  draftReasoning: string;
+  draftGuardrails: boolean;
+}>;
+type Dependencies = {
+  findModel: typeof getModelPath;
+  initialize: (path: string) => Promise<Context>;
+  loadAgentTools: typeof loadAgentTools;
+  loadSettings: typeof loadSettings;
+  loadGuardrails: typeof loadResponseGuardrails;
+  predict: typeof predict;
+  lookupPostalCodes: typeof lookupPostalCodes;
+};
+
+export default class ChatSession {
+  private readonly agent = new HousingAgent();
+  private context: Context | null = null;
+  private cleanup: Promise<void> = Promise.resolve();
+  private initializing: Promise<void> | null = null;
+  private active = true;
+  private current: AbortController | null = null;
+  private listeners = new Set<() => void>();
+  private snapshot: Snapshot = {
+    messages: [], busy: false, error: "", draft: "", draftReasoning: "",
+    draftGuardrails: true,
+  };
+
+  constructor(private readonly deps: Dependencies) {}
+
+  getSnapshot = (): Snapshot => this.snapshot;
+
+  subscribe = (listener: () => void): (() => void) => {
+    this.listeners.add(listener);
+    return () => { this.listeners.delete(listener); };
+  };
+
+  private update(patch: Partial<Snapshot>) {
+    this.snapshot = { ...this.snapshot, ...patch };
+    for (const listener of this.listeners) listener();
+  }
+
+  activate() {
+    this.active = true;
+  }
+
+  async send(text: string) {
+    const question = text.trim();
+    if (!question || this.current || !this.active) return;
+    const controller = new AbortController();
+    this.current = controller;
+    const messages: DisplayMessage[] = [...this.snapshot.messages, { role: "user", content: question }];
+    this.update({ messages, busy: true, error: "", draft: "", draftReasoning: "" });
+    const isCurrent = () => this.active && this.current === controller;
+    try {
+      const [settings, guardrails, agentTools] = await Promise.all([
+        this.deps.loadSettings(), this.deps.loadGuardrails(), this.deps.loadAgentTools(),
+      ]);
+      if (!isCurrent() || controller.signal.aborted) throw new Error("Chat cancelled.");
+      this.update({ draftGuardrails: guardrails });
+      await this.cleanup;
+      if (!isCurrent() || controller.signal.aborted) throw new Error("Chat cancelled.");
+      const path = await this.deps.findModel();
+      if (!path) throw new Error("Download the selected model in Settings before using local chat.");
+      if (!isCurrent() || controller.signal.aborted) throw new Error("Chat cancelled.");
+      if (!this.context) {
+        const initializing = (async () => {
+          const instance = await this.deps.initialize(path);
+          if (!isCurrent() || controller.signal.aborted) {
+            await instance.release();
+          } else {
+            this.context = instance;
+          }
+        })();
+        this.initializing = initializing;
+        try {
+          await initializing;
+        } finally {
+          if (this.initializing === initializing) this.initializing = null;
+        }
+      }
+      if (!isCurrent() || controller.signal.aborted) throw new Error("Chat cancelled.");
+      const instance = this.context;
+      if (!instance) throw new Error("The model context is unavailable.");
+      let reasoning = "";
+      const allowPredictionTool = agentTools.predict_housing_price;
+      const systemInstructions = guardrails ? instructions : unguardedInstructions;
+      const answer = await this.agent.turn(messages, (history, onContent, onReasoning, options?: CompletionOptions) => instance.completion({
+        messages: [
+          {
+            role: "system",
+            content: allowPredictionTool
+              ? systemInstructions
+              : `${systemInstructions}\nThe housing price prediction tool is disabled in Settings. Do not call it or provide a housing estimate.`,
+          },
+          ...(options?.systemPrompt ? [{ role: "system" as const, content: options.systemPrompt }] : []),
+          ...history.map(({ role, content }) => ({ role, content })),
+        ],
+        ...(options?.allowTools === false || !allowPredictionTool ? {} : { tools: [predictionTool, postalLookupTool], tool_choice: "auto" }),
+        jinja: true,
+        enable_thinking: true,
+        reasoning_format: "auto",
+        thinking_budget_tokens: 512,
+        n_predict: 1024,
+        temperature: 0.1,
+      }, ({ content, reasoning_content }) => {
+        if (content !== undefined) onContent?.(content);
+        if (reasoning_content !== undefined) onReasoning?.(reasoning_content);
+      }), (input) => this.deps.predict({ url: settings.apiUrl, courseKey: settings.courseKey }, input, controller.signal), controller.signal,
+      (history, choices, update, signal) => streamFollowup(history, choices,
+        (prompt, grammar, onToken) => instance.completion({
+          prompt, grammar, n_predict: 512, temperature: 0.1,
+        }, ({ token }) => onToken(token)),
+        update, signal),
+      (draft) => { if (isCurrent() && !controller.signal.aborted) this.update({ draft }); }, guardrails,
+      (draftReasoning) => {
+        reasoning = draftReasoning;
+        if (isCurrent() && !controller.signal.aborted) this.update({ draftReasoning });
+      }, allowPredictionTool, (area) => this.deps.lookupPostalCodes({ url: settings.mcpUrl ?? "", courseKey: settings.courseKey }, area, controller.signal));
+      if (isCurrent() && !controller.signal.aborted) {
+        this.update({ messages: [...messages, { role: "assistant", content: answer, guardrailsOff: !guardrails, reasoning }] });
+      }
+    } catch (error) {
+      if (isCurrent()) this.update({ error: messageOf(error) });
+    } finally {
+      if (this.current === controller) {
+        this.current = null;
+        if (this.active) this.update({ busy: false, draft: "", draftReasoning: "" });
+      }
+    }
+  }
+
+  async cancel() {
+    this.current?.abort();
+    try {
+      if (this.context) await stopCompletion(this.context);
+    } catch (error) {
+      if (this.active) this.update({ error: messageOf(error) });
+    }
+  }
+
+  release(): Promise<void> {
+    this.active = false;
+    this.current?.abort();
+    this.current = null;
+    this.snapshot = { ...this.snapshot, busy: false, draft: "", draftReasoning: "" };
+    const context = this.context;
+    this.context = null;
+    if (this.initializing) {
+      this.cleanup = Promise.all([this.cleanup, this.initializing]).then(() => {});
+    }
+    if (context) this.cleanup = this.cleanup.then(() => releaseContext(context));
+    return this.cleanup;
+  }
+}

@@ -34,7 +34,7 @@ passes user requests to this API through the MCP service.
 
 ## Tools
 
-The agent is offered two tools by `exercise-5-mcp`:
+The server-side agent is offered three tools by `exercise-5-mcp`:
 
 - `predict_housing_price` forwards `Vuosi`, `Postinumero`, and `Talotyyppi` to
   the FastAPI `/predict` endpoint with the course key and returns the model
@@ -42,6 +42,11 @@ The agent is offered two tools by `exercise-5-mcp`:
 - `calculate_mortgage` calculates an indicative fixed-rate annuity payment from
   the purchase price, down payment, annual interest rate, and term. It excludes
   fees, insurance, taxes, and other housing costs.
+- `lookup_postal_codes` searches the shipped Helsinki area labels and returns
+  every matching five-digit code. Multiple matches require a user selection.
+
+The mobile on-device agent uses a course-key-protected lookup endpoint on the
+MCP service; its prediction requests still go directly to `/predict`.
 
 ## Guardrails
 
@@ -60,6 +65,10 @@ The agent is offered two tools by `exercise-5-mcp`:
 - The MCP tool schema gives the agent the same limits (`Vuosi` 2015–2025,
   `Postinumero` in the form `00xxx`), so it can ask the user for a valid input
   before calling the tool.
+- Local chat uses system-prompt follow-ups when required inputs are missing or
+  unconfirmed, and accepts a unique lookup result as a verified postal code.
+  These prompts guide model text but do not guarantee it is factual; only
+  prediction-tool results are verified.
 - Mortgage results are illustrative principal-and-interest calculations, not
   personalized financial advice.
 - Historical-price comparisons, live listings, neighborhood facts, and other
@@ -141,3 +150,9 @@ The cluster must also be able to fetch the commit-pinned CSV from GitHub.
 MLflow must proxy artifact downloads through port 5000 for the Actions runner
 to retrieve the model. The pipeline pods use cluster-internal service URLs;
 they cannot use the runner's SSH-forwarded localhost ports.
+
+## Mobile app
+
+The iOS-first mobile app offers guided estimates and an on-device chat agent
+that calls the prediction API. See [mobile setup](./services/mobile/SETUP.md)
+for the development build, model download and connection settings.

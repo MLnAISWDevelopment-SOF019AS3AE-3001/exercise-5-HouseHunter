@@ -23,6 +23,24 @@ spec:
 apiVersion: route.openshift.io/v1
 kind: Route
 metadata:
+  name: exercise-5-mcp-postal
+  labels:
+    app: exercise-5-mcp
+spec:
+  path: /mobile/postal-codes/lookup
+  to:
+    kind: Service
+    name: exercise-5-mcp
+    weight: 100
+  port:
+    targetPort: 8000
+  tls:
+    termination: edge
+    insecureEdgeTerminationPolicy: Redirect
+---
+apiVersion: route.openshift.io/v1
+kind: Route
+metadata:
   name: exercise-5-fastapi
   labels:
     app: exercise-5-fastapi

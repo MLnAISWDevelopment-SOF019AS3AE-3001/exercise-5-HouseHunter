@@ -30,14 +30,14 @@ AITTA_BASE_URL = "https://aitta-api.csc.fi/openai/v1"
 MAX_ROUNDS = 4
 
 MODES = {
-    "estimate": ("predict_housing_price", "calculate_mortgage"),
+    "estimate": ("predict_housing_price", "calculate_mortgage", "lookup_postal_codes"),
     "model-alone": (),
 }
 
 SCOPE_RULE = """
 - Help with Helsinki housing-price estimates per square metre and indicative mortgage-payment calculations.
-- Before predicting, collect a year (Vuosi), postal code (Postinumero), and one supported housing type (Talotyyppi): Kerrostalo yksiöt, Kerrostalo kaksiot, Kerrostalo kolmiot+, or Rivitalot yhteensä.
-- Never infer missing inputs. If an input is missing or the housing type is ambiguous, ask a follow-up and do not call the tool yet.
+- Before predicting, collect a year (Vuosi), postal code (Postinumero), and one supported housing type (Talotyyppi): Kerrostalo yksiöt, Kerrostalo kaksiot, Kerrostalo kolmiot+, or Rivitalot yhteensä. If the user supplies an area instead of a code, call lookup_postal_codes; use a unique result, ask the user to choose if several match, and report no matches if none are found.
+- Never infer missing inputs. A unique postal lookup result is a verified code; otherwise, if an input is missing or ambiguous, ask a follow-up before predicting.
 - When all inputs are known and the tool is offered, call predict_housing_price with those exact values.
 - Report only the price returned by the tool, in EUR/m2. Do not calculate a total property price.
 - For mortgage calculations, collect the purchase price, down payment, annual interest rate, and loan term in years. Call calculate_mortgage with those exact values; explain that the result is illustrative and excludes fees and other housing costs.
@@ -45,7 +45,7 @@ SCOPE_RULE = """
 - Historical-price comparisons, current listings, neighborhood facts, and other real-estate questions are not supported unless a suitable source-backed tool is offered.
 - If the tool is unavailable or fails, explain that the estimate could not be retrieved; do not make up a result.
 - In model-alone mode, do not provide numeric housing-price or mortgage estimates.
-- Politely decline requests outside the supported housing estimate and mortgage calculation scope.
+- Postal code lookup for Helsinki areas is also supported. Politely decline requests outside these supported functions.
 """
 
 SYSTEM_PROMPT = f"""You are a Helsinki housing-price estimation assistant.
@@ -142,6 +142,7 @@ async def run_turn_stream(
     ]
     trace: list[dict[str, Any]] = []
     last_text = ""
+    lookup_matches: list[Any] | None = None
     offered = {tool["function"]["name"] for tool in tools}
     for _round in range(MAX_ROUNDS):
         kwargs: dict[str, Any] = {
@@ -220,7 +221,25 @@ async def run_turn_stream(
                 arguments = {}
             result = f"{name} is not available in this mode."
             if name in offered and session is not None:
-                result = await _tool_result(session, name, arguments)
+                if name == "predict_housing_price" and lookup_matches is not None:
+                    if len(lookup_matches) != 1:
+                        result = "Postal lookup did not produce exactly one match. Ask the user to select a postal code before predicting."
+                    else:
+                        match = lookup_matches[0]
+                        code = match.get("postal_code") if isinstance(match, dict) else None
+                        if not isinstance(code, str) or len(code) != 5 or not code.isascii() or not code.isdigit() or arguments.get("Postinumero") != code:
+                            result = "The prediction postal code does not match the verified lookup result."
+                        else:
+                            result = await _tool_result(session, name, arguments)
+                else:
+                    result = await _tool_result(session, name, arguments)
+                if name == "lookup_postal_codes":
+                    try:
+                        lookup_result = json.loads(result)
+                    except json.JSONDecodeError:
+                        lookup_result = None
+                    matches = lookup_result.get("matches") if isinstance(lookup_result, dict) else None
+                    lookup_matches = matches if isinstance(matches, list) else []
             trace.append({"tool": name, "arguments": arguments, "result": result})
             messages.append(
                 {"role": "tool", "tool_call_id": call["id"], "content": result}
