@@ -30,6 +30,8 @@ postal-code mapping. Its `/predict` endpoint accepts `Vuosi`, `Postinumero`,
 and `Talotyyppi`, and returns a housing price in EUR/m2. The housing agent
 passes user requests to this API through the MCP service.
 
+**Demo video:** [HEL Housing Hunter demo](https://haagahelia-my.sharepoint.com/:v:/r/personal/bha662_myy_haaga-helia_fi/_layouts/15/stream.aspx?id=%2Fpersonal%2Fbha662%5Fmyy%5Fhaaga%2Dhelia%5Ffi%2FDocuments%2FMicrosoft%20Teams%20Chat%20Files%2Fdemo%2Emov&share=cQrDAJiwYQrwT5M55WQtFWEUEgUDrnNIeqEEgkqnbin6SU3weQ) (recorded by Carolus Palin): a price estimate for 00510, an Espoo postcode that is rejected, an off-topic question that is declined, and model-alone mode where the agent cannot call the price tool.
+
 ## Tools
 
 The agent is offered two tools by `exercise-5-mcp`:
