@@ -11,6 +11,9 @@ oc project <your-project>
 oc create secret generic exercise-5-access \
   --from-literal=COURSE_KEY='<course key you chose>' \
   --from-literal=COURSE_PASSWORD='<password you chose>'
+
+oc create secret generic exercise-5-aitta \
+  --from-literal=AITTA_API_KEY='<token given in class>'
 ```
 
 In GitHub, add these Actions repository secrets:
@@ -45,7 +48,7 @@ web https://<host>
 
 ## Service account for GitHub Actions with never expired token
 
-Setup
+Setup:
 
 ```bash
 oc create sa github-actions-deployer
@@ -53,7 +56,7 @@ oc adm policy add-role-to-user edit "system:serviceaccount:ai-mlops-course-proje
 oc create secret generic github-actions-secret --type=kubernetes.io/service-account-token --dry-run=client -o yaml | oc annotate --local -f - kubernetes.io/service-account.name=github-actions-deployer -o yaml | oc apply -f -
 ```
 
-Extract the token
+Extract the token:
 
 ```bash
 oc get secret github-actions-secret -o jsonpath='{.data.token}' | base64 -d
