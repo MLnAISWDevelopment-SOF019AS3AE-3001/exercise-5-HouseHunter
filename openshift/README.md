@@ -43,6 +43,24 @@ oc start-build exercise-5-agent --from-dir=. --follow
 web https://<host>
 ```
 
+## Service account for GitHub Actions with never expired token
+
+Setup
+
+```bash
+oc create sa github-actions-deployer
+oc adm policy add-role-to-user edit "system:serviceaccount:ai-mlops-course-project-2:github-actions-deployer" 
+oc create secret generic github-actions-secret --type=kubernetes.io/service-account-token --dry-run=client -o yaml | oc annotate --local -f - kubernetes.io/service-account.name=github-actions-deployer -o yaml | oc apply -f -
+```
+
+Extract the token
+
+```bash
+oc get secret github-actions-secret -o jsonpath='{.data.token}' | base64 -d
+```
+
+Then replace the `OPENSHIFT_TOKEN` with the token acquired.
+
 ## Postal lookup API
 
 `POST /postal-codes/lookup` accepts `{"area":"Punavuori"}` and returns
