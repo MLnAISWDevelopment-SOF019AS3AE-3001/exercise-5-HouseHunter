@@ -52,7 +52,7 @@ Setup:
 
 ```bash
 oc create sa github-actions-deployer
-oc adm policy add-role-to-user edit "system:serviceaccount:ai-mlops-course-project-2:github-actions-deployer" 
+oc adm policy add-role-to-user edit "system:serviceaccount:${OPENSHIFT_PROJECT}:github-actions-deployer" 
 oc create secret generic github-actions-secret --type=kubernetes.io/service-account-token --dry-run=client -o yaml | oc annotate --local -f - kubernetes.io/service-account.name=github-actions-deployer -o yaml | oc apply -f -
 ```
 
